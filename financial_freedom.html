@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Financial Freedom - SafeHer+</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ============================================
+                   FINANCIAL FREEDOM - UNIQUE PINK & GOLD THEME
+                   ============================================ */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #E91E63;
+            --primary-dark: #AD1457;
+            --primary-light: #F06292;
+            --primary-bg: #FCE4EC;
+            --primary-gradient: linear-gradient(135deg, #E91E63, #AD1457);
+            --gold: #C9A84C;
+            --gold-light: #F5EDD6;
+            --gold-gradient: linear-gradient(135deg, #C9A84C, #F5A623);
+            --cream: #FFF8F5;
+            --rose: #FCE4EC;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --info: #2196F3;
+            --bg: #FFF5F7;
+            --card-bg: #FFFFFF;
+            --text: #4A1942;
+            --text-muted: #9C27B0;
+            --border: #F8BBD0;
+            --shadow: 0 4px 20px rgba(233, 30, 99, 0.10);
+            --shadow-hover: 0 12px 40px rgba(233, 30, 99, 0.18);
+            --shadow-lg: 0 20px 60px rgba(233, 30, 99, 0.15);
+            --radius: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --radius-xs: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            --sidebar-width: 260px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        ::selection { background: var(--primary); color: white; }
+
+        /* ============================================
+                   SIDEBAR
+                   ============================================ */
+        .app-container { display: flex; min-height: 100vh; background: var(--bg); }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, #FFFFFF 0%, #FCE4EC 100%);
+            border-right: 2px solid var(--border);
+            padding: 28px 16px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-toggle {
+            display: none;
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 1001;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .sidebar-toggle:hover { transform: scale(1.05); }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .sidebar-overlay.active { opacity: 1; pointer-events: all; }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 32px;
+            padding: 0 8px;
+            flex-shrink: 0;
+        }
+        .sidebar-brand i {
+            font-size: 32px;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 10px;
+            border-radius: 50%;
+        }
+        .sidebar-brand span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: var(--transition);
+            position: relative;
+        }
+        .sidebar-nav a i { width: 22px; font-size: 18px; text-align: center; flex-shrink: 0; }
+        .sidebar-nav a:hover { background: var(--primary-bg); color: var(--primary); }
+        .sidebar-nav a.active {
+            background: var(--primary-gradient);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(233, 30, 99, 0.3);
+        }
+        .sidebar-nav a.active i { color: #fff; }
+
+        .sidebar-footer {
+            margin-top: 20px;
+            border-top: 2px solid var(--border);
+            padding-top: 18px;
+            flex-shrink: 0;
+        }
+        .sidebar-footer button {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+        .sidebar-footer button i { width: 22px; text-align: center; font-size: 18px; }
+        .sidebar-footer button:hover { background: #FCE4EC; color: var(--danger); }
+
+        /* ============================================
+                   MAIN CONTENT
+                   ============================================ */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 28px 32px 40px;
+            min-height: 100vh;
+            width: calc(100% - var(--sidebar-width));
+            transition: margin-left 0.3s ease;
+        }
+
+        /* ============================================
+                   TOPBAR
+                   ============================================ */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .topbar h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .topbar h1 span { color: var(--primary); }
+        .topbar h1 i { color: var(--gold); margin-right: 10px; }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .lang-toggle button {
+            padding: 6px 16px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .lang-toggle button.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+        }
+        .lang-toggle button:hover { border-color: var(--primary); color: var(--primary); }
+        .lang-toggle button.active:hover { color: white; }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            padding: 6px 16px 6px 12px;
+            border-radius: 60px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border);
+        }
+        .user-badge i {
+            font-size: 20px;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 6px;
+            border-radius: 50%;
+        }
+        .user-badge span { font-weight: 600; font-size: 14px; color: var(--text); }
+
+        .btn-logout {
+            background: transparent;
+            border: 2px solid var(--border);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            font-family: var(--font);
+        }
+        .btn-logout:hover { background: #FCE4EC; border-color: var(--primary); color: var(--primary); }
+
+        /* ============================================
+                   HERO SECTION
+                   ============================================ */
+        .finance-hero {
+            background: linear-gradient(135deg, #1a0a12 0%, #2d1b24 30%, #4A1942 60%, var(--primary-dark) 100%);
+            border-radius: var(--radius);
+            padding: 50px 45px;
+            margin-bottom: 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(233, 30, 99, 0.25);
+        }
+
+        .finance-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(233, 30, 99, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .finance-hero::after {
+            content: '💰';
+            position: absolute;
+            bottom: -40px;
+            left: 20px;
+            font-size: 200px;
+            opacity: 0.06;
+        }
+
+        .finance-hero .floating-coins {
+            position: absolute;
+            right: 40px;
+            top: 30px;
+            font-size: 60px;
+            opacity: 0.15;
+            animation: floatCoin 6s ease-in-out infinite;
+        }
+
+        @keyframes floatCoin {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .finance-hero .badge {
+            display: inline-block;
+            background: var(--gold-gradient);
+            color: #1a0a12;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .finance-hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .finance-hero h1 .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .finance-hero .sub-text {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 550px;
+            margin-top: 12px;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .finance-hero .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 28px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .finance-hero .hero-stats .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .finance-hero .hero-stats .stat .number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .finance-hero .hero-stats .stat .label {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        /* ============================================
+                   INFORMATION SECTION
+                   ============================================ */
+        .info-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 40px 35px;
+            margin-bottom: 40px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .info-section .info-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .info-section .info-header .icon {
+            font-size: 2.4rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            color: white;
+        }
+
+        .info-section .info-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .info-section .info-header h2 span {
+            color: var(--gold);
+        }
+
+        .info-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .info-topic {
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 24px 22px;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-topic::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gold-gradient);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .info-topic:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--gold);
+        }
+
+        .info-topic:hover::before {
+            opacity: 1;
+        }
+
+        .info-topic .topic-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .info-topic h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .info-topic p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .info-topic .key-points {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .info-topic .key-points span {
+            background: var(--primary-bg);
+            color: var(--primary);
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* ============================================
+                   QUIZ SECTION
+                   ============================================ */
+        .quiz-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 35px 30px;
+            margin-bottom: 40px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-section::before {
+            content: '🧠';
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            font-size: 80px;
+            opacity: 0.05;
+        }
+
+        .quiz-section .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-section .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quiz-section .section-header h2 i {
+            color: var(--gold);
+        }
+
+        .quiz-section .section-header .quiz-score {
+            background: var(--gold-gradient);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #1a0a12;
+        }
+
+        .quiz-container {
+            display: grid;
+            gap: 16px;
+        }
+
+        .quiz-question {
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 20px 24px;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .quiz-question:hover {
+            border-color: var(--primary);
+        }
+
+        .quiz-question .q-text {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .quiz-question .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .quiz-question .options button {
+            padding: 10px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--card-bg);
+            font-family: var(--font);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quiz-question .options button:hover {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+            transform: translateX(4px);
+        }
+
+        .quiz-question .options button.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .quiz-question .options button.correct {
+            border-color: var(--success);
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .quiz-question .options button.wrong {
+            border-color: var(--danger);
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .quiz-question .options button:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .quiz-question .feedback {
+            margin-top: 10px;
+            padding: 10px 16px;
+            border-radius: var(--radius-xs);
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .quiz-question .feedback.show {
+            display: block;
+        }
+
+        .quiz-question .feedback.correct {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .quiz-question .feedback.wrong {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        /* ============================================
+                   ASSISTANT SECTION
+                   ============================================ */
+        .assistant-section {
+            background: linear-gradient(135deg, var(--gold-light), #FFF8E1);
+            border-radius: var(--radius);
+            padding: 35px 30px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(201, 168, 76, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .assistant-section::before {
+            content: '🤖';
+            position: absolute;
+            bottom: -20px;
+            right: -10px;
+            font-size: 100px;
+            opacity: 0.08;
+        }
+
+        .assistant-section .assistant-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .assistant-section .assistant-header .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 4px 20px rgba(233, 30, 99, 0.3);
+        }
+
+        .assistant-section .assistant-header .info h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .assistant-section .assistant-header .info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .assistant-chat {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            max-height: 350px;
+            overflow-y: auto;
+            border: 2px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .assistant-chat .msg {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            animation: fadeInMsg 0.3s ease;
+        }
+
+        @keyframes fadeInMsg {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .assistant-chat .msg .msg-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .assistant-chat .msg.bot .msg-avatar {
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        .assistant-chat .msg.user .msg-avatar {
+            background: var(--gold-light);
+            color: var(--gold);
+        }
+
+        .assistant-chat .msg .bubble {
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            max-width: 85%;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .assistant-chat .msg.bot .bubble {
+            background: var(--bg);
+            color: var(--text);
+            border-bottom-left-radius: 4px;
+        }
+
+        .assistant-chat .msg.user .bubble {
+            background: var(--primary-gradient);
+            color: white;
+            border-bottom-right-radius: 4px;
+            margin-left: auto;
+        }
+
+        .assistant-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .assistant-options button {
+            padding: 10px 22px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: var(--card-bg);
+            font-family: var(--font);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .assistant-options button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-bg);
+            transform: translateY(-2px);
+        }
+
+        .assistant-options button:active {
+            transform: scale(0.95);
+        }
+
+        /* ============================================
+                   CHALLENGES SECTION - WITH CONTROLS
+                   ============================================ */
+        .challenges-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 35px 30px;
+            margin-bottom: 40px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .challenges-section .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .challenges-section .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .challenges-section .section-header h2 i {
+            color: var(--gold);
+        }
+
+        .challenges-section .section-header .challenge-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .challenges-section .section-header .challenge-controls button {
+            padding: 6px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--card-bg);
+            font-family: var(--font);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .challenges-section .section-header .challenge-controls button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .challenges-section .section-header .challenge-controls button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .challenge-card {
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 24px 20px;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gold-gradient);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--gold);
+        }
+
+        .challenge-card:hover::before {
+            opacity: 1;
+        }
+
+        .challenge-card .challenge-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .challenge-card h4 {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .challenge-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .challenge-card .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .challenge-card .progress-bar .fill {
+            height: 100%;
+            background: var(--gold-gradient);
+            border-radius: 10px;
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        .challenge-card .challenge-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .challenge-card .challenge-status .btn-start {
+            padding: 4px 16px;
+            border: none;
+            border-radius: 40px;
+            background: var(--primary-gradient);
+            color: white;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+
+        .challenge-card .challenge-status .btn-start:hover {
+            transform: scale(1.05);
+        }
+
+        .challenge-card .challenge-status .btn-start.completed {
+            background: var(--success);
+        }
+
+        .challenge-card .challenge-undo-redo {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .challenge-card .challenge-undo-redo button {
+            padding: 2px 12px;
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            background: var(--card-bg);
+            font-family: var(--font);
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .challenge-card .challenge-undo-redo button:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .challenge-card .challenge-undo-redo button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* ============================================
+                   GOAL TRACKER
+                   ============================================ */
+        .goal-tracker {
+            background: linear-gradient(135deg, #FCE4EC, #F8BBD0);
+            border-radius: var(--radius);
+            padding: 35px 30px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(233, 30, 99, 0.1);
+        }
+
+        .goal-tracker .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .goal-tracker .section-header h2 i {
+            color: var(--primary);
+        }
+
+        .goal-tracker .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .goal-input-group {
+            display: grid;
+            grid-template-columns: 2fr 2fr 1.5fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .goal-input-group .input-field label {
+            display: block;
+            font-weight: 500;
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .goal-input-group .input-field input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            transition: var(--transition);
+            background: var(--card-bg);
+            color: var(--text);
+        }
+
+        .goal-input-group .input-field input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.1);
+        }
+
+        .goal-input-group .input-field .btn-update {
+            padding: 10px 24px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            width: 100%;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .goal-input-group .input-field .btn-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        .goal-progress {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .goal-progress .progress-item {
+            background: var(--card-bg);
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .goal-progress .progress-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .goal-progress .progress-item .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .goal-progress .progress-item .label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .goal-progress .progress-item .sub-value {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ============================================
+                   RESOURCES
+                   ============================================ */
+        .resources-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            color: white;
+            margin-bottom: 32px;
+        }
+
+        .resources-section h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .resources-section p {
+            opacity: 0.85;
+            margin-bottom: 24px;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .resource-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 16px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .resource-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-4px);
+        }
+
+        .resource-card .icon { font-size: 2rem; margin-bottom: 6px; display: block; }
+        .resource-card h4 { font-weight: 600; font-size: 0.95rem; margin-bottom: 2px; }
+        .resource-card .sub { font-size: 0.8rem; opacity: 0.7; }
+
+        /* ============================================
+                   FOOTER
+                   ============================================ */
+        .page-footer {
+            text-align: center;
+            padding: 24px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 2px solid var(--border);
+            margin-top: 10px;
+        }
+        .page-footer .hearts { color: var(--primary); }
+
+        /* ============================================
+                   RESPONSIVE
+                   ============================================ */
+        @media (max-width: 1024px) { .main-content { padding: 20px 24px; } }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+                padding: 20px 16px;
+                box-shadow: 0 0 40px rgba(0,0,0,0.15);
+                border-radius: 0 20px 20px 0;
+            }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay { display: block; }
+            .sidebar-toggle { display: flex; align-items: center; justify-content: center; }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 16px;
+                padding-top: 70px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .topbar h1 { font-size: 20px; }
+            .topbar-right { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+
+            .finance-hero {
+                padding: 30px 24px;
+            }
+            .finance-hero h1 { font-size: 2.2rem; }
+            .finance-hero .hero-stats { gap: 20px; }
+
+            .info-content { grid-template-columns: 1fr; }
+            .quiz-question .options { grid-template-columns: 1fr; }
+            .challenges-grid { grid-template-columns: 1fr; }
+            .goal-input-group { grid-template-columns: 1fr; }
+            .goal-progress { grid-template-columns: 1fr 1fr; }
+            .resource-grid { grid-template-columns: 1fr 1fr; }
+            .assistant-options { flex-direction: column; align-items: stretch; }
+        }
+
+        @media (max-width: 480px) {
+            .finance-hero h1 { font-size: 1.8rem; }
+            .finance-hero .hero-stats { flex-direction: column; gap: 12px; }
+            .goal-progress { grid-template-columns: 1fr; }
+            .resource-grid { grid-template-columns: 1fr; }
+            .finance-hero .floating-coins { display: none; }
+            .info-section { padding: 24px 16px; }
+            .quiz-section { padding: 24px 16px; }
+            .assistant-section { padding: 24px 16px; }
+            .challenges-section { padding: 24px 16px; }
+            .goal-tracker { padding: 24px 16px; }
+            .resources-section { padding: 24px 16px; }
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            --bg: #0f0e1a;
+            --card-bg: #1a1735;
+            --text: #e8e6f0;
+            --text-muted: #a8a6b8;
+            --border: #2d2a4a;
+            --shadow: 0 4px 16px rgba(0,0,0,0.6);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.8);
+            --primary-bg: rgba(233, 30, 99, 0.15);
+        }
+
+        body.dark-mode .sidebar {
+            background: #1a1735;
+            border-color: #2d2a4a;
+        }
+        body.dark-mode .sidebar-nav a { color: #a8a6b8; }
+        body.dark-mode .sidebar-nav a:hover { background: rgba(233, 30, 99, 0.15); color: #E91E63; }
+        body.dark-mode .user-badge { background: #1a1735; border-color: #2d2a4a; }
+        body.dark-mode .btn-logout { color: #a8a6b8; border-color: #2d2a4a; }
+        body.dark-mode .btn-logout:hover { background: rgba(233, 30, 99, 0.15); border-color: #E91E63; color: #E91E63; }
+
+        body.dark-mode .info-section,
+        body.dark-mode .quiz-section,
+        body.dark-mode .challenges-section,
+        body.dark-mode .assistant-chat { background: #1a1735; border-color: #2d2a4a; }
+
+        body.dark-mode .info-topic { background: #0f0e1a; border-color: #2d2a4a; }
+        body.dark-mode .info-topic .key-points span { background: rgba(233, 30, 99, 0.2); color: #E91E63; }
+
+        body.dark-mode .quiz-question { background: #0f0e1a; border-color: #2d2a4a; }
+        body.dark-mode .quiz-question .options button { background: #0f0e1a; color: #e8e6f0; border-color: #2d2a4a; }
+        body.dark-mode .quiz-question .options button:hover { background: rgba(233, 30, 99, 0.15); }
+
+        body.dark-mode .challenge-card { background: #0f0e1a; border-color: #2d2a4a; }
+        body.dark-mode .challenge-card .challenge-undo-redo button { background: #0f0e1a; color: #a8a6b8; border-color: #2d2a4a; }
+        body.dark-mode .challenge-card .challenge-undo-redo button:hover:not(:disabled) { background: rgba(233, 30, 99, 0.15); }
+
+        body.dark-mode .goal-tracker { background: linear-gradient(135deg, #1a1735, #2d2a4a); border-color: #2d2a4a; }
+        body.dark-mode .goal-progress .progress-item { background: #0f0e1a; border-color: #2d2a4a; }
+
+        body.dark-mode .assistant-section {
+            background: linear-gradient(135deg, #1a1735, #2d2a4a);
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .assistant-chat .msg.bot .bubble { background: #0f0e1a; color: #e8e6f0; }
+        body.dark-mode .assistant-options button { background: #0f0e1a; color: #a8a6b8; border-color: #2d2a4a; }
+        body.dark-mode .assistant-options button:hover { background: rgba(233, 30, 99, 0.15); color: #E91E63; }
+
+        body.dark-mode .goal-input-group .input-field input { background: #0f0e1a; color: #e8e6f0; border-color: #2d2a4a; }
+        body.dark-mode .goal-input-group .input-field input:focus { border-color: #E91E63; }
+
+        body.dark-mode .lang-toggle button { color: #a8a6b8; border-color: #2d2a4a; }
+        body.dark-mode .lang-toggle button:hover { color: #E91E63; border-color: #E91E63; }
+        body.dark-mode .lang-toggle button.active { background: linear-gradient(135deg, #E91E63, #AD1457); color: white; border-color: #E91E63; }
+
+        body.dark-mode .page-footer { border-color: #2d2a4a; }
+        body.dark-mode .finance-hero { background: linear-gradient(135deg, #0f0e1a, #1a1735, #2d2a4a); }
+        body.dark-mode .finance-hero .badge { color: #1a0a12; }
+
+        body.dark-mode .challenges-section .section-header .challenge-controls button {
+            background: #0f0e1a;
+            color: #a8a6b8;
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .challenges-section .section-header .challenge-controls button:hover {
+            background: rgba(233, 30, 99, 0.15);
+            color: #E91E63;
+            border-color: #E91E63;
+        }
+
+        body.dark-mode .challenges-section .section-header .challenge-controls button:disabled {
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-container">
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar" id="mainSidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>SafeHer+</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">
+                    <i class="fas fa-th-large"></i>
+                    <span data-en="Dashboard" data-te="డాష్బోర్డ్">Dashboard</span>
+                </a>
+                <a href="safety.html">
+                    <i class="fas fa-shield-virus"></i>
+                    <span data-en="Safety" data-te="భద్రత">Safety</span>
+                </a>
+                <a href="learning.html">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span data-en="Learning" data-te="నేర్చుకోవడం">Learning</span>
+                </a>
+                <a href="community.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Community" data-te="కమ్యూనిటీ">Community</span>
+                </a>
+                <a href="rights.html">
+                    <i class="fas fa-gavel"></i>
+                    <span data-en="Know Your Rights" data-te="మీ హక్కులను తెలుసుకోండి">Know Your Rights</span>
+                </a>
+                 <a href="digital_identity.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Digital Identity" data-te="డిజిటల్ షెడ్యూల్">Digital Identity</span>
+                </a>
+                <a href="financial_freedom.html" class="active">
+                    <i class="fas fa-coins"></i>
+                    <span data-en="Financial Freedom" data-te="ఆర్థిక స్వేచ్ఛ">Financial Freedom</span>
+                </a>
+                 <a href="empower.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Empowerment" data-te="బలోపేతం">Empowerment</span>
+                </a>
+                <a href="profile.html">
+                    <i class="fas fa-user-circle"></i>
+                    <span data-en="Profile" data-te="ప్రొఫైల్">Profile</span>
+                </a>
+                <a href="analytics.html">
+                    <i class="fas fa-chart-line"></i>
+                    <span data-en="Analytics" data-te="అనలిటిక్స్">Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logoutUser()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span data-en="Logout" data-te="లాగవుట్">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <h1>
+                    <i class="fas fa-coins"></i>
+                    <span data-en="Financial" data-te="ఆర్థిక">Financial</span>
+                    <span data-en="Freedom" data-te="స్వేచ్ఛ">Freedom</span>
+                </h1>
+                <div class="topbar-right">
+                    <div class="lang-toggle">
+                        <button class="active" onclick="setLanguage('en')">English</button>
+                        <button onclick="setLanguage('te')">తెలుగు</button>
+                    </div>
+                    <div class="user-badge">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userBadgeName">User</span>
+                    </div>
+                    <button class="btn-logout" onclick="logoutUser()">
+                        <i class="fas fa-sign-out-alt"></i> 
+                        <span data-en="Logout" data-te="లాగవుట్">Logout</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== HERO SECTION ===== -->
+            <div class="finance-hero">
+                <div class="floating-coins">💰</div>
+                <div class="badge">
+                    <span data-en="💪 Financial Independence for Women" data-te="💪 మహిళలకు ఆర్థిక స్వాతంత్ర్యం">💪 Financial Independence for Women</span>
+                </div>
+                <h1>
+                    <span data-en="Your Journey to" data-te="మీ ప్రయాణం">Your Journey to</span><br />
+                    <span class="gold-text" data-en="Financial Freedom" data-te="ఆర్థిక స్వేచ్ఛ">Financial Freedom</span>
+                </h1>
+                <p class="sub-text" data-en="Take charge of your financial future. Learn, grow, and build the life you deserve. Financial independence is the ultimate form of empowerment for every woman." data-te="మీ ఆర్థిక భవిష్యత్తును మీరే నియంత్రించండి. నేర్చుకోండి, పెరగండి మరియు మీరు అర్హులైన జీవితాన్ని నిర్మించండి. ఆర్థిక స్వాతంత్ర్యం ప్రతి మహిళకు అత్యున్నత సాధికారత.">
+                    Take charge of your financial future. Learn, grow, and build the life you deserve. Financial independence is the ultimate form of empowerment for every woman.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="number" data-en="6+" data-te="6+">6+</span>
+                        <span class="label" data-en="Financial Topics" data-te="ఆర్థిక విషయాలు">Financial Topics</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number" data-en="12+" data-te="12+">12+</span>
+                        <span class="label" data-en="Money Tips" data-te="డబ్బు చిట్కాలు">Money Tips</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number" data-en="5" data-te="5">5</span>
+                        <span class="label" data-en="Interactive Challenges" data-te="ఇంటరాక్టివ్ ఛాలెంజ్లు">Interactive Challenges</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number" data-en="100%" data-te="100%">100%</span>
+                        <span class="label" data-en="For Women" data-te="మహిళల కోసం">For Women</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            COMPLETE INFORMATION SECTION
+            ========================================== -->
+            <div class="info-section">
+                <div class="info-header">
+                    <div class="icon">📚</div>
+                    <h2><span data-en="Complete Guide to" data-te="పూర్తి మార్గదర్శి">Complete Guide to</span> <span data-en="Financial Freedom" data-te="ఆర్థిక స్వేచ్ఛ">Financial Freedom</span></h2>
+                </div>
+                <div class="info-content">
+                    <div class="info-topic">
+                        <span class="topic-icon">💵</span>
+                        <h4 data-en="Understanding Income" data-te="ఆదాయాన్ని అర్థం చేసుకోవడం">Understanding Income</h4>
+                        <p data-en="Learn about different types of income - active, passive, and portfolio income. Discover how to diversify your earnings and create multiple income streams for financial stability." data-te="వివిధ రకాల ఆదాయం గురించి తెలుసుకోండి - చురుకైన, నిష్క్రియ మరియు పోర్ట్ఫోలియో ఆదాయం. ఆర్థిక స్థిరత్వం కోసం మీ ఆదాయాన్ని ఎలా వైవిధ్యపరచాలో మరియు బహుళ ఆదాయ వనరులను ఎలా సృష్టించాలో కనుగొనండి.">
+                            Learn about different types of income - active, passive, and portfolio income. Discover how to diversify your earnings and create multiple income streams for financial stability.
+                        </p>
+                        <div class="key-points">
+                            <span data-en="Active Income" data-te="చురుకైన ఆదాయం">Active Income</span>
+                            <span data-en="Passive Income" data-te="నిష్క్రియ ఆదాయం">Passive Income</span>
+                            <span data-en="Portfolio Income" data-te="పోర్ట్ఫోలియో ఆదాయం">Portfolio Income</span>
+                        </div>
+                    </div>
+
+                    <div class="info-topic">
+                        <span class="topic-icon">🏦</span>
+                        <h4 data-en="Banking & Savings" data-te="బ్యాంకింగ్ & పొదుపు">Banking & Savings</h4>
+                        <p data-en="Understand different types of bank accounts, debit/credit cards, UPI, and digital payments. Learn how to build an emergency fund and create healthy saving habits." data-te="వివిధ రకాల బ్యాంకు ఖాతాలు, డెబిట్/క్రెడిట్ కార్డ్లు, UPI మరియు డిజిటల్ చెల్లింపులను అర్థం చేసుకోండి. అత్యవసర నిధిని ఎలా నిర్మించాలో మరియు ఆరోగ్యకరమైన పొదుపు అలవాట్లను ఎలా సృష్టించాలో నేర్చుకోండి.">
+                            Understand different types of bank accounts, debit/credit cards, UPI, and digital payments. Learn how to build an emergency fund and create healthy saving habits.
+                        </p>
+                        <div class="key-points">
+                            <span data-en="Savings Account" data-te="సేవింగ్స్ ఖాతా">Savings Account</span>
+                            <span data-en="Fixed Deposit" data-te="ఫిక్స్డ్ డిపాజిట్">Fixed Deposit</span>
+                            <span data-en="Emergency Fund" data-te="అత్యవసర నిధి">Emergency Fund</span>
+                        </div>
+                    </div>
+
+                    <div class="info-topic">
+                        <span class="topic-icon">📊</span>
+                        <h4 data-en="Budgeting & Planning" data-te="బడ్జెటింగ్ & ప్రణాళిక">Budgeting & Planning</h4>
+                        <p data-en="Master the 50/30/20 rule, track your expenses, and create a monthly budget that works for you. Learn to set SMART financial goals and achieve them." data-te="50/30/20 నియమాన్ని స్వాధీనం చేసుకోండి, మీ ఖర్చులను ట్రాక్ చేయండి మరియు మీకు పనిచేసే నెలవారీ బడ్జెట్ను సృష్టించండి. SMART ఆర్థిక లక్ష్యాలను నిర్దేశించుకోండి మరియు వాటిని సాధించండి.">
+                            Master the 50/30/20 rule, track your expenses, and create a monthly budget that works for you. Learn to set SMART financial goals and achieve them.
+                        </p>
+                        <div class="key-points">
+                            <span data-en="50/30/20 Rule" data-te="50/30/20 నియమం">50/30/20 Rule</span>
+                            <span data-en="SMART Goals" data-te="SMART లక్ష్యాలు">SMART Goals</span>
+                            <span data-en="Expense Tracking" data-te="ఖర్చుల ట్రాకింగ్">Expense Tracking</span>
+                        </div>
+                    </div>
+
+                    <div class="info-topic">
+                        <span class="topic-icon">📈</span>
+                        <h4 data-en="Investing Basics" data-te="పెట్టుబడి ప్రాథమికాలు">Investing Basics</h4>
+                        <p data-en="Start your investment journey with mutual funds, SIPs, and index funds. Learn about diversification, risk management, and the power of compound interest." data-te="మ్యూచువల్ ఫండ్స్, SIPలు మరియు ఇండెక్స్ ఫండ్స్తో మీ పెట్టుబడి ప్రయాణాన్ని ప్రారంభించండి. వైవిధ్యకరణ, రిస్క్ మేనేజ్మెంట్ మరియు చక్రవడ్డీ శక్తి గురించి తెలుసుకోండి.">
+                            Start your investment journey with mutual funds, SIPs, and index funds. Learn about diversification, risk management, and the power of compound interest.
+                        </p>
+                        <div class="key-points">
+                            <span data-en="Mutual Funds" data-te="మ్యూచువల్ ఫండ్స్">Mutual Funds</span>
+                            <span data-en="SIP" data-te="SIP">SIP</span>
+                            <span data-en="Compound Interest" data-te="చక్రవడ్డీ">Compound Interest</span>
+                        </div>
+                    </div>
+
+                    <div class="info-topic">
+                        <span class="topic-icon">🛡️</span>
+                        <h4 data-en="Scam Protection" data-te="మోసాల రక్షణ">Scam Protection</h4>
+                        <p data-en="Learn to identify common financial scams - phishing, vishing, lottery scams, and investment frauds. Know how to protect yourself and report incidents." data-te="సాధారణ ఆర్థిక మోసాలను గుర్తించడం నేర్చుకోండి - ఫిషింగ్, విషింగ్, లాటరీ మోసాలు మరియు పెట్టుబడి మోసాలు. మిమ్మల్ని మీరు ఎలా రక్షించుకోవాలో మరియు సంఘటనలను ఎలా నివేదించాలో తెలుసుకోండి.">
+                            Learn to identify common financial scams - phishing, vishing, lottery scams, and investment frauds. Know how to protect yourself and report incidents.
+                        </p>
+                        <div class="key-points">
+                            <span data-en="Phishing" data-te="ఫిషింగ్">Phishing</span>
+                            <span data-en="OTP Safety" data-te="OTP భద్రత">OTP Safety</span>
+                            <span data-en="Cyber Crime" data-te="సైబర్ క్రైమ్">Cyber Crime</span>
+                        </div>
+                    </div>
+
+                    <div class="info-topic">
+                        <span class="topic-icon">💡</span>
+                        <h4 data-en="Financial Independence" data-te="ఆర్థిక స్వాతంత్ర్యం">Financial Independence</h4>
+                        <p data-en="What does financial freedom mean? Learn how to build wealth, create passive income, and achieve true financial independence. Start your journey today!" data-te="ఆర్థిక స్వేచ్ఛ అంటే ఏమిటి? సంపదను ఎలా నిర్మించాలో, నిష్క్రియ ఆదాయాన్ని ఎలా సృష్టించాలో మరియు నిజమైన ఆర్థిక స్వాతంత్ర్యాన్ని ఎలా సాధించాలో నేర్చుకోండి. ఈ రోజే మీ ప్రయాణాన్ని ప్రారంభించండి!">
+                            What does financial freedom mean? Learn how to build wealth, create passive income, and achieve true financial independence. Start your journey today!
+                        </p>
+                        <div class="key-points">
+                            <span data-en="Wealth Building" data-te="సంపద నిర్మాణం">Wealth Building</span>
+                            <span data-en="Passive Income" data-te="నిష్క్రియ ఆదాయం">Passive Income</span>
+                            <span data-en="Financial Freedom" data-te="ఆర్థిక స్వేచ్ఛ">Financial Freedom</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            FINANCIAL QUIZ - DYNAMIC WITH 10 QUESTIONS
+            ========================================== -->
+            <div class="quiz-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-brain"></i> <span data-en="Test Your Financial Knowledge" data-te="మీ ఆర్థిక జ్ఞానాన్ని పరీక్షించండి">Test Your Financial Knowledge</span></h2>
+                    <span class="quiz-score" id="quizScore"><span data-en="Score" data-te="స్కోర్">Score</span>: 0/6</span>
+                </div>
+                <div class="quiz-container" id="quizContainer">
+                    <!-- Questions inserted by JS -->
+                </div>
+            </div>
+
+            <!-- ==========================================
+            FINANCIAL ASSISTANT
+            ========================================== -->
+            <div class="assistant-section">
+                <div class="assistant-header">
+                    <div class="avatar">💁</div>
+                    <div class="info">
+                        <h3 data-en="💰 Your Financial Assistant" data-te="💰 మీ ఆర్థిక సహాయకురాలు">💰 Your Financial Assistant</h3>
+                        <p data-en="Click any question below to get instant financial advice!" data-te="తక్షణ ఆర్థిక సలహా పొందడానికి క్రింద ఉన్న ఏదైనా ప్రశ్నపై క్లిక్ చేయండి!">
+                            Click any question below to get instant financial advice!
+                        </p>
+                    </div>
+                </div>
+                <div class="assistant-chat" id="assistantChat">
+                    <div class="msg bot">
+                        <div class="msg-avatar">💁</div>
+                        <div class="bubble" data-en="👋 Hi! I'm your financial assistant. Click any option below to get instant advice on money matters. Each click gives you a different helpful tip!" data-te="👋 నమస్కారం! నేను మీ ఆర్థిక సహాయకురాలిని. డబ్బు విషయాలపై తక్షణ సలహా పొందడానికి క్రింద ఉన్న ఏదైనా ఎంపికపై క్లిక్ చేయండి. ప్రతి క్లిక్ మీకు వేరే ఉపయోగకరమైన చిట్కాను ఇస్తుంది!">
+                            👋 Hi! I'm your financial assistant. Click any option below to get instant advice on money matters. Each click gives you a different helpful tip!
+                        </div>
+                    </div>
+                </div>
+                <div class="assistant-options" id="assistantOptions">
+                    <button onclick="askAssistant('saving')">💰 Saving Tips</button>
+                    <button onclick="askAssistant('investing')">📈 Investing Guide</button>
+                    <button onclick="askAssistant('budget')">📋 Budgeting Help</button>
+                    <button onclick="askAssistant('scam')">🛡️ Scam Protection</button>
+                    <button onclick="askAssistant('freedom')">💪 Financial Freedom</button>
+                    <button onclick="askAssistant('emergency')">🏦 Emergency Fund</button>
+                    <button onclick="askAssistant('credit')">💳 Credit Score</button>
+                    <button onclick="askAssistant('goal')">🎯 Goal Setting</button>
+                    <button onclick="askAssistant('invest')">📊 Smart Investing</button>
+                    <button onclick="askAssistant('women')">👩 Women & Money</button>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            FINANCIAL CHALLENGES - WITH UNDO/REDO
+            ========================================== -->
+            <div class="challenges-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-trophy"></i> <span data-en="💪 30-Day Financial Challenges" data-te="💪 30-రోజుల ఆర్థిక ఛాలెంజ్లు">💪 30-Day Financial Challenges</span></h2>
+                    <div class="challenge-controls">
+                        <button onclick="undoAllChallenges()" id="undoAllBtn" disabled>
+                            <i class="fas fa-undo"></i> <span data-en="Undo All" data-te="అన్నీ రద్దు చేయి">Undo All</span>
+                        </button>
+                        <button onclick="redoAllChallenges()" id="redoAllBtn" disabled>
+                            <span data-en="Redo All" data-te="అన్నీ తిరిగి చేయి">Redo All</span> <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="challenges-grid" id="challengesGrid">
+                    <!-- Challenges inserted by JS -->
+                </div>
+            </div>
+
+            <!-- ==========================================
+            ENHANCED SAVINGS GOAL TRACKER
+            ========================================== -->
+            <div class="goal-tracker">
+                <div class="section-header">
+                    <h2><i class="fas fa-bullseye"></i> <span data-en="🎯 My Savings Goal Tracker" data-te="🎯 నా పొదుపు లక్ష్య ట్రాకర్">🎯 My Savings Goal Tracker</span></h2>
+                    <p class="subtitle" data-en="Set, track, and achieve your savings goals. Every rupee saved brings you closer to financial freedom!" data-te="మీ పొదుపు లక్ష్యాలను నిర్దేశించండి, ట్రాక్ చేయండి మరియు సాధించండి. ప్రతి రూపాయి పొదుపు మిమ్మల్ని ఆర్థిక స్వేచ్ఛకు దగ్గరగా తీసుకువస్తుంది!">
+                        Set, track, and achieve your savings goals. Every rupee saved brings you closer to financial freedom!
+                    </p>
+                </div>
+                <div class="goal-input-group">
+                    <div class="input-field">
+                        <label data-en="🎯 Goal Amount (₹)" data-te="🎯 లక్ష్య మొత్తం (₹)">🎯 Goal Amount (₹)</label>
+                        <input type="number" id="goalAmount" placeholder="100000" value="100000" min="1000" step="1000" />
+                    </div>
+                    <div class="input-field">
+                        <label data-en="💰 Current Savings (₹)" data-te="💰 ప్రస్తుత పొదుపు (₹)">💰 Current Savings (₹)</label>
+                        <input type="number" id="currentSavings" placeholder="25000" value="25000" min="0" step="1000" />
+                    </div>
+                    <div class="input-field">
+                        <label data-en="⏰ Monthly Saving (₹)" data-te="⏰ నెలవారీ పొదుపు (₹)">⏰ Monthly Saving (₹)</label>
+                        <input type="number" id="monthlySaving" placeholder="5000" value="5000" min="100" step="500" />
+                    </div>
+                    <div class="input-field" style="display:flex; align-items:flex-end;">
+                        <button class="btn-update" onclick="updateGoal()">
+                            <span data-en="Update Goal" data-te="లక్ష్యాన్ని నవీకరించండి">Update Goal</span> <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="goal-progress" id="goalProgress">
+                    <div class="progress-item">
+                        <div class="value" id="goalProgressPercent">0%</div>
+                        <div class="label" data-en="Progress" data-te="పురోగతి">Progress</div>
+                        <div class="sub-value" id="progressBarVisual" style="font-size:0.7rem; color:var(--primary);">⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛</div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="value" id="goalRemaining">₹0</div>
+                        <div class="label" data-en="Remaining" data-te="మిగిలింది">Remaining</div>
+                    </div>
+                    <div class="progress-item" style="border-color: var(--gold);">
+                        <div class="value" style="color: var(--gold); font-size:1.2rem;" id="goalStatus" data-en="💪 Keep Going!" data-te="💪 కొనసాగించండి!">💪 Keep Going!</div>
+                        <div class="label" data-en="Status" data-te="స్థితి">Status</div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="value" id="goalTime">0 <span data-en="months" data-te="నెలలు">months</span></div>
+                        <div class="label" data-en="Estimated Time" data-te="అంచనా సమయం">Estimated Time</div>
+                    </div>
+                    <div class="progress-item" style="border-color: var(--primary);">
+                        <div class="value" style="color: var(--primary);" id="totalSaved">₹0</div>
+                        <div class="label" data-en="Total Savings" data-te="మొత్తం పొదుపు">Total Savings</div>
+                    </div>
+                    <div class="progress-item" style="border-color: var(--success);">
+                        <div class="value" style="color: var(--success);" id="targetDate">-</div>
+                        <div class="label" data-en="Target Date" data-te="లక్ష్య తేదీ">Target Date</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            RESOURCES
+            ========================================== -->
+            <div class="resources-section">
+                <h2 data-en="📚 Financial Resources for Women" data-te="📚 మహిళల కోసం ఆర్థిక వనరులు">📚 Financial Resources for Women</h2>
+                <p data-en="Explore these trusted resources to deepen your financial knowledge and take control of your money." data-te="మీ ఆర్థిక జ్ఞానాన్ని పెంచుకోవడానికి మరియు మీ డబ్బును నియంత్రించడానికి ఈ విశ్వసనీయ వనరులను అన్వేషించండి.">
+                    Explore these trusted resources to deepen your financial knowledge and take control of your money.
+                </p>
+                <div class="resource-grid">
+                    <div class="resource-card" onclick="window.open('https://www.rbi.org.in', '_blank')">
+                        <span class="icon">🏛️</span>
+                        <h4 data-en="RBI - Banking Ombudsman" data-te="RBI - బ్యాంకింగ్ అంబుడ్స్మన్">RBI - Banking Ombudsman</h4>
+                        <div class="sub">rbi.org.in</div>
+                    </div>
+                    <div class="resource-card" onclick="window.open('https://www.sebi.gov.in', '_blank')">
+                        <span class="icon">📊</span>
+                        <h4 data-en="SEBI - Investor Protection" data-te="SEBI - పెట్టుబడిదారుల రక్షణ">SEBI - Investor Protection</h4>
+                        <div class="sub">sebi.gov.in</div>
+                    </div>
+                    <div class="resource-card" onclick="window.open('https://www.nseindia.com', '_blank')">
+                        <span class="icon">📈</span>
+                        <h4 data-en="NSE - Market Education" data-te="NSE - మార్కెట్ విద్య">NSE - Market Education</h4>
+                        <div class="sub">nseindia.com</div>
+                    </div>
+                    <div class="resource-card" onclick="window.open('https://www.investor.gov.in', '_blank')">
+                        <span class="icon">💡</span>
+                        <h4 data-en="Investor Education" data-te="పెట్టుబడిదారుల విద్య">Investor Education</h4>
+                        <div class="sub">investor.gov.in</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            FOOTER
+            ========================================== -->
+            <div class="page-footer">
+                <p>
+                    <span class="hearts">❤️</span>
+                    <span data-en="Financial freedom is the foundation of independence. Take control of your money, take control of your life." data-te="ఆర్థిక స్వేచ్ఛ స్వాతంత్ర్యానికి పునాది. మీ డబ్బును నియంత్రించండి, మీ జీవితాన్ని నియంత్రించండి.">
+                        Financial freedom is the foundation of independence. Take control of your money, take control of your life.
+                    </span>
+                    <span class="hearts">❤️</span>
+                </p>
+                <p style="margin-top: 6px; font-size: 0.75rem; opacity: 0.7;">
+                    SafeHer+ — <span data-en="Empowering women through financial literacy &amp; independence." data-te="ఆర్థిక అక్షరాస్యత &amp; స్వాతంత్ర్యం ద్వారా మహిళలను శక్తివంతం చేయడం.">Empowering women through financial literacy &amp; independence.</span>
+                </p>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ==========================================
+    JAVASCRIPT - Firebase Integration
+    ========================================== -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        // =============================================
+        // FIREBASE CONFIG
+        // =============================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyA_ipIK6attux-E9ZfSYRWQKHV73ik9Hhg",
+            authDomain: "womens-6129e.firebaseapp.com",
+            projectId: "womens-6129e",
+            storageBucket: "womens-6129e.firebasestorage.app",
+            messagingSenderId: "310983427664",
+            appId: "1:310983427664:web:ae47cebf3fcaca0f89b355"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // =============================================
+        // LANGUAGE FUNCTIONS
+        // =============================================
+        let currentLanguage = 'en';
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-toggle button').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang));
+            });
+            document.querySelectorAll('[data-en][data-te]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`) || el.textContent;
+            });
+            localStorage.setItem('preferredLanguage', lang);
+            
+            // Re-render quiz with new language
+            renderQuiz();
+        }
+
+        // =============================================
+        // QUIZ DATA - 10 Unique Questions
+        // =============================================
+        const allQuizQuestions = [{
+            id: 1,
+            questionEn: 'What is the 50/30/20 rule in personal finance?',
+            questionTe: 'వ్యక్తిగత ఆర్థిక నిర్వహణలో 50/30/20 నియమం అంటే ఏమిటి?',
+            options: [
+                '50% Needs, 30% Wants, 20% Savings',
+                '50% Savings, 30% Needs, 20% Wants',
+                '50% Wants, 30% Needs, 20% Savings'
+            ],
+            correct: 0,
+            explanationEn: '✅ The 50/30/20 rule suggests spending 50% on needs, 30% on wants, and 20% on savings and debt repayment.',
+            explanationTe: '✅ 50/30/20 నియమం 50% అవసరాలపై, 30% కోరికలపై, 20% పొదుపు మరియు రుణ చెల్లింపుపై ఖర్చు చేయాలని సూచిస్తుంది.'
+        }, {
+            id: 2,
+            questionEn: 'What is an emergency fund?',
+            questionTe: 'అత్యవసర నిధి అంటే ఏమిటి?',
+            options: [
+                'Money saved for vacations and shopping',
+                'Savings to cover 3-6 months of essential expenses',
+                'Money invested in the stock market'
+            ],
+            correct: 1,
+            explanationEn: '✅ An emergency fund is savings set aside to cover unexpected expenses or job loss, typically 3-6 months of essential expenses.',
+            explanationTe: '✅ అత్యవసర నిధి అనేది అనూహ్య ఖర్చులు లేదా ఉద్యోగ నష్టం కోసం పక్కన పెట్టిన పొదుపు, సాధారణంగా 3-6 నెలల అవసరమైన ఖర్చులు.'
+        }, {
+            id: 3,
+            questionEn: 'What should you do before making a major purchase?',
+            questionTe: 'పెద్ద కొనుగోలు చేయడానికి ముందు మీరు ఏమి చేయాలి?',
+            options: [
+                'Buy immediately without thinking',
+                'Research, compare prices, and check your budget',
+                'Borrow money from anyone available'
+            ],
+            correct: 1,
+            explanationEn: '✅ Always research, compare prices, and ensure the purchase fits within your budget before making a big financial decision.',
+            explanationTe: '✅ పెద్ద ఆర్థిక నిర్ణయం తీసుకునే ముందు ఎల్లప్పుడూ పరిశోధన చేయండి, ధరలను సరిపోల్చండి మరియు కొనుగోలు మీ బడ్జెట్కు సరిపోతుందని నిర్ధారించుకోండి.'
+        }, {
+            id: 4,
+            questionEn: 'What is the most important rule of investing for beginners?',
+            questionTe: 'ప్రారంభకులకు పెట్టుబడి యొక్క అతి ముఖ్యమైన నియమం ఏమిటి?',
+            options: [
+                'Invest all your money in one place',
+                'Diversify your investments and start early',
+                'Invest only in stocks'
+            ],
+            correct: 1,
+            explanationEn: '✅ Diversification reduces risk. Start investing early to benefit from compound interest and long-term growth.',
+            explanationTe: '✅ వైవిధ్యకరణ ప్రమాదాన్ని తగ్గిస్తుంది. చక్రవడ్డీ మరియు దీర్ఘకాలిక వృద్ధి ప్రయోజనాల కోసం ముందుగానే పెట్టుబడి ప్రారంభించండి.'
+        }, {
+            id: 5,
+            questionEn: 'What should you do if you receive a suspicious call asking for your banking OTP?',
+            questionTe: 'మీ బ్యాంకింగ్ OTP కోసం అడుగుతూ అనుమానాస్పద కాల్ వచ్చినప్పుడు మీరు ఏమి చేయాలి?',
+            options: [
+                'Share the OTP to help the caller',
+                'Never share OTP and report the call immediately',
+                'Ask them to call back later'
+            ],
+            correct: 1,
+            explanationEn: '✅ Never share your OTP with anyone. Banks never ask for OTP. Report such calls to the cyber crime portal immediately.',
+            explanationTe: '✅ మీ OTPని ఎవరితోనూ పంచుకోవద్దు. బ్యాంకులు OTP అడగవు. అటువంటి కాల్లను వెంటనే సైబర్ క్రైమ్ పోర్టల్కు నివేదించండి.'
+        }, {
+            id: 6,
+            questionEn: 'What is the best way to build a good credit score?',
+            questionTe: 'మంచి క్రెడిట్ స్కోర్ పొందడానికి ఉత్తమ మార్గం ఏమిటి?',
+            options: [
+                'Pay your credit card bills in full and on time',
+                'Never use credit cards',
+                'Apply for multiple credit cards at once'
+            ],
+            correct: 0,
+            explanationEn: '✅ Paying your bills on time and in full is the most effective way to build and maintain a good credit score.',
+            explanationTe: '✅ మీ బిల్లులను సమయానికి మరియు పూర్తిగా చెల్లించడం మంచి క్రెడిట్ స్కోర్ నిర్మించడానికి మరియు నిర్వహించడానికి అత్యంత ప్రభావవంతమైన మార్గం.'
+        }, {
+            id: 7,
+            questionEn: 'What is compound interest?',
+            questionTe: 'చక్రవడ్డీ అంటే ఏమిటి?',
+            options: [
+                'Interest paid on the original amount only',
+                'Interest earned on both the principal and accumulated interest',
+                'Interest charged by credit card companies'
+            ],
+            correct: 1,
+            explanationEn: '✅ Compound interest is interest calculated on the initial principal and also on the accumulated interest of previous periods. It\'s the "interest on interest" effect!',
+            explanationTe: '✅ చక్రవడ్డీ అనేది ప్రారంభ అసలు మరియు మునుపటి వ్యవధుల సంచిత వడ్డీపై లెక్కించబడుతుంది. ఇది "వడ్డీపై వడ్డీ" ప్రభావం!'
+        }, {
+            id: 8,
+            questionEn: 'What is a Systematic Investment Plan (SIP)?',
+            questionTe: 'సిస్టమాటిక్ ఇన్వెస్ట్మెంట్ ప్లాన్ (SIP) అంటే ఏమిటి?',
+            options: [
+                'A one-time large investment',
+                'A regular fixed amount invested monthly in mutual funds',
+                'A government savings scheme'
+            ],
+            correct: 1,
+            explanationEn: '✅ SIP is a disciplined way to invest a fixed amount regularly (monthly/quarterly) in mutual funds. It helps in rupee cost averaging and builds wealth over time.',
+            explanationTe: '✅ SIP అనేది మ్యూచువల్ ఫండ్స్లో క్రమం తప్పకుండా (నెలవారీ/త్రైమాసిక) నిర్ణీత మొత్తాన్ని పెట్టుబడి పెట్టే క్రమశిక్షణా పద్ధతి. ఇది రూపాయి ధర సగటును సాధించడంలో సహాయపడుతుంది మరియు కాలక్రమేణా సంపదను పెంచుతుంది.'
+        }, {
+            id: 9,
+            questionEn: 'Why is diversification important in investing?',
+            questionTe: 'పెట్టుబడిలో వైవిధ్యకరణ ఎందుకు ముఖ్యమైనది?',
+            options: [
+                'It guarantees high returns',
+                'It reduces risk by spreading investments across different assets',
+                'It makes taxes easier'
+            ],
+            correct: 1,
+            explanationEn: '✅ Diversification spreads your investments across different asset classes, sectors, and geographies to reduce the impact of any single investment\'s poor performance.',
+            explanationTe: '✅ వైవిధ్యకరణ మీ పెట్టుబడులను వేర్వేరు ఆస్తి తరగతులు, రంగాలు మరియు ప్రాంతాలలో విస్తరిస్తుంది, ఏదైనా ఒక పెట్టుబడి పేలవమైన పనితీరు ప్రభావాన్ని తగ్గిస్తుంది.'
+        }, {
+            id: 10,
+            questionEn: 'What does "inflation" mean for your money?',
+            questionTe: 'మీ డబ్బుకు "ద్రవ్యోల్బణం" అంటే ఏమిటి?',
+            options: [
+                'Money becomes more valuable over time',
+                'The purchasing power of money decreases over time',
+                'Money earns more interest in banks'
+            ],
+            correct: 1,
+            explanationEn: '✅ Inflation means that the purchasing power of your money decreases over time. The same amount of money buys fewer goods and services than before.',
+            explanationTe: '✅ ద్రవ్యోల్బణం అంటే మీ డబ్బు కొనుగోలు శక్తి కాలక్రమేణా తగ్గుతుంది. అదే మొత్తం డబ్బు ఇంతకు ముందు కంటే తక్కువ వస్తువులు మరియు సేవలను కొనుగోలు చేస్తుంది.'
+        }];
+
+        let quizQuestions = [];
+        let quizScore = 0;
+        let answeredQuestions = new Set();
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function getRandomQuestions() {
+            // Get 6 random questions from the pool of 10
+            const shuffled = shuffleArray(allQuizQuestions);
+            return shuffled.slice(0, 6);
+        }
+
+        function renderQuiz() {
+            // Get random questions each time (different every page load)
+            quizQuestions = getRandomQuestions();
+            quizScore = 0;
+            answeredQuestions = new Set();
+
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            
+            quizQuestions.forEach((q, index) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-question';
+                div.id = `q-${q.id}`;
+                const questionText = currentLanguage === 'te' ? q.questionTe : q.questionEn;
+                div.innerHTML = `
+                            <div class="q-text">${index + 1}. ${questionText}</div>
+                            <div class="options" id="options-${q.id}">
+                                ${q.options.map((opt, i) => `
+                                    <button onclick="selectAnswer(${q.id}, ${i})" data-index="${i}" id="opt-${q.id}-${i}">
+                                        ${String.fromCharCode(65 + i)}. ${opt}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div class="feedback" id="feedback-${q.id}"></div>
+                        `;
+                container.appendChild(div);
+            });
+            updateQuizScore();
+        }
+
+        function selectAnswer(qId, selected) {
+            const question = quizQuestions.find(q => q.id === qId);
+            if (!question) return;
+
+            const buttons = document.querySelectorAll(`#options-${qId} button`);
+            const feedback = document.getElementById(`feedback-${qId}`);
+
+            // If already answered, reset and allow re-answer
+            if (answeredQuestions.has(qId)) {
+                buttons.forEach((btn, i) => {
+                    btn.disabled = false;
+                    btn.className = '';
+                    btn.style.borderColor = '';
+                    btn.style.background = '';
+                    btn.style.color = '';
+                });
+                feedback.className = 'feedback';
+                feedback.textContent = '';
+                answeredQuestions.delete(qId);
+                quizScore = Math.max(0, quizScore - 1);
+                updateQuizScore();
+                return;
+            }
+
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === question.correct) {
+                    btn.classList.add('correct');
+                } else if (i === selected && selected !== question.correct) {
+                    btn.classList.add('wrong');
+                }
+                if (i === selected) {
+                    btn.classList.add('selected');
+                }
+            });
+
+            const isCorrect = selected === question.correct;
+            if (isCorrect) quizScore++;
+
+            const explanation = currentLanguage === 'te' ? question.explanationTe : question.explanationEn;
+            feedback.textContent = explanation;
+            feedback.className = `feedback show ${isCorrect ? 'correct' : 'wrong'}`;
+
+            answeredQuestions.add(qId);
+            updateQuizScore();
+        }
+
+        function updateQuizScore() {
+            const scoreEl = document.getElementById('quizScore');
+            const total = quizQuestions.length;
+            if (currentLanguage === 'te') {
+                scoreEl.innerHTML = `స్కోర్: ${quizScore}/${total}`;
+            } else {
+                scoreEl.innerHTML = `Score: ${quizScore}/${total}`;
+            }
+        }
+
+        // =============================================
+        // FINANCIAL ASSISTANT - Multiple Responses
+        // =============================================
+        const assistantResponses = {
+            saving: {
+                en: [
+                    '💰 **Start Small**: Save just ₹100 a day. Over a year, that\'s ₹36,500! 💪',
+                    '💰 **The 30-Day Rule**: Wait 30 days before making a non-essential purchase. You\'ll save more!',
+                    '💰 **Automate Savings**: Set up auto-transfer to your savings account on salary day. "Pay yourself first"!',
+                    '💰 **Track Expenses**: Use a simple notebook or app to track every rupee for 30 days. You\'ll be surprised!',
+                    '💰 **Emergency Fund**: Aim to save 3-6 months of expenses. Start with ₹500 this week! 🎯',
+                    '💰 **50/30/20 Rule**: 50% Needs, 30% Wants, 20% Savings. This simple rule works wonders!'
+                ],
+                te: [
+                    '💰 **చిన్నగా ప్రారంభించండి**: రోజుకు ₹100 ఆదా చేయండి. ఒక సంవత్సరంలో, అది ₹36,500! 💪',
+                    '💰 **30-రోజుల నియమం**: అవసరం లేని కొనుగోలు చేసే ముందు 30 రోజులు వేచి ఉండండి. మీరు ఎక్కువ ఆదా చేస్తారు!',
+                    '💰 **పొదుపును ఆటోమేట్ చేయండి**: జీతం వచ్చే రోజున మీ పొదుపు ఖాతాకు ఆటో-ట్రాన్స్ఫర్ సెటప్ చేయండి. "మీకు ముందుగా చెల్లించండి"!',
+                    '💰 **ఖర్చులను ట్రాక్ చేయండి**: 30 రోజులు ప్రతి రూపాయిని ట్రాక్ చేయడానికి సాధారణ నోట్బుక్ లేదా యాప్ ఉపయోగించండి. మీరు ఆశ్చర్యపోతారు!',
+                    '💰 **అత్యవసర నిధి**: 3-6 నెలల ఖర్చులను ఆదా చేయాలని లక్ష్యంగా పెట్టుకోండి. ఈ వారం ₹500తో ప్రారంభించండి! 🎯',
+                    '💰 **50/30/20 నియమం**: 50% అవసరాలు, 30% కోరికలు, 20% పొదుపు. ఈ సాధారణ నియమం అద్భుతాలు చేస్తుంది!'
+                ]
+            },
+            investing: {
+                en: [
+                    '📈 **Start Early**: Even ₹500/month in an SIP can grow to lakhs over 20 years thanks to compound interest!',
+                    '📈 **Diversify**: Don\'t put all your money in one place. Spread across mutual funds, stocks, and fixed deposits.',
+                    '📈 **SIP is Your Friend**: Start a Systematic Investment Plan with just ₹500/month. Consistency beats timing!',
+                    '📈 **Risk Management**: As a beginner, start with low-risk investments like index funds or debt funds.',
+                    '📈 **Long-Term Vision**: Investing is a marathon, not a sprint. Stay invested for long-term wealth creation!',
+                    '📈 **Get Professional Help**: Consult a SEBI-registered financial advisor for personalized guidance.'
+                ],
+                te: [
+                    '📈 **ముందుగా ప్రారంభించండి**: SIPలో నెలకు ₹500 కూడా చక్రవడ్డీ కారణంగా 20 సంవత్సరాలలో లక్షల్లోకి పెరుగుతుంది!',
+                    '📈 **వైవిధ్యకరణ**: మీ డబ్బంతా ఒకే చోట పెట్టవద్దు. మ్యూచువల్ ఫండ్స్, స్టాక్స్ మరియు ఫిక్స్డ్ డిపాజిట్లలో విస్తరించండి.',
+                    '📈 **SIP మీ స్నేహితుడు**: కేవలం ₹500/నెలతో సిస్టమాటిక్ ఇన్వెస్ట్మెంట్ ప్లాన్ ప్రారంభించండి. స్థిరత్వం సమయాన్ని ఓడిస్తుంది!',
+                    '📈 **రిస్క్ మేనేజ్మెంట్**: ప్రారంభకులుగా, ఇండెక్స్ ఫండ్స్ లేదా డెట్ ఫండ్స్ వంటి తక్కువ-రిస్క్ పెట్టుబడులతో ప్రారంభించండి.',
+                    '📈 **దీర్ఘకాలిక దృష్టి**: పెట్టుబడి అనేది స్ప్రింట్ కాదు, మారథాన్. దీర్ఘకాలిక సంపద సృష్టి కోసం పెట్టుబడి పెట్టండి!',
+                    '📈 **నిపుణుల సహాయం పొందండి**: వ్యక్తిగత మార్గదర్శకత్వం కోసం SEBI-రిజిస్టర్డ్ ఆర్థిక సలహాదారుని సంప్రదించండి.'
+                ]
+            },
+            budget: {
+                en: [
+                    '📋 **50/30/20 Rule**: 50% for needs, 30% for wants, 20% for savings. Simple and effective!',
+                    '📋 **Track for 30 Days**: Write down EVERY expense for 30 days. You\'ll find leaks you never knew existed!',
+                    '📋 **Use Budget Apps**: Apps like Walnut, MoneyView, or even Excel can help you track spending easily.',
+                    '📋 **Review Monthly**: Review your budget at the end of each month. Celebrate wins, learn from overspending!',
+                    '📋 **Set Categories**: Divide expenses into categories: rent, food, transport, entertainment, savings.',
+                    '📋 **Emergency First**: Always budget for emergency savings before spending on non-essentials!'
+                ],
+                te: [
+                    '📋 **50/30/20 నియమం**: 50% అవసరాలకు, 30% కోరికలకు, 20% పొదుపుకు. సరళమైన మరియు ప్రభావవంతమైన!',
+                    '📋 **30 రోజులు ట్రాక్ చేయండి**: 30 రోజులు ప్రతి ఖర్చును రాయండి. మీకు తెలియని లీక్లను మీరు కనుగొంటారు!',
+                    '📋 **బడ్జెట్ యాప్లను ఉపయోగించండి**: Walnut, MoneyView వంటి యాప్లు లేదా Excel కూడా ఖర్చులను సులభంగా ట్రాక్ చేయడంలో సహాయపడతాయి.',
+                    '📋 **నెలవారీ సమీక్ష**: ప్రతి నెల చివరిలో మీ బడ్జెట్ను సమీక్షించండి. విజయాలను జరుపుకోండి, అధిక ఖర్చు నుండి నేర్చుకోండి!',
+                    '📋 **వర్గాలను సెట్ చేయండి**: ఖర్చులను వర్గాలుగా విభజించండి: అద్దె, ఆహారం, రవాణా, వినోదం, పొదుపు.',
+                    '📋 **ముందుగా అత్యవసరం**: అవసరం లేని వాటిపై ఖర్చు చేయడానికి ముందు ఎల్లప్పుడూ అత్యవసర పొదుపు కోసం బడ్జెట్ చేయండి!'
+                ]
+            },
+            scam: {
+                en: [
+                    '🛡️ **Never Share OTP**: Banks NEVER ask for OTP. If someone asks, it\'s a scam! Report immediately.',
+                    '🛡️ **Verify Calls**: Call your bank\'s official number to verify any suspicious call you receive.',
+                    '🛡️ **No Clicking**: Never click on links in suspicious SMS or emails. Go directly to the official website.',
+                    '🛡️ **Use Secure Apps**: Only use official banking apps from trusted sources. Avoid third-party apps.',
+                    '🛡️ **Report Immediately**: Report cyber fraud at cybercrime.gov.in. Time is critical!',
+                    '🛡️ **Strong Passwords**: Use unique, strong passwords for each financial account. Use a password manager!'
+                ],
+                te: [
+                    '🛡️ **OTP ఎప్పుడూ షేర్ చేయవద్దు**: బ్యాంకులు OTP అడగవు. ఎవరైనా అడిగితే, అది మోసం! వెంటనే నివేదించండి.',
+                    '🛡️ **కాల్లను ధృవీకరించండి**: మీకు వచ్చిన ఏదైనా అనుమానాస్పద కాల్ను ధృవీకరించడానికి మీ బ్యాంకు అధికారిక నంబర్కు కాల్ చేయండి.',
+                    '🛡️ **క్లిక్ చేయవద్దు**: అనుమానాస్పద SMS లేదా ఇమెయిల్లలోని లింక్లపై ఎప్పుడూ క్లిక్ చేయవద్దు. నేరుగా అధికారిక వెబ్సైట్కు వెళ్లండి.',
+                    '🛡️ **సురక్షిత యాప్లను ఉపయోగించండి**: విశ్వసనీయ మూలాల నుండి అధికారిక బ్యాంకింగ్ యాప్లను మాత్రమే ఉపయోగించండి. థర్డ్-పార్టీ యాప్లను నివారించండి.',
+                    '🛡️ **వెంటనే నివేదించండి**: cybercrime.gov.inలో సైబర్ మోసాన్ని నివేదించండి. సమయం కీలకం!',
+                    '🛡️ **బలమైన పాస్వర్డ్లు**: ప్రతి ఆర్థిక ఖాతా కోసం ప్రత్యేకమైన, బలమైన పాస్వర్డ్లను ఉపయోగించండి. పాస్వర్డ్ మేనేజర్ను ఉపయోగించండి!'
+                ]
+            },
+            freedom: {
+                en: [
+                    '💪 **Financial Freedom = Options**: Having money gives you the freedom to choose how to live your life!',
+                    '💪 **Start Now**: The best time to start your financial freedom journey was yesterday. The second best is today!',
+                    '💪 **Multiple Streams**: Build multiple income streams - salary, investments, side hustle, rental income.',
+                    '💪 **Emergency Fund First**: Build a 6-month emergency fund before you start investing aggressively.',
+                    '💪 **Passive Income**: Aim to create passive income that covers your basic expenses. That\'s true freedom!',
+                    '💪 **Think Long Term**: Financial freedom is a 10-20 year journey. Stay patient and consistent!'
+                ],
+                te: [
+                    '💪 **ఆర్థిక స్వేచ్ఛ = ఎంపికలు**: డబ్బు ఉండటం మీకు ఎలా జీవించాలో ఎంచుకునే స్వేచ్ఛను ఇస్తుంది!',
+                    '💪 **ఇప్పుడే ప్రారంభించండి**: మీ ఆర్థిక స్వేచ్ఛ ప్రయాణాన్ని ప్రారంభించడానికి ఉత్తమ సమయం నిన్న. రెండవ ఉత్తమ సమయం ఈ రోజు!',
+                    '💪 **బహుళ వనరులు**: బహుళ ఆదాయ వనరులను నిర్మించండి - జీతం, పెట్టుబడులు, సైడ్ హస్టల్, అద్దె ఆదాయం.',
+                    '💪 **ముందుగా అత్యవసర నిధి**: దూకుడుగా పెట్టుబడి ప్రారంభించే ముందు 6-నెలల అత్యవసర నిధిని నిర్మించండి.',
+                    '💪 **నిష్క్రియ ఆదాయం**: మీ ప్రాథమిక ఖర్చులను కవర్ చేసే నిష్క్రియ ఆదాయాన్ని సృష్టించాలని లక్ష్యంగా పెట్టుకోండి. అదే నిజమైన స్వేచ్ఛ!',
+                    '💪 **దీర్ఘకాలిక ఆలోచన**: ఆర్థిక స్వేచ్ఛ 10-20 సంవత్సరాల ప్రయాణం. ఓపికగా మరియు స్థిరంగా ఉండండి!'
+                ]
+            },
+            emergency: {
+                en: [
+                    '🏦 **3-6 Months Rule**: Save enough to cover 3-6 months of your essential expenses.',
+                    '🏦 **Start Small**: Begin with a goal of ₹10,000. Then ₹25,000. Then ₹50,000. Build gradually!',
+                    '🏦 **Separate Account**: Keep your emergency fund in a separate savings account. Don\'t touch it for non-emergencies!',
+                    '🏦 **Liquid Access**: Your emergency fund should be easily accessible. Fixed deposits or savings accounts are best.',
+                    '🏦 **Monthly Contribution**: Add to your emergency fund every month, even if it\'s just ₹500.',
+                    '🏦 **Peace of Mind**: An emergency fund gives you peace of mind. You\'re prepared for life\'s surprises!'
+                ],
+                te: [
+                    '🏦 **3-6 నెలల నియమం**: మీ అవసరమైన ఖర్చులలో 3-6 నెలలను కవర్ చేయడానికి తగినంత ఆదా చేయండి.',
+                    '🏦 **చిన్నగా ప్రారంభించండి**: ₹10,000 లక్ష్యంతో ప్రారంభించండి. ఆపై ₹25,000. ఆపై ₹50,000. క్రమంగా నిర్మించండి!',
+                    '🏦 **ప్రత్యేక ఖాతా**: మీ అత్యవసర నిధిని ప్రత్యేక పొదుపు ఖాతాలో ఉంచండి. అత్యవసరం కాని వాటి కోసం దాన్ని తాకవద్దు!',
+                    '🏦 **తక్షణ ప్రాప్యత**: మీ అత్యవసర నిధికి సులభంగా ప్రాప్యత ఉండాలి. ఫిక్స్డ్ డిపాజిట్లు లేదా పొదుపు ఖాతాలు ఉత్తమం.',
+                    '🏦 **నెలవారీ సహకారం**: ప్రతి నెలా మీ అత్యవసర నిధికి జోడించండి, అది కేవలం ₹500 అయినా.',
+                    '🏦 **మనశ్శాంతి**: అత్యవసర నిధి మీకు మనశ్శాంతిని ఇస్తుంది. జీవితంలో ఆశ్చర్యాల కోసం మీరు సిద్ధంగా ఉన్నారు!'
+                ]
+            },
+            credit: {
+                en: [
+                    '💳 **Pay on Time**: Late payments hurt your credit score. Always pay credit card bills on time!',
+                    '💳 **Full Payment**: Pay your credit card bill in FULL every month. Avoid interest charges!',
+                    '💳 **Utilization**: Keep your credit utilization below 30% for a good credit score.',
+                    '💳 **Check Reports**: Check your credit report annually. Correct any errors immediately.',
+                    '💳 **Build Slowly**: A good credit score takes time. Start with a secured credit card if needed.',
+                    '💳 **Avoid Multiple Applications**: Too many credit inquiries can lower your score. Apply only when necessary.'
+                ],
+                te: [
+                    '💳 **సమయానికి చెల్లించండి**: ఆలస్యంగా చెల్లించడం మీ క్రెడిట్ స్కోర్ను దెబ్బతీస్తుంది. ఎల్లప్పుడూ క్రెడిట్ కార్డ్ బిల్లులను సమయానికి చెల్లించండి!',
+                    '💳 **పూర్తి చెల్లింపు**: ప్రతి నెలా మీ క్రెడిట్ కార్డ్ బిల్లును పూర్తిగా చెల్లించండి. వడ్డీ ఛార్జీలను నివారించండి!',
+                    '💳 **వినియోగం**: మంచి క్రెడిట్ స్కోర్ కోసం మీ క్రెడిట్ వినియోగాన్ని 30% కంటే తక్కువగా ఉంచండి.',
+                    '💳 **రిపోర్ట్లను తనిఖీ చేయండి**: ఏటా మీ క్రెడిట్ రిపోర్ట్ను తనిఖీ చేయండి. ఏవైనా లోపాలను వెంటనే సరిచేయండి.',
+                    '💳 **నెమ్మదిగా నిర్మించండి**: మంచి క్రెడిట్ స్కోర్ సమయం తీసుకుంటుంది. అవసరమైతే సెక్యూర్డ్ క్రెడిట్ కార్డ్తో ప్రారంభించండి.',
+                    '💳 **బహుళ అప్లికేషన్లను నివారించండి**: చాలా క్రెడిట్ విచారణలు మీ స్కోర్ను తగ్గించగలవు. అవసరమైనప్పుడు మాత్రమే దరఖాస్తు చేయండి.'
+                ]
+            },
+            goal: {
+                en: [
+                    '🎯 **SMART Goals**: Specific, Measurable, Achievable, Relevant, Time-bound. Make your goals SMART!',
+                    '🎯 **Break It Down**: Big goals can feel overwhelming. Break them into smaller monthly targets.',
+                    '🎯 **Write It Down**: Write down your financial goals. It makes them real and achievable!',
+                    '🎯 **Review Monthly**: Review your progress monthly. Celebrate small wins along the way!',
+                    '🎯 **Visual Reminder**: Keep your goal visible - on your phone, fridge, or mirror. Daily reminder!',
+                    '🎯 **Stay Accountable**: Share your goal with a trusted friend. Accountability helps you stay on track!'
+                ],
+                te: [
+                    '🎯 **SMART లక్ష్యాలు**: నిర్దిష్ట, కొలవదగిన, సాధించదగిన, సంబంధిత, సమయ-పరిమితి. మీ లక్ష్యాలను SMARTగా మార్చండి!',
+                    '🎯 **విభజించండి**: పెద్ద లక్ష్యాలు అధికంగా అనిపించవచ్చు. వాటిని చిన్న నెలవారీ లక్ష్యాలుగా విభజించండి.',
+                    '🎯 **రాయండి**: మీ ఆర్థిక లక్ష్యాలను రాయండి. ఇది వాటిని వాస్తవికంగా మరియు సాధించదగినదిగా చేస్తుంది!',
+                    '🎯 **నెలవారీ సమీక్ష**: మీ పురోగతిని నెలవారీ సమీక్షించండి. మార్గంలో చిన్న విజయాలను జరుపుకోండి!',
+                    '🎯 **దృశ్య రిమైండర్**: మీ లక్ష్యాన్ని కనిపించేలా ఉంచండి - మీ ఫోన్, ఫ్రిజ్ లేదా అద్దంపై. రోజువారీ రిమైండర్!',
+                    '🎯 **జవాబుదారీగా ఉండండి**: మీ లక్ష్యాన్ని విశ్వసనీయ స్నేహితురాలితో పంచుకోండి. జవాబుదారీత్వం మిమ్మల్ని ట్రాక్లో ఉంచడంలో సహాయపడుతుంది!'
+                ]
+            },
+            invest: {
+                en: [
+                    '📊 **Systematic Investment Plan (SIP)**: Start with ₹500/month. It\'s the easiest way to start investing!',
+                    '📊 **Index Funds**: Low-cost funds that track the market. Great for beginners!',
+                    '📊 **Diversification**: Don\'t put all eggs in one basket. Spread investments across different assets.',
+                    '📊 **Long-Term View**: The stock market goes up and down. Stay invested for the long term!',
+                    '📊 **Start Young**: The earlier you start, the more time your money has to grow through compound interest.',
+                    '📊 **Educate Yourself**: Read books, watch videos, and learn about investing. Knowledge is your best investment!'
+                ],
+                te: [
+                    '📊 **సిస్టమాటిక్ ఇన్వెస్ట్మెంట్ ప్లాన్ (SIP)**: ₹500/నెలతో ప్రారంభించండి. ఇది పెట్టుబడి ప్రారంభించడానికి సులభమైన మార్గం!',
+                    '📊 **ఇండెక్స్ ఫండ్స్**: మార్కెట్ను ట్రాక్ చేసే తక్కువ-ఖర్చు ఫండ్స్. ప్రారంభకులకు గొప్పది!',
+                    '📊 **వైవిధ్యకరణ**: అన్ని గుడ్లను ఒకే బుట్టలో పెట్టవద్దు. వేర్వేరు ఆస్తులలో పెట్టుబడులను విస్తరించండి.',
+                    '📊 **దీర్ఘకాలిక దృష్టి**: స్టాక్ మార్కెట్ పెరుగుతుంది మరియు తగ్గుతుంది. దీర్ఘకాలికంగా పెట్టుబడి పెట్టండి!',
+                    '📊 **చిన్న వయస్సులో ప్రారంభించండి**: మీరు ముందుగా ప్రారంభిస్తే, మీ డబ్బు చక్రవడ్డీ ద్వారా పెరగడానికి ఎక్కువ సమయం ఉంటుంది.',
+                    '📊 **మీకు విద్యను అందించండి**: పుస్తకాలు చదవండి, వీడియోలు చూడండి మరియు పెట్టుబడి గురించి తెలుసుకోండి. జ్ఞానమే మీ ఉత్తమ పెట్టుబడి!'
+                ]
+            },
+            women: {
+                en: [
+                    '👩 **Your Money, Your Power**: Financial independence gives you the power to make your own choices!',
+                    '👩 **Break the Taboo**: Talk about money with family and friends. Financial conversations are empowering!',
+                    '👩 **Invest in Yourself**: Invest in your education, skills, and personal growth. You are your best investment!',
+                    '👩 **Negotiate Confidently**: Learn to negotiate your salary and raises. You deserve to be paid fairly!',
+                    '👩 **Teach Others**: Share your financial knowledge with other women. Lift each other up!',
+                    '👩 **You Can Do It**: Millions of women have achieved financial freedom. You can too! 💪'
+                ],
+                te: [
+                    '👩 **మీ డబ్బు, మీ శక్తి**: ఆర్థిక స్వాతంత్ర్యం మీరు మీ స్వంత ఎంపికలు చేసుకునే శక్తిని ఇస్తుంది!',
+                    '👩 **నిషేధాన్ని విచ్ఛిన్నం చేయండి**: కుటుంబం మరియు స్నేహితులతో డబ్బు గురించి మాట్లాడండి. ఆర్థిక సంభాషణలు సాధికారతను ఇస్తాయి!',
+                    '👩 **మీలో పెట్టుబడి పెట్టండి**: మీ విద్య, నైపుణ్యాలు మరియు వ్యక్తిగత వృద్ధిలో పెట్టుబడి పెట్టండి. మీరే మీ ఉత్తమ పెట్టుబడి!',
+                    '👩 **నమ్మకంగా చర్చించండి**: మీ జీతం మరియు పెంపులను చర్చించడం నేర్చుకోండి. మీరు సరసమైన వేతనం పొందడానికి అర్హులు!',
+                    '👩 **ఇతరులకు నేర్పండి**: మీ ఆర్థిక జ్ఞానాన్ని ఇతర మహిళలతో పంచుకోండి. ఒకరినొకరు పైకి ఎత్తండి!',
+                    '👩 **మీరు చేయగలరు**: లక్షలాది మంది మహిళలు ఆర్థిక స్వేచ్ఛను సాధించారు. మీరు కూడా చేయగలరు! 💪'
+                ]
+            }
+        };
+
+        let assistantResponseIndex = {};
+
+        ['saving', 'investing', 'budget', 'scam', 'freedom', 'emergency', 'credit', 'goal', 'invest', 'women'].forEach(topic => {
+            assistantResponseIndex[topic] = 0;
+        });
+
+        function askAssistant(topic) {
+            const chat = document.getElementById('assistantChat');
+            const responses = assistantResponses[topic];
+            if (!responses) return;
+
+            const currentIndex = assistantResponseIndex[topic] || 0;
+            const responseList = currentLanguage === 'te' ? responses.te : responses.en;
+            const response = responseList[currentIndex % responseList.length];
+            assistantResponseIndex[topic] = (currentIndex + 1) % responseList.length;
+
+            const topicNames = {
+                'saving': { en: '💰 Saving Tips', te: '💰 పొదుపు చిట్కాలు' },
+                'investing': { en: '📈 Investing Guide', te: '📈 పెట్టుబడి మార్గదర్శి' },
+                'budget': { en: '📋 Budgeting Help', te: '📋 బడ్జెటింగ్ సహాయం' },
+                'scam': { en: '🛡️ Scam Protection', te: '🛡️ మోసాల రక్షణ' },
+                'freedom': { en: '💪 Financial Freedom', te: '💪 ఆర్థిక స్వేచ్ఛ' },
+                'emergency': { en: '🏦 Emergency Fund', te: '🏦 అత్యవసర నిధి' },
+                'credit': { en: '💳 Credit Score', te: '💳 క్రెడిట్ స్కోర్' },
+                'goal': { en: '🎯 Goal Setting', te: '🎯 లక్ష్య నిర్ధారణ' },
+                'invest': { en: '📊 Smart Investing', te: '📊 స్మార్ట్ పెట్టుబడి' },
+                'women': { en: '👩 Women & Money', te: '👩 మహిళలు & డబ్బు' }
+            };
+
+            const topicName = currentLanguage === 'te' ? topicNames[topic].te : topicNames[topic].en;
+
+            const userMsg = document.createElement('div');
+            userMsg.className = 'msg user';
+            userMsg.innerHTML = `
+                        <div class="msg-avatar">👤</div>
+                        <div class="bubble">${topicName}</div>
+                    `;
+            chat.appendChild(userMsg);
+
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'msg bot';
+                botMsg.innerHTML = `
+                            <div class="msg-avatar">💁</div>
+                            <div class="bubble">${response}</div>
+                        `;
+                chat.appendChild(botMsg);
+                chat.scrollTop = chat.scrollHeight;
+            }, 400);
+
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        // =============================================
+        // CHALLENGES - WITH UNDO/REDO HISTORY
+        // =============================================
+        const challenges = [{
+            id: 1,
+            icon: '📊',
+            titleEn: 'Track Every Rupee',
+            titleTe: 'ప్రతి రూపాయిని ట్రాక్ చేయండి',
+            descEn: 'Track all your expenses for 7 days. Write down everything you spend.',
+            descTe: '7 రోజులు మీ ఖర్చులను ట్రాక్ చేయండి. మీరు ఖర్చు చేసే ప్రతిదాన్ని రాయండి.',
+            progress: 0
+        }, {
+            id: 2,
+            icon: '🏦',
+            titleEn: 'Save ₹500 This Week',
+            titleTe: 'ఈ వారం ₹500 ఆదా చేయండి',
+            descEn: 'Find ways to save ₹500 this week - skip one coffee, cook at home, or walk instead of taking a cab.',
+            descTe: 'ఈ వారం ₹500 ఆదా చేసే మార్గాలను కనుగొనండి - ఒక కాఫీని దాటవేయండి, ఇంట్లో వండుకోండి లేదా క్యాబ్ తీసుకోకుండా నడవండి.',
+            progress: 0
+        }, {
+            id: 3,
+            icon: '📚',
+            titleEn: 'Learn One Financial Term',
+            titleTe: 'ఒక ఆర్థిక పదం నేర్చుకోండి',
+            descEn: 'Learn a new financial term today - compound interest, diversification, or mutual funds. Teach it to a friend!',
+            descTe: 'ఈ రోజు కొత్త ఆర్థిక పదాన్ని నేర్చుకోండి - చక్రవడ్డీ, వైవిధ్యకరణ, లేదా మ్యూచువల్ ఫండ్స్. దానిని ఒక స్నేహితురాలికి నేర్పండి!',
+            progress: 0
+        }, {
+            id: 4,
+            icon: '🎯',
+            titleEn: 'Set a Savings Goal',
+            titleTe: 'పొదుపు లక్ష్యాన్ని నిర్దేశించుకోండి',
+            descEn: 'Set a specific savings goal for the next 3 months and plan how you\'ll achieve it.',
+            descTe: 'తదుపరి 3 నెలల కోసం నిర్దిష్ట పొదుపు లక్ష్యాన్ని నిర్దేశించుకోండి మరియు మీరు దానిని ఎలా సాధిస్తారో ప్లాన్ చేయండి.',
+            progress: 0
+        }, {
+            id: 5,
+            icon: '🛡️',
+            titleEn: 'Review Your Digital Safety',
+            titleTe: 'మీ డిజిటల్ భద్రతను సమీక్షించండి',
+            descEn: 'Review all your financial app passwords and enable two-factor authentication where available.',
+            descTe: 'మీ అన్ని ఆర్థిక యాప్ పాస్వర్డ్లను సమీక్షించండి మరియు అందుబాటులో ఉన్న చోట రెండు-కారకాల ప్రామాణీకరణను ప్రారంభించండి.',
+            progress: 0
+        }];
+
+        let challengeHistory = [];
+        let currentHistoryIndex = -1;
+
+        function saveStateToHistory() {
+            const state = challenges.map(c => ({ ...c }));
+            // Remove any future states if we're in the middle of undo/redo
+            if (currentHistoryIndex < challengeHistory.length - 1) {
+                challengeHistory = challengeHistory.slice(0, currentHistoryIndex + 1);
+            }
+            challengeHistory.push(state);
+            currentHistoryIndex = challengeHistory.length - 1;
+            updateUndoRedoButtons();
+            saveChallenges();
+        }
+
+        function updateUndoRedoButtons() {
+            document.getElementById('undoAllBtn').disabled = currentHistoryIndex <= 0;
+            document.getElementById('redoAllBtn').disabled = currentHistoryIndex >= challengeHistory.length - 1;
+        }
+
+        function undoAllChallenges() {
+            if (currentHistoryIndex > 0) {
+                currentHistoryIndex--;
+                const state = challengeHistory[currentHistoryIndex];
+                state.forEach((s, i) => {
+                    challenges[i].progress = s.progress;
+                });
+                renderChallenges();
+                updateUndoRedoButtons();
+                saveChallenges();
+                showNotification('↩️ Undo successful!');
+            }
+        }
+
+        function redoAllChallenges() {
+            if (currentHistoryIndex < challengeHistory.length - 1) {
+                currentHistoryIndex++;
+                const state = challengeHistory[currentHistoryIndex];
+                state.forEach((s, i) => {
+                    challenges[i].progress = s.progress;
+                });
+                renderChallenges();
+                updateUndoRedoButtons();
+                saveChallenges();
+                showNotification('↪️ Redo successful!');
+            }
+        }
+
+        function renderChallenges() {
+            const grid = document.getElementById('challengesGrid');
+            grid.innerHTML = '';
+            challenges.forEach((c, index) => {
+                const div = document.createElement('div');
+                div.className = 'challenge-card';
+                const title = currentLanguage === 'te' ? c.titleTe : c.titleEn;
+                const desc = currentLanguage === 'te' ? c.descTe : c.descEn;
+                const progress = c.progress;
+                const completed = progress >= 100;
+                div.innerHTML = `
+                            <span class="challenge-icon">${c.icon}</span>
+                            <h4>${title}</h4>
+                            <p>${desc}</p>
+                            <div class="progress-bar">
+                                <div class="fill" style="width: ${progress}%;"></div>
+                            </div>
+                            <div class="challenge-status">
+                                <span>${progress}%</span>
+                                <button class="btn-start ${completed ? 'completed' : ''}" onclick="updateChallenge(${index})">
+                                    ${completed ? '✅ Done!' : 'Start Challenge'}
+                                </button>
+                            </div>
+                            <div class="challenge-undo-redo">
+                                <button onclick="undoChallenge(${index})" ${index === 0 ? 'disabled' : ''}>
+                                    <i class="fas fa-undo"></i> <span data-en="Undo" data-te="రద్దు చేయి">Undo</span>
+                                </button>
+                                <button onclick="redoChallenge(${index})" ${index === challenges.length - 1 ? 'disabled' : ''}>
+                                    <span data-en="Redo" data-te="తిరిగి చేయి">Redo</span> <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+                        `;
+                grid.appendChild(div);
+            });
+        }
+
+        function updateChallenge(index) {
+            const challenge = challenges[index];
+            if (challenge.progress >= 100) return;
+            const increment = Math.min(20, 100 - challenge.progress);
+            challenge.progress += increment;
+
+            // Save state before updating
+            saveStateToHistory();
+            renderChallenges();
+
+            if (challenge.progress >= 100) {
+                showNotification('🎉 Challenge Complete! You earned a badge!');
+            }
+        }
+
+        function undoChallenge(index) {
+            if (index > 0) {
+                const prevChallenge = challenges[index - 1];
+                challenges[index].progress = Math.max(0, prevChallenge.progress);
+                saveStateToHistory();
+                renderChallenges();
+                showNotification('↩️ Undo successful for this challenge!');
+            }
+        }
+
+        function redoChallenge(index) {
+            if (index < challenges.length - 1) {
+                const nextChallenge = challenges[index + 1];
+                challenges[index].progress = Math.min(100, nextChallenge.progress);
+                saveStateToHistory();
+                renderChallenges();
+                showNotification('↪️ Redo successful for this challenge!');
+            }
+        }
+
+        function saveChallenges() {
+            localStorage.setItem('financialChallenges', JSON.stringify(challenges));
+            localStorage.setItem('challengeHistory', JSON.stringify(challengeHistory));
+            localStorage.setItem('challengeHistoryIndex', JSON.stringify(currentHistoryIndex));
+        }
+
+        function loadChallenges() {
+            const saved = localStorage.getItem('financialChallenges');
+            if (saved) {
+                const data = JSON.parse(saved);
+                data.forEach((d, i) => {
+                    if (challenges[i]) challenges[i].progress = d.progress;
+                });
+            }
+
+            const historySaved = localStorage.getItem('challengeHistory');
+            if (historySaved) {
+                challengeHistory = JSON.parse(historySaved);
+                const indexSaved = localStorage.getItem('challengeHistoryIndex');
+                if (indexSaved !== null) {
+                    currentHistoryIndex = JSON.parse(indexSaved);
+                } else {
+                    currentHistoryIndex = challengeHistory.length - 1;
+                }
+            } else {
+                // Initialize history with current state
+                saveStateToHistory();
+            }
+            renderChallenges();
+            updateUndoRedoButtons();
+        }
+
+        // =============================================
+        // ENHANCED SAVINGS GOAL TRACKER
+        // =============================================
+        function updateGoal() {
+            const goal = parseFloat(document.getElementById('goalAmount').value) || 0;
+            const saved = parseFloat(document.getElementById('currentSavings').value) || 0;
+            const monthlySaving = parseFloat(document.getElementById('monthlySaving').value) || 0;
+
+            const percent = goal > 0 ? Math.min(100, Math.round((saved / goal) * 100)) : 0;
+            const remaining = Math.max(0, goal - saved);
+
+            document.getElementById('goalProgressPercent').textContent = `${percent}%`;
+            document.getElementById('goalRemaining').textContent = `₹${remaining.toLocaleString('en-IN')}`;
+            document.getElementById('totalSaved').textContent = `₹${saved.toLocaleString('en-IN')}`;
+
+            const barLength = 10;
+            const filled = Math.round((percent / 100) * barLength);
+            const empty = barLength - filled;
+            document.getElementById('progressBarVisual').textContent = '⬛'.repeat(filled) + '⬜'.repeat(empty);
+
+            const status = document.getElementById('goalStatus');
+            if (percent >= 100) {
+                status.textContent = '🎉 Goal Achieved!';
+                status.style.color = '#4CAF50';
+            } else if (percent >= 50) {
+                status.textContent = currentLanguage === 'te' ? '💪 కొనసాగించండి!' : '💪 Keep Going!';
+                status.style.color = '#FF9800';
+            } else if (percent >= 25) {
+                status.textContent = currentLanguage === 'te' ? '🌟 మంచి పురోగతి!' : '🌟 Good Progress!';
+                status.style.color = '#2196F3';
+            } else {
+                status.textContent = currentLanguage === 'te' ? '🚀 ప్రారంభించండి!' : '🚀 Start Saving!';
+                status.style.color = '#E91E63';
+            }
+
+            const months = monthlySaving > 0 ? Math.ceil(remaining / monthlySaving) : 0;
+            document.getElementById('goalTime').innerHTML = `${months} <span data-en="months" data-te="నెలలు">months</span>`;
+
+            const targetDate = months > 0 ? new Date() : null;
+            if (targetDate) {
+                targetDate.setMonth(targetDate.getMonth() + months);
+                const dateStr = targetDate.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+                document.getElementById('targetDate').textContent = dateStr;
+            } else {
+                document.getElementById('targetDate').textContent = '-';
+            }
+        }
+
+        // =============================================
+        // NOTIFICATION
+        // =============================================
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        padding: 15px 25px;
+                        background: white;
+                        border-radius: 10px;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                        border-left: 4px solid #4CAF50;
+                        z-index: 9999;
+                        font-family: 'Poppins', sans-serif;
+                        animation: slideIn 0.5s ease;
+                        max-width: 350px;
+                    `;
+            notification.innerHTML = `
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <i class="fas fa-check-circle" style="color:#4CAF50; font-size:20px;"></i>
+                            <span style="color:#1E293B; font-weight:500;">${message}</span>
+                        </div>
+                    `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease forwards';
+                setTimeout(() => {
+                    notification.remove();
+                }, 500);
+            }, 4000);
+        }
+
+        // =============================================
+        // SIDEBAR FUNCTIONS
+        // =============================================
+        function toggleSidebar() {
+            const sidebar = document.getElementById('mainSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar) sidebar.classList.toggle('open');
+            if (overlay) overlay.classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('mainSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar) sidebar.classList.remove('open');
+            if (overlay) overlay.classList.remove('active');
+        }
+
+        document.getElementById('sidebarOverlay')?.addEventListener('click', closeSidebar);
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) closeSidebar();
+            });
+        });
+
+        // =============================================
+        // LOGOUT
+        // =============================================
+        function logoutUser() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            }).catch(() => {
+                window.location.href = 'index.html';
+            });
+        }
+
+        // =============================================
+        // AUTH STATE LISTENER
+        // =============================================
+        auth.onAuthStateChanged((user) => {
+            if (!user) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const badge = document.getElementById('userBadgeName');
+            db.collection('users').doc(user.uid).get()
+                .then((doc) => {
+                    if (doc.exists) {
+                        const data = doc.data();
+                        const name = data.displayName || user.displayName || user.email.split('@')[0];
+                        badge.textContent = name;
+                        localStorage.setItem('userName', name);
+                    } else {
+                        const name = user.displayName || user.email.split('@')[0];
+                        badge.textContent = name;
+                        localStorage.setItem('userName', name);
+                    }
+                })
+                .catch(() => {
+                    const name = user.displayName || user.email.split('@')[0];
+                    badge.textContent = name;
+                    localStorage.setItem('userName', name);
+                });
+
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            setLanguage(savedLang);
+
+            // Initialize all components
+            renderQuiz();
+            loadChallenges();
+            updateGoal();
+        });
+
+        // =============================================
+        // CONSOLE WELCOME
+        // =============================================
+        console.log('%c💰 Financial Freedom - SafeHer+', 'font-size:24px; font-weight:bold; color:#E91E63;');
+        console.log('%c💪 Empower yourself with financial knowledge!', 'font-size:14px; color:#9C27B0;');
+        console.log('%c🌟 Every woman deserves financial independence.', 'font-size:14px; color:#C9A84C;');
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeHer+ · లాగిన్</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        /* Auth Page Specific Styles */
+        .auth-container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 50%, #E91E63 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: floatBg 20s infinite linear;
+        }
+
+        .auth-container::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            animation: floatBg 15s infinite linear reverse;
+        }
+
+        @keyframes floatBg {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -30px) rotate(180deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        .auth-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 50px 45px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 25px 80px rgba(233, 30, 99, 0.25);
+            position: relative;
+            z-index: 2;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .brand-icon {
+            display: inline-block;
+            background: linear-gradient(135deg, #E91E63, #AD1457);
+            padding: 18px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .brand-icon i {
+            font-size: 40px;
+            color: white;
+        }
+
+        .brand h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.5px;
+        }
+
+        .brand h2 span {
+            color: var(--primary);
+        }
+
+        .brand-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .brand-tagline {
+            color: var(--primary-light);
+            font-size: 12px;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .lang-toggle button {
+            padding: 6px 16px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .lang-toggle button.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .lang-toggle button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .lang-toggle button.active:hover {
+            color: white;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .form-group label i {
+            color: var(--primary);
+            margin-right: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            color: var(--text-muted);
+            font-size: 16px;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 18px 14px 48px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-family: var(--font);
+            transition: var(--transition);
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.1);
+            background: white;
+        }
+
+        .input-wrapper input:focus ~ .input-icon {
+            color: var(--primary);
+        }
+
+        .password-wrapper .toggle-password {
+            position: absolute;
+            right: 16px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 18px;
+            transition: var(--transition);
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .password-wrapper .toggle-password:hover {
+            color: var(--primary);
+        }
+
+        /* Form Options */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .forgot-password:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 25px 0;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* Auth Footer */
+        .auth-footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .auth-footer a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        /* Messages */
+        .error-message {
+            background: #FFEBEE;
+            color: #C62828;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            border-left: 4px solid #C62828;
+        }
+
+        .error-message.show {
+            display: flex;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .success-message {
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            border-left: 4px solid #2E7D32;
+        }
+
+        .success-message.show {
+            display: flex;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+        }
+
+        .loading-overlay .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-overlay p {
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 30px 20px;
+            }
+            
+            .brand h2 {
+                font-size: 26px;
+            }
+            
+            .form-options {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+
+            .brand-icon {
+                padding: 14px;
+            }
+
+            .brand-icon i {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Login Container -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <!-- Language Toggle -->
+            <div class="lang-toggle">
+                <button class="active" onclick="setLanguage('en')">English</button>
+                <button onclick="setLanguage('te')">తెలుగు</button>
+            </div>
+
+            <!-- Brand -->
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2>SafeHer<span>+</span></h2>
+                <p class="brand-subtitle" data-en="Intelligent Women's Safety Platform" data-te="ఇంటెలిజెంట్ మహిళా భద్రతా వేదిక">Intelligent Women's Safety Platform</p>
+                <p class="brand-tagline" data-en="✨ Your Safety, Our Priority" data-te="✨ మీ భద్రత, మా ప్రాధాన్యత">✨ Your Safety, Our Priority</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message" style="display:none;">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorText" data-en="Invalid credentials" data-te="తప్పు ఆధారాలు">Invalid credentials</span>
+            </div>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message" style="display:none;">
+                <i class="fas fa-check-circle"></i>
+                <span id="successText" data-en="Login successful!" data-te="లాగిన్ విజయవంతం!">Login successful!</span>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i>
+                        <span data-en="Email Address" data-te="ఇమెయిల్ చిరునామా">Email Address</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="email" placeholder="your@email.com" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i>
+                        <span data-en="Password" data-te="పాస్వర్డ్">Password</span>
+                    </label>
+                    <div class="input-wrapper password-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="password" placeholder="Enter your password" required />
+                        <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe" />
+                        <span data-en="Remember me" data-te="నన్ను గుర్తుంచుకో">Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password" onclick="resetPassword()">
+                        <span data-en="Forgot Password?" data-te="పాస్వర్డ్ మర్చిపోయారా?">Forgot Password?</span>
+                    </a>
+                </div>
+
+                <button type="submit" class="btn-primary" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span data-en="Login" data-te="లాగిన్">Login</span>
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="divider">
+                <span data-en="or" data-te="లేదా">or</span>
+            </div>
+
+            <!-- Register Link -->
+            <div class="auth-footer">
+                <p>
+                    <span data-en="Don't have an account?" data-te="ఖాతా లేదా?">Don't have an account?</span>
+                    <a href="register.html">
+                        <span data-en="Create one now" data-te="ఇప్పుడే సృష్టించండి">Create one now</span>
+                    </a>
+                </p>
+            </div>
+
+            <!-- Loading Overlay -->
+            <div id="loadingOverlay" class="loading-overlay" style="display:none;">
+                <div class="spinner"></div>
+                <p data-en="Logging in..." data-te="లాగిన్ అవుతోంది...">Logging in...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script>
+        // ============================================
+        // FIREBASE CONFIG
+        // ============================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyA_ipIK6attux-E9ZfSYRWQKHV73ik9Hhg",
+            authDomain: "womens-6129e.firebaseapp.com",
+            projectId: "womens-6129e",
+            storageBucket: "womens-6129e.firebasestorage.app",
+            messagingSenderId: "310983427664",
+            appId: "1:310983427664:web:ae47cebf3fcaca0f89b355"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // ============================================
+        // GLOBAL VARIABLES
+        // ============================================
+        let currentLanguage = 'en';
+
+        // ============================================
+        // LANGUAGE FUNCTIONS
+        // ============================================
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-toggle button').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang));
+            });
+            
+            document.querySelectorAll('[data-en][data-te]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`) || el.textContent;
+            });
+            
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // ============================================
+        // AUTHENTICATION FUNCTIONS
+        // ============================================
+
+        function loginUser(email, password) {
+            showLoading(true);
+            auth.signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    const user = userCredential.user;
+                    return db.collection('users').doc(user.uid).set({
+                        lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
+                        email: user.email,
+                        displayName: user.displayName || email.split('@')[0]
+                    }, { merge: true });
+                })
+                .then(() => {
+                    showLoading(false);
+                    showSuccess('Login successful! Redirecting...');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                })
+                .catch((error) => {
+                    showLoading(false);
+                    let errorMessage = error.message;
+                    if (error.code === 'auth/user-not-found') {
+                        errorMessage = currentLanguage === 'te' ? 'ఈ ఇమెయిల్తో ఖాతా కనుగొనబడలేదు.' : 'No account found with this email.';
+                    } else if (error.code === 'auth/wrong-password') {
+                        errorMessage = currentLanguage === 'te' ? 'పాస్వర్డ్ తప్పు. దయచేసి మళ్లీ ప్రయత్నించండి.' : 'Incorrect password. Please try again.';
+                    } else if (error.code === 'auth/invalid-email') {
+                        errorMessage = currentLanguage === 'te' ? 'చెల్లని ఇమెయిల్ చిరునామా.' : 'Invalid email address.';
+                    } else if (error.code === 'auth/too-many-requests') {
+                        errorMessage = currentLanguage === 'te' ? 'చాలా ఎక్కువ ప్రయత్నాలు. దయచేసి తరువాత మళ్లీ ప్రయత్నించండి.' : 'Too many attempts. Please try again later.';
+                    } else if (error.code === 'auth/user-disabled') {
+                        errorMessage = currentLanguage === 'te' ? 'ఈ ఖాతా నిలిపివేయబడింది. దయచేసి మద్దతును సంప్రదించండి.' : 'This account has been disabled. Please contact support.';
+                    }
+                    showError(errorMessage);
+                });
+        }
+
+        function resetPassword() {
+            const email = document.getElementById('email').value;
+            if (!email) {
+                showError(currentLanguage === 'te' ? 'దయచేసి ముందుగా మీ ఇమెయిల్ చిరునామాను నమోదు చేయండి.' : 'Please enter your email address first.');
+                return;
+            }
+            
+            auth.sendPasswordResetEmail(email)
+                .then(() => {
+                    showSuccess(currentLanguage === 'te' ? 'పాస్వర్డ్ రీసెట్ ఇమెయిల్ పంపబడింది! మీ ఇన్బాక్స్ తనిఖీ చేయండి.' : 'Password reset email sent! Check your inbox.');
+                })
+                .catch((error) => {
+                    showError(error.message);
+                });
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.querySelector('.toggle-password');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // ============================================
+        // UI HELPER FUNCTIONS
+        // ============================================
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            const successDiv = document.getElementById('successMessage');
+            
+            successDiv.style.display = 'none';
+            errorText.textContent = message;
+            errorDiv.style.display = 'flex';
+            errorDiv.classList.add('show');
+            
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+                errorDiv.classList.remove('show');
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            const successText = document.getElementById('successText');
+            const errorDiv = document.getElementById('errorMessage');
+            
+            errorDiv.style.display = 'none';
+            successText.textContent = message;
+            successDiv.style.display = 'flex';
+            successDiv.classList.add('show');
+            
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+                successDiv.classList.remove('show');
+            }, 5000);
+        }
+
+        function showLoading(show) {
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.style.display = show ? 'flex' : 'none';
+            document.getElementById('loginBtn').disabled = show;
+        }
+
+        function showNotification(message, type = 'success') {
+            const colors = {
+                success: '#4CAF50',
+                error: '#F44336',
+                warning: '#FF9800',
+                info: '#2196F3'
+            };
+
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                border-left: 4px solid ${colors[type] || colors.success};
+                z-index: 9999;
+                font-family: 'Poppins', sans-serif;
+                animation: slideIn 0.5s ease;
+                max-width: 350px;
+            `;
+            notification.innerHTML = `
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}" 
+                       style="color:${colors[type] || colors.success}; font-size:20px;"></i>
+                    <span style="color:#1E293B; font-weight:500;">${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease forwards';
+                setTimeout(() => {
+                    notification.remove();
+                }, 500);
+            }, 4000);
+        }
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+
+        // Login form submit
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            loginUser(email, password);
+        });
+
+        // Handle Enter key
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+            }
+        });
+
+        // ============================================
+        // ANIMATION STYLES
+        // ============================================
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ============================================
+        // SIDEBAR TOGGLE
+        // ============================================
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('mainSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar) sidebar.classList.toggle('open');
+            if (overlay) overlay.classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('mainSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar) sidebar.classList.remove('open');
+            if (overlay) overlay.classList.remove('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const overlay = document.getElementById('sidebarOverlay');
+            if (overlay) {
+                overlay.addEventListener('click', closeSidebar);
+            }
+        });
+
+        // ============================================
+        // AUTH STATE LISTENER
+        // ============================================
+
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                // User is logged in, redirect to dashboard
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        // Load saved language
+        const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+        setLanguage(savedLang);
+
+        console.log('✅ Login page initialized successfully!');
+    </script>
+</body>
+</html>

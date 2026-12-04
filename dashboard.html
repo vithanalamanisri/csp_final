@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeHer+ · డాష్బోర్డ్</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        /* Dashboard Premium Styles */
+        
+        /* Welcome Banner */
+        .welcome-banner {
+            background: linear-gradient(135deg, #E91E63, #AD1457, #6A1B9A);
+            border-radius: var(--radius);
+            padding: 30px 35px;
+            margin-bottom: 32px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 35px rgba(233, 30, 99, 0.3);
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: rgba(255,255,255,0.05);
+            transform: rotate(25deg);
+            pointer-events: none;
+        }
+
+        .welcome-banner .greeting {
+            font-size: 14px;
+            opacity: 0.8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .welcome-banner h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 4px 0 6px;
+        }
+
+        .welcome-banner h2 span {
+            color: #FFD54F;
+        }
+
+        .welcome-banner p {
+            font-size: 14px;
+            opacity: 0.9;
+            max-width: 500px;
+        }
+
+        .welcome-banner .badge {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .welcome-banner .badge i {
+            color: #FFD54F;
+        }
+
+        /* Stats Grid Premium */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-gradient);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .stat-card .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .stat-icon.pink {
+            background: #FCE4EC;
+            color: #E91E63;
+        }
+
+        .stat-card .stat-icon.green {
+            background: #E8F5E9;
+            color: #4CAF50;
+        }
+
+        .stat-card .stat-icon.blue {
+            background: #E3F2FD;
+            color: #2196F3;
+        }
+
+        .stat-card .stat-icon.orange {
+            background: #FFF3E0;
+            color: #FF9800;
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stat-card .value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 2px;
+            color: var(--text);
+        }
+
+        .stat-card .trend {
+            font-size: 11px;
+            margin-top: 4px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 10px;
+            border-radius: 40px;
+        }
+
+        .stat-card .trend.up {
+            color: #4CAF50;
+            background: #E8F5E9;
+        }
+
+        .stat-card .trend.down {
+            color: #F44336;
+            background: #FFEBEE;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .lang-toggle button {
+            padding: 6px 16px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+
+        .lang-toggle button.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .lang-toggle button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .lang-toggle button.active:hover {
+            color: white;
+        }
+
+        /* Quick Actions Premium */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 32px 0 18px;
+        }
+
+        .section-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .section-header a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .section-header a:hover {
+            text-decoration: underline;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .quick-action {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 22px 16px;
+            text-align: center;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-action:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .quick-action .icon {
+            font-size: 28px;
+            background: var(--primary-bg);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            transition: var(--transition);
+            color: var(--primary);
+        }
+
+        .quick-action:hover .icon {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .quick-action h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .quick-action p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Premium Cards */
+        .two-column {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .card .card-header h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card .card-header .badge-count {
+            background: var(--primary-bg);
+            color: var(--primary);
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Activity Feed Premium */
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-item:hover {
+            padding-left: 8px;
+        }
+
+        .activity-item .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.blue {
+            background: #E3F2FD;
+            color: #1565C0;
+        }
+
+        .activity-icon.green {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .activity-icon.purple {
+            background: #FCE4EC;
+            color: #C62828;
+        }
+
+        .activity-icon.red {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .activity-icon.orange {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        .activity-icon.gold {
+            background: #FFF8E1;
+            color: #F57F17;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-content .title {
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .activity-content .time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Safety Score Premium */
+        .safety-score {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            position: relative;
+            box-shadow: 0 4px 30px rgba(233, 30, 99, 0.15);
+        }
+
+        .score-circle .inner {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--border);
+        }
+
+        .score-circle .inner .number {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .score-circle .inner .label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .score-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .score-detail {
+            background: var(--bg);
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .score-detail:hover {
+            background: var(--primary-bg);
+        }
+
+        .score-detail .value {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text);
+        }
+
+        .score-detail .label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Recommendations Premium */
+        .recommendations {
+            margin-top: 8px;
+        }
+
+        .recommendation-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .recommendation-item:last-child {
+            border-bottom: none;
+        }
+
+        .recommendation-item:hover {
+            padding-left: 8px;
+        }
+
+        .recommendation-item .rec-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .recommendation-item .text {
+            font-size: 14px;
+            color: var(--text);
+            flex: 1;
+        }
+
+        .recommendation-item .priority {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 40px;
+        }
+
+        .priority.high {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .priority.medium {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        .priority.low {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        /* SOS Button on Dashboard */
+        .sos-dashboard-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            background: #F44336;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(244, 67, 54, 0.3);
+            font-family: var(--font);
+        }
+
+        .sos-dashboard-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 30px rgba(244, 67, 54, 0.5);
+        }
+
+        .sos-dashboard-btn i {
+            font-size: 20px;
+        }
+
+        /* Alert Actions on Dashboard */
+        .alert-actions-dashboard {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .alert-btn-dashboard {
+            padding: 8px 18px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+
+        .alert-btn-dashboard:hover {
+            transform: scale(1.05);
+        }
+
+        .alert-btn-dashboard.emergency {
+            background: #F44336;
+            color: white;
+        }
+        .alert-btn-dashboard.warning {
+            background: #FF9800;
+            color: white;
+        }
+        .alert-btn-dashboard.safe {
+            background: #4CAF50;
+            color: white;
+        }
+        .alert-btn-dashboard.location {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        /* Trusted Contacts on Dashboard */
+        .contact-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .contact-chip-dash {
+            background: var(--primary-bg);
+            border: 2px solid var(--primary);
+            border-radius: 40px;
+            padding: 4px 12px 4px 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .contact-chip-dash i {
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .score-details {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .welcome-banner {
+                padding: 24px 20px;
+            }
+
+            .welcome-banner h2 {
+                font-size: 22px;
+            }
+
+            .welcome-banner .badge {
+                position: static;
+                display: inline-flex;
+                margin-top: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .score-circle {
+                width: 130px;
+                height: 130px;
+            }
+
+            .score-circle .inner {
+                width: 98px;
+                height: 98px;
+            }
+
+            .score-circle .inner .number {
+                font-size: 28px;
+            }
+
+            .alert-actions-dashboard {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== SIDEBAR TOGGLE - ADDED ===== -->
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <!-- ===== END ===== -->
+
+    <div class="app-container">
+        <!-- Sidebar - UPDATED with id="mainSidebar" -->
+        <aside class="sidebar" id="mainSidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>SafeHer+</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="active">
+                    <i class="fas fa-th-large"></i>
+                    <span data-en="Dashboard" data-te="డాష్బోర్డ్">Dashboard</span>
+                </a>
+                <a href="safety.html">
+                    <i class="fas fa-shield-virus"></i>
+                    <span data-en="Safety" data-te="భద్రత">Safety</span>
+                </a>
+                <a href="learning.html">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span data-en="Learning" data-te="నేర్చుకోవడం">Learning</span>
+                </a>
+                <a href="community.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Community" data-te="కమ్యూనిటీ">Community</span>
+                </a>
+                <a href="rights.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Rights" data-te="హక్కులు">Rights</span>
+                </a>
+                <a href="digital_identity.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Digital Identity" data-te="డిజిటల్ షెడ్యూల్">Digital Identity</span>
+                </a>
+                <a href="financial_freedom.html">
+                    <i class="fas fa-coins"></i>
+                    <span data-en="Financial Freedom" data-te="ఫైనాన్షల్ ఫ్రీడమ్">Financial Freedom</span>
+                </a>
+                <a href="empower.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Empowerment" data-te="బలోపేతం">Empowerment</span>
+                </a>
+                <a href="profile.html">
+                    <i class="fas fa-user-circle"></i>
+                    <span data-en="Profile" data-te="ప్రొఫైల్">Profile</span>
+                </a>
+                <a href="analytics.html">
+                    <i class="fas fa-chart-line"></i>
+                    <span data-en="Analytics" data-te="అనలిటిక్స్">Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logoutUser()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span data-en="Logout" data-te="లాగవుట్">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <h1>
+                    <span data-en="Dashboard" data-te="డాష్బోర్డ్">Dashboard</span>
+                </h1>
+                <div class="topbar-right">
+                    <div class="lang-toggle">
+                        <button class="active" onclick="setLanguage('en')">English</button>
+                        <button onclick="setLanguage('te')">తెలుగు</button>
+                    </div>
+                    <div class="user-badge">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userBadgeName">User</span>
+                    </div>
+                    <button class="btn-logout" onclick="logoutUser()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Welcome Banner with SOS -->
+            <div class="welcome-banner">
+                <div class="badge">
+                    <i class="fas fa-crown"></i>
+                    <span data-en="Premium Member" data-te="ప్రీమియం సభ్యురాలు">Premium Member</span>
+                </div>
+                <div class="greeting" data-en="Good Morning" data-te="శుభోదయం">Good Morning</div>
+                <h2>Welcome back, <span id="userNameDisplay">User</span> 👋</h2>
+                <p data-en="Your safety journey continues. You've taken great steps to protect yourself and others. Stay safe and keep learning!" data-te="మీ భద్రతా ప్రయాణం కొనసాగుతుంది. మీరు మిమ్మల్ని మరియు ఇతరులను రక్షించడానికి గొప్ప అడుగులు వేసారు. సురక్షితంగా ఉండండి మరియు నేర్చుకోవడం కొనసాగించండి!">Your safety journey continues. You've taken great steps to protect yourself and others. Stay safe and keep learning!</p>
+                <div style="margin-top: 16px;">
+                    <button class="sos-dashboard-btn" onclick="triggerSOS()">
+                        <i class="fas fa-exclamation-triangle"></i> <span data-en="🚨 SOS Emergency" data-te="🚨 SOS అత్యవసర">🚨 SOS Emergency</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card" onclick="window.location.href='safety.html'">
+                    <div class="stat-icon pink"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="label" data-en="Incidents Reported" data-te="నివేదించిన సంఘటనలు">Incidents Reported</div>
+                    <div class="value" id="totalIncidents">0</div>
+                    <div class="trend up"><i class="fas fa-arrow-up"></i> 12% this month</div>
+                </div>
+                <div class="stat-card" onclick="window.location.href='safety.html'">
+                    <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                    <div class="label" data-en="Safety Score" data-te="భద్రతా స్కోర్">Safety Score</div>
+                    <div class="value" id="safetyScore">0%</div>
+                    <div class="trend up"><i class="fas fa-arrow-up"></i> 5% this week</div>
+                </div>
+                <div class="stat-card" onclick="window.location.href='learning.html'">
+                    <div class="stat-icon blue"><i class="fas fa-book-open"></i></div>
+                    <div class="label" data-en="Lessons Completed" data-te="పూర్తి చేసిన పాఠాలు">Lessons Completed</div>
+                    <div class="value" id="lessonsCompleted">0</div>
+                    <div class="trend up"><i class="fas fa-arrow-up"></i> 3 this week</div>
+                </div>
+                <div class="stat-card" onclick="window.location.href='profile.html'">
+                    <div class="stat-icon orange"><i class="fas fa-star"></i></div>
+                    <div class="label" data-en="Achievements" data-te="అచీవ్మెంట్లు">Achievements</div>
+                    <div class="value" id="achievements">0</div>
+                    <div class="trend up"><i class="fas fa-arrow-up"></i> 1 new</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="section-header">
+                <h2 data-en="Quick Actions" data-te="త్వరిత చర్యలు">Quick Actions</h2>
+                <a href="#" data-en="View All" data-te="అన్నీ చూడండి">View All</a>
+            </div>
+            <div class="quick-actions">
+                <a href="safety.html" class="quick-action">
+                    <div class="icon"><i class="fas fa-phone-alt"></i></div>
+                    <h4 data-en="Emergency" data-te="అత్యవసర">Emergency</h4>
+                    <p data-en="Call for help" data-te="సహాయం కోసం కాల్ చేయండి">Call for help</p>
+                </a>
+                <a href="safety.html" class="quick-action">
+                    <div class="icon"><i class="fas fa-flag"></i></div>
+                    <h4 data-en="Report Incident" data-te="సంఘటన నివేదించండి">Report Incident</h4>
+                    <p data-en="Report safely" data-te="సురక్షితంగా నివేదించండి">Report safely</p>
+                </a>
+                <a href="learning.html" class="quick-action">
+                    <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h4 data-en="Start Learning" data-te="నేర్చుకోవడం ప్రారంభించండి">Start Learning</h4>
+                    <p data-en="Self-defense tips" data-te="స్వీయ రక్షణ చిట్కాలు">Self-defense tips</p>
+                </a>
+                <a href="community.html" class="quick-action">
+                    <div class="icon"><i class="fas fa-comments"></i></div>
+                    <h4 data-en="Community" data-te="కమ్యూనిటీ">Community</h4>
+                    <p data-en="Get support" data-te="మద్దతు పొందండి">Get support</p>
+                </a>
+                <a href="#" class="quick-action" onclick="triggerSOS()">
+                    <div class="icon" style="background: #FFEBEE; color: #F44336;"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h4 data-en="SOS Alert" data-te="SOS హెచ్చరిక">SOS Alert</h4>
+                    <p data-en="Send emergency alert" data-te="అత్యవసర హెచ్చరిక పంపండి">Send emergency alert</p>
+                </a>
+                <a href="safety.html#tab-checkin" class="quick-action">
+                    <div class="icon" style="background: #E3F2FD; color: #2196F3;"><i class="fas fa-car"></i></div>
+                    <h4 data-en="Travel Check-in" data-te="ప్రయాణ చెక్-ఇన్">Travel Check-in</h4>
+                    <p data-en="Share your location" data-te="మీ లొకేషన్ షేర్ చేయండి">Share your location</p>
+                </a>
+            </div>
+
+            <!-- Two Column: Recent Activity & Safety Score -->
+            <div class="two-column">
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clock" style="color: var(--primary);"></i> <span data-en="Recent Activity" data-te="ఇటీవలి కార్యకలాపాలు">Recent Activity</span></h3>
+                        <span class="badge-count" id="activityCount">4</span>
+                    </div>
+                    <div id="recentActivities">
+                        <div class="activity-item">
+                            <div class="activity-icon blue"><i class="fas fa-shield-alt"></i></div>
+                            <div class="activity-content">
+                                <div class="title" data-en="Safety check completed" data-te="భద్రతా తనిఖీ పూర్తయింది">Safety check completed</div>
+                                <div class="time" data-en="2 hours ago" data-te="2 గంటల క్రితం">2 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon green"><i class="fas fa-check-circle"></i></div>
+                            <div class="activity-content">
+                                <div class="title" data-en="Lesson 3 completed: Self-Defense Basics" data-te="పాఠం 3 పూర్తయింది: స్వీయ రక్షణ ప్రాథమికాలు">Lesson 3 completed: Self-Defense Basics</div>
+                                <div class="time" data-en="5 hours ago" data-te="5 గంటల క్రితం">5 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon purple"><i class="fas fa-users"></i></div>
+                            <div class="activity-content">
+                                <div class="title" data-en="Joined community discussion" data-te="కమ్యూనిటీ చర్చలో చేరారు">Joined community discussion</div>
+                                <div class="time" data-en="1 day ago" data-te="1 రోజు క్రితం">1 day ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon gold"><i class="fas fa-star"></i></div>
+                            <div class="activity-content">
+                                <div class="title" data-en="Earned 'Safety Champion' badge" data-te="'భద్రతా ఛాంపియన్' బ్యాడ్జ్ సంపాదించారు">Earned 'Safety Champion' badge</div>
+                                <div class="time" data-en="2 days ago" data-te="2 రోజుల క్రితం">2 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Safety Score -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-shield-alt" style="color: var(--primary);"></i> <span data-en="Your Safety Score" data-te="మీ భద్రతా స్కోర్">Your Safety Score</span></h3>
+                        <span class="badge-count" data-en="Updated Today" data-te="ఈ రోజు నవీకరించబడింది">Updated Today</span>
+                    </div>
+                    <div class="safety-score">
+                        <div class="score-circle" id="scoreCircle" style="background: conic-gradient(#E91E63 0% 86%, #F8BBD0 86% 100%);">
+                            <div class="inner">
+                                <div class="number" id="scoreNumber">86</div>
+                                <div class="label" data-en="Safety Score" data-te="భద్రతా స్కోర్">Safety Score</div>
+                            </div>
+                        </div>
+                        <div class="score-details">
+                            <div class="score-detail">
+                                <div class="value" id="incidentsAvoided">12</div>
+                                <div class="label" data-en="Avoided" data-te="నివారించినవి">Avoided</div>
+                            </div>
+                            <div class="score-detail">
+                                <div class="value" id="safetyTips">8</div>
+                                <div class="label" data-en="Tips Learned" data-te="నేర్చుకున్న చిట్కాలు">Tips Learned</div>
+                            </div>
+                            <div class="score-detail">
+                                <div class="value" id="communityHelp">5</div>
+                                <div class="label" data-en="Community Help" data-te="కమ్యూనిటీ సహాయం">Community Help</div>
+                            </div>
+                            <div class="score-detail">
+                                <div class="value" id="streakDays">7</div>
+                                <div class="label" data-en="Day Streak" data-te="వరుస రోజులు">Day Streak</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Alerts Section -->
+            <div class="section-header">
+                <h2>
+                    <i class="fas fa-bell" style="color: var(--primary);"></i>
+                    <span data-en="Quick Alerts" data-te="త్వరిత హెచ్చరికలు">Quick Alerts</span>
+                </h2>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-bolt" style="color: var(--primary);"></i> <span data-en="Send Instant Alerts" data-te="తక్షణ హెచ్చరికలు పంపండి">Send Instant Alerts</span></h3>
+                    <span class="badge-count" id="alertContactCount">0 <span data-en="contacts" data-te="కాంటాక్ట్లు">contacts</span></span>
+                </div>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 12px;" data-en="Send instant alerts to your trusted contacts with your location" data-te="మీ లొకేషన్తో మీ నమ్మకమైన కాంటాక్ట్లకు తక్షణ హెచ్చరికలను పంపండి">Send instant alerts to your trusted contacts with your location</p>
+                <div class="alert-actions-dashboard">
+                    <button class="alert-btn-dashboard emergency" onclick="sendAlert('emergency')">
+                        <i class="fas fa-exclamation-triangle"></i> <span data-en="🚨 Emergency" data-te="🚨 అత్యవసర">🚨 Emergency</span>
+                    </button>
+                    <button class="alert-btn-dashboard warning" onclick="sendAlert('warning')">
+                        <i class="fas fa-exclamation-circle"></i> <span data-en="⚠️ Warning" data-te="⚠️ హెచ్చరిక">⚠️ Warning</span>
+                    </button>
+                    <button class="alert-btn-dashboard safe" onclick="sendAlert('safe')">
+                        <i class="fas fa-check-circle"></i> <span data-en="✅ I'm Safe" data-te="✅ నేను సురక్షితంగా ఉన్నాను">✅ I'm Safe</span>
+                    </button>
+                    <button class="alert-btn-dashboard location" onclick="sendAlert('checkin')">
+                        <i class="fas fa-location-dot"></i> <span data-en="📍 Share Location" data-te="📍 లొకేషన్ షేర్ చేయండి">📍 Share Location</span>
+                    </button>
+                </div>
+                
+                <!-- Trusted Contacts Display -->
+                <div style="margin-top: 16px; padding-top: 16px; border-top: 2px solid var(--border);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                        <span style="font-weight: 500; font-size: 14px; color: var(--text);">
+                            <i class="fas fa-address-book" style="color: var(--primary);"></i>
+                            <span data-en="Your Trusted Contacts" data-te="మీ నమ్మకమైన కాంటాక్ట్లు">Your Trusted Contacts</span>
+                        </span>
+                        <a href="safety.html#tab-contacts" style="font-size: 13px; color: var(--primary); text-decoration: none;">
+                            <span data-en="Manage" data-te="నిర్వహించండి">Manage</span> <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                    <div class="contact-chips" id="dashboardContactChips">
+                        <span style="color: var(--text-muted); font-size: 13px;" data-en="No contacts added yet. Add contacts in Safety → My Contacts" data-te="ఇంకా కాంటాక్ట్లు జోడించలేదు. భద్రత → నా కాంటాక్ట్లలో కాంటాక్ట్లు జోడించండి">No contacts added yet. Add contacts in Safety → My Contacts</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Recommendations -->
+            <div class="section-header">
+                <h2>
+                    <i class="fas fa-robot" style="color: var(--primary);"></i>
+                    <span data-en="AI Recommendations" data-te="AI సిఫార్సులు">AI Recommendations</span>
+                </h2>
+                <span style="font-size: 12px; color: var(--text-muted);" data-en="Powered by machine learning" data-te="మెషిన్ లెర్నింగ్ ద్వారా ఆధారితం">Powered by machine learning</span>
+            </div>
+            <div class="card">
+                <div class="recommendations" id="recommendationsList">
+                    <div class="recommendation-item">
+                        <div class="rec-icon"><i class="fas fa-lightbulb"></i></div>
+                        <span class="text" data-en="Complete Lesson 4: Advanced Self-Defense Techniques" data-te="పాఠం 4 పూర్తి చేయండి: అధునాతన స్వీయ రక్షణ పద్ధతులు">Complete Lesson 4: Advanced Self-Defense Techniques</span>
+                        <span class="priority high" data-en="High Priority" data-te="అధిక ప్రాధాన్యత">High Priority</span>
+                    </div>
+                    <div class="recommendation-item">
+                        <div class="rec-icon"><i class="fas fa-map-marked-alt"></i></div>
+                        <span class="text" data-en="Review safety ratings for places you visit frequently" data-te="మీరు తరచుగా సందర్శించే ప్రదేశాల భద్రతా రేటింగ్లను సమీక్షించండి">Review safety ratings for places you visit frequently</span>
+                        <span class="priority medium" data-en="Medium Priority" data-te="మధ్యస్థ ప్రాధాన్యత">Medium Priority</span>
+                    </div>
+                    <div class="recommendation-item">
+                        <div class="rec-icon"><i class="fas fa-user-friends"></i></div>
+                        <span class="text" data-en="Join the community discussion on 'Safe Travel Tips'" data-te="'సురక్షిత ప్రయాణ చిట్కాలు' కమ్యూనిటీ చర్చలో చేరండి">Join the community discussion on 'Safe Travel Tips'</span>
+                        <span class="priority low" data-en="Low Priority" data-te="తక్కువ ప్రాధాన్యత">Low Priority</span>
+                    </div>
+                    <div class="recommendation-item">
+                        <div class="rec-icon"><i class="fas fa-bell"></i></div>
+                        <span class="text" data-en="Set up emergency contacts for quick access" data-te="త్వరిత ప్రాప్యత కోసం అత్యవసర కాంటాక్ట్లను సెటప్ చేయండి">Set up emergency contacts for quick access</span>
+                        <span class="priority high" data-en="High Priority" data-te="అధిక ప్రాధాన్యత">High Priority</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wellness Tip of the Day -->
+            <div class="section-header">
+                <h2>
+                    <i class="fas fa-heart" style="color: var(--primary);"></i>
+                    <span data-en="Wellness Tip of the Day" data-te="రోజు సంక్షేమ చిట్కా">Wellness Tip of the Day</span>
+                </h2>
+            </div>
+            <div class="card" style="background: linear-gradient(135deg, #FCE4EC, #F8BBD0); border-color: transparent;">
+                <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                    <div style="font-size: 40px;">🧘</div>
+                    <div>
+                        <h4 style="color: var(--text); font-weight: 600; margin-bottom: 4px;" data-en="Take 5 minutes for yourself today" data-te="ఈ రోజు మీ కోసం 5 నిమిషాలు తీసుకోండి">Take 5 minutes for yourself today</h4>
+                        <p style="color: var(--text-muted); font-size: 14px;" data-en="Practice deep breathing and mindfulness. Your mental health matters just as much as your physical safety." data-te="లోతైన శ్వాస మరియు మైండ్ఫుల్నెస్ సాధన చేయండి. మీ మానసిక ఆరోగ్యం మీ శారీరక భద్రత కంటే తక్కువ ముఖ్యమైనది కాదు.">Practice deep breathing and mindfulness. Your mental health matters just as much as your physical safety.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        // ============================================
+        // FIREBASE CONFIG
+        // ============================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyA_ipIK6attux-E9ZfSYRWQKHV73ik9Hhg",
+            authDomain: "womens-6129e.firebaseapp.com",
+            projectId: "womens-6129e",
+            storageBucket: "womens-6129e.firebasestorage.app",
+            messagingSenderId: "310983427664",
+            appId: "1:310983427664:web:ae47cebf3fcaca0f89b355"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // ============================================
+        // EMAILJS CONFIGURATION
+        // ============================================
+        const EMAILJS_CONFIG = {
+            PUBLIC_KEY: 'pGARru8PVVCmA6jLT',
+            SERVICE_ID: 'service_ihfa0ub',
+            TEMPLATE_ID: 'template_63bibqd'
+        };
+
+        emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+
+        // ============================================
+        // GLOBAL VARIABLES
+        // ============================================
+        let currentUser = null;
+        let currentLanguage = 'en';
+        let trustedContacts = [];
+
+        // ============================================
+        // LANGUAGE FUNCTIONS
+        // ============================================
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-toggle button').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang));
+            });
+            
+            document.querySelectorAll('[data-en][data-te]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`) || el.textContent;
+            });
+            
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // ============================================
+        // GREETING FUNCTION
+        // ============================================
+
+        function getGreeting() {
+            const hour = new Date().getHours();
+            if (hour < 12) return currentLanguage === 'te' ? 'శుభోదయం' : 'Good Morning';
+            if (hour < 17) return currentLanguage === 'te' ? 'శుభ మధ్యాహ్నం' : 'Good Afternoon';
+            if (hour < 21) return currentLanguage === 'te' ? 'శుభ సాయంత్రం' : 'Good Evening';
+            return currentLanguage === 'te' ? 'శుభ రాత్రి' : 'Good Night';
+        }
+
+        // ============================================
+        // WHATSAPP FUNCTION
+        // ============================================
+
+        function sendWhatsAppMessage(phoneNumber, message) {
+            let number = phoneNumber.replace(/[^0-9+]/g, '');
+            if (!number.startsWith('+')) {
+                number = '+91' + number;
+            }
+            const whatsappUrl = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            return true;
+        }
+
+        // ============================================
+        // SEND EMAIL TO ALL CONTACTS
+        // ============================================
+
+        async function sendEmailToAllContacts(contacts, subject, message, location) {
+            const locationUrl = location ?
+                `https://www.google.com/maps?q=${location.lat},${location.lng}` :
+                'Location not available';
+
+            const timestamp = new Date().toLocaleString('en-US', {
+                dateStyle: 'full',
+                timeStyle: 'medium'
+            });
+
+            let successCount = 0;
+            let failCount = 0;
+
+            const validContacts = contacts.filter(c => 
+                c.email && c.email !== 'N/A' && c.email.includes('@') && c.email.length > 3
+            );
+
+            if (validContacts.length === 0) {
+                console.warn('No valid email contacts found');
+                return { successCount: 0, failCount: 0 };
+            }
+
+            for (const contact of validContacts) {
+                try {
+                    const templateParams = {
+                        to_name: contact.name || 'Contact',
+                        to_email: contact.email,
+                        from_name: currentUser?.displayName || 'SafeHer User',
+                        user_email: currentUser?.email || 'safeher@user.com',
+                        user_phone: currentUser?.phone || 'Not provided',
+                        message: message,
+                        time: timestamp,
+                        location: locationUrl,
+                        name: contact.name || 'Contact',
+                        email: contact.email,
+                        title: subject || 'SafeHer+ Alert'
+                    };
+
+                    const result = await emailjs.send(
+                        EMAILJS_CONFIG.SERVICE_ID,
+                        EMAILJS_CONFIG.TEMPLATE_ID,
+                        templateParams
+                    );
+                    
+                    if (result.status === 200) {
+                        successCount++;
+                    } else {
+                        failCount++;
+                    }
+                } catch (error) {
+                    failCount++;
+                }
+                
+                await new Promise(resolve => setTimeout(resolve, 500));
+            }
+
+            return { successCount, failCount };
+        }
+
+        // ============================================
+        // SOS FUNCTION
+        // ============================================
+
+        function triggerSOS() {
+            if (!currentUser) {
+                showNotification('Please login first', 'error');
+                return;
+            }
+
+            if (trustedContacts.length === 0) {
+                showNotification('Please add trusted contacts first', 'warning');
+                return;
+            }
+
+            if (confirm('⚠️ SOS Alert! Your emergency contacts will be notified via WhatsApp and Email. Continue?')) {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            const location = {
+                                lat: position.coords.latitude,
+                                lng: position.coords.longitude
+                            };
+                            sendSOSWithAllContacts(location);
+                        },
+                        () => {
+                            sendSOSWithAllContacts(null);
+                        }
+                    );
+                } else {
+                    sendSOSWithAllContacts(null);
+                }
+            }
+        }
+
+        async function sendSOSWithAllContacts(location) {
+            const locationText = location ?
+                `📍 Location: https://www.google.com/maps?q=${location.lat},${location.lng}` :
+                '📍 Location: Could not retrieve location';
+
+            const timestamp = new Date().toLocaleString('en-US', {
+                dateStyle: 'full',
+                timeStyle: 'medium'
+            });
+
+            const message = `🚨 SOS EMERGENCY ALERT!\n\n` +
+                `⚠️ ${currentUser.displayName || 'User'} needs immediate help!\n` +
+                `⏰ Time: ${timestamp}\n` +
+                `${locationText}\n\n` +
+                `Please contact immediately!`;
+
+            try {
+                // Send WhatsApp to all contacts with phone numbers
+                trustedContacts.forEach(contact => {
+                    if (contact.phone) {
+                        setTimeout(() => {
+                            sendWhatsAppMessage(contact.phone, message);
+                        }, 500);
+                    }
+                });
+
+                // Send Emails to ALL contacts with email addresses
+                await sendEmailToAllContacts(
+                    trustedContacts, 
+                    '🚨 SOS Emergency Alert!', 
+                    message, 
+                    location
+                );
+
+                showNotification('SOS Alert sent to all contacts!', 'success');
+
+                setTimeout(() => {
+                    if (confirm('Would you like to call emergency services (100)?')) {
+                        window.location.href = 'tel:100';
+                    }
+                }, 3000);
+
+            } catch (error) {
+                showNotification('Error sending SOS: ' + error.message, 'error');
+            }
+        }
+
+        // ============================================
+        // ALERT FUNCTIONS
+        // ============================================
+
+        function sendAlert(type) {
+            if (!currentUser) {
+                showNotification('Please login first', 'error');
+                return;
+            }
+
+            if (trustedContacts.length === 0) {
+                showNotification('Please add trusted contacts first', 'warning');
+                return;
+            }
+
+            const alertMessages = {
+                'emergency': '🚨 EMERGENCY ALERT! Immediate help needed!',
+                'warning': '⚠️ Warning: Please be careful',
+                'safe': '✅ I\'m safe! Don\'t worry.',
+                'checkin': '📍 My location is here'
+            };
+
+            if (type === 'checkin' || type === 'emergency') {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            const location = {
+                                lat: position.coords.latitude,
+                                lng: position.coords.longitude
+                            };
+                            sendAlertWithLocation(type, alertMessages[type], location);
+                        },
+                        () => {
+                            sendAlertWithLocation(type, alertMessages[type], null);
+                        }
+                    );
+                } else {
+                    sendAlertWithLocation(type, alertMessages[type], null);
+                }
+            } else {
+                sendAlertWithLocation(type, alertMessages[type], null);
+            }
+        }
+
+        async function sendAlertWithLocation(type, message, location) {
+            let locationText = '';
+            if (location) {
+                locationText = `📍 Location: https://www.google.com/maps?q=${location.lat},${location.lng}`;
+            } else if (type === 'checkin' || type === 'emergency') {
+                locationText = '📍 Location: Could not retrieve location';
+            }
+
+            const fullMessage = `${message}\n${locationText}\n\n⏰ ${new Date().toLocaleString()}`;
+
+            try {
+                // Send WhatsApp
+                trustedContacts.forEach(contact => {
+                    if (contact.phone) {
+                        setTimeout(() => {
+                            sendWhatsAppMessage(contact.phone, fullMessage);
+                        }, 500);
+                    }
+                });
+
+                // Send Emails
+                await sendEmailToAllContacts(
+                    trustedContacts,
+                    `📢 ${type.toUpperCase()} Alert`,
+                    fullMessage,
+                    location
+                );
+
+                showNotification(`${type.toUpperCase()} Alert sent to all contacts!`, 'success');
+
+            } catch (error) {
+                showNotification('Error sending alert: ' + error.message, 'error');
+            }
+        }
+
+        // ============================================
+        // DASHBOARD DATA FUNCTIONS
+        // ============================================
+
+        async function loadDashboardData() {
+            if (!currentUser) return;
+
+            try {
+                // Update greeting
+                document.querySelector('.greeting').textContent = getGreeting();
+
+                // Get user profile
+                const userDoc = await db.collection('users').doc(currentUser.uid).get();
+                if (userDoc.exists) {
+                    const userData = userDoc.data();
+                    const displayName = userData.displayName || currentUser.displayName || currentUser.email.split('@')[0];
+                    document.getElementById('userNameDisplay').textContent = displayName;
+                    document.getElementById('userBadgeName').textContent = displayName;
+                } else {
+                    const displayName = currentUser.displayName || currentUser.email.split('@')[0];
+                    document.getElementById('userNameDisplay').textContent = displayName;
+                    document.getElementById('userBadgeName').textContent = displayName;
+                }
+
+                // Load trusted contacts
+                const contactsDoc = await db.collection('trustedContacts').doc(currentUser.uid).get();
+                if (contactsDoc.exists) {
+                    trustedContacts = contactsDoc.data().contacts || [];
+                    renderDashboardContacts();
+                    document.getElementById('alertContactCount').innerHTML = `${trustedContacts.length} <span data-en="contacts" data-te="కాంటాక్ట్లు">contacts</span>`;
+                }
+
+                // Get incidents count
+                const incidentsQuery = await db.collection('incidents')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                document.getElementById('totalIncidents').textContent = incidentsQuery.size;
+
+                // Get learning progress
+                const progressDoc = await db.collection('learningProgress').doc(currentUser.uid).get();
+                if (progressDoc.exists) {
+                    const progress = progressDoc.data();
+                    document.getElementById('lessonsCompleted').textContent = progress.lessonsCompleted || 0;
+                }
+
+                // Get achievements
+                const achievementsQuery = await db.collection('achievements')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                document.getElementById('achievements').textContent = achievementsQuery.size;
+
+                // Get safety score
+                const safetyDoc = await db.collection('safetyScores').doc(currentUser.uid).get();
+                let safetyScore = 86;
+                if (safetyDoc.exists) {
+                    safetyScore = safetyDoc.data().score || 86;
+                }
+                document.getElementById('safetyScore').textContent = safetyScore + '%';
+                document.getElementById('scoreNumber').textContent = safetyScore;
+                
+                // Update score circle
+                const scoreCircle = document.getElementById('scoreCircle');
+                if (scoreCircle) {
+                    scoreCircle.style.background = `conic-gradient(#E91E63 0% ${safetyScore}%, #F8BBD0 ${safetyScore}% 100%)`;
+                }
+
+                // Get recent activities
+                try {
+                    const activitiesQuery = await db.collection('activities')
+                        .where('userId', '==', currentUser.uid)
+                        .orderBy('timestamp', 'desc')
+                        .limit(5)
+                        .get();
+                    
+                    const activitiesContainer = document.getElementById('recentActivities');
+                    if (!activitiesContainer) return;
+                    
+                    if (activitiesQuery.empty) {
+                        activitiesContainer.innerHTML = `
+                            <div style="text-align:center; padding:20px; color: var(--text-muted);">
+                                <i class="fas fa-inbox" style="font-size: 32px; margin-bottom: 8px; opacity: 0.5;"></i>
+                                <p>${currentLanguage === 'te' ? 'ఇంకా కార్యకలాపాలు లేవు' : 'No recent activities'}</p>
+                            </div>
+                        `;
+                    } else {
+                        activitiesContainer.innerHTML = '';
+                        let count = 0;
+                        activitiesQuery.forEach((doc) => {
+                            const activity = doc.data();
+                            const item = document.createElement('div');
+                            item.className = 'activity-item';
+                            const iconClass = getActivityIcon(activity.type);
+                            const title = currentLanguage === 'te' ? (activity.titleTe || activity.title) : activity.title;
+                            const time = formatTimeAgo(activity.timestamp);
+                            item.innerHTML = `
+                                <div class="activity-icon ${iconClass}"><i class="${activity.icon || 'fas fa-bell'}"></i></div>
+                                <div class="activity-content">
+                                    <div class="title">${title}</div>
+                                    <div class="time">${time}</div>
+                                </div>
+                            `;
+                            activitiesContainer.appendChild(item);
+                            count++;
+                        });
+                        document.getElementById('activityCount').textContent = count;
+                    }
+                } catch (error) {
+                    console.error('Error loading activities:', error);
+                }
+
+                // Get recommendations
+                try {
+                    const recommendationsQuery = await db.collection('recommendations')
+                        .where('userId', '==', currentUser.uid)
+                        .get();
+                    
+                    const recList = document.getElementById('recommendationsList');
+                    if (!recList) return;
+                    
+                    if (recommendationsQuery.empty) {
+                        recList.innerHTML = `
+                            <div class="recommendation-item">
+                                <div class="rec-icon"><i class="fas fa-lightbulb"></i></div>
+                                <span class="text">${currentLanguage === 'te' ? 'పాఠం 4 పూర్తి చేయండి: అధునాతన స్వీయ రక్షణ పద్ధతులు' : 'Complete Lesson 4: Advanced Self-Defense Techniques'}</span>
+                                <span class="priority high">${currentLanguage === 'te' ? 'అధిక ప్రాధాన్యత' : 'High Priority'}</span>
+                            </div>
+                            <div class="recommendation-item">
+                                <div class="rec-icon"><i class="fas fa-map-marked-alt"></i></div>
+                                <span class="text">${currentLanguage === 'te' ? 'మీరు తరచుగా సందర్శించే ప్రదేశాల భద్రతా రేటింగ్లను సమీక్షించండి' : 'Review safety ratings for places you visit frequently'}</span>
+                                <span class="priority medium">${currentLanguage === 'te' ? 'మధ్యస్థ ప్రాధాన్యత' : 'Medium Priority'}</span>
+                            </div>
+                            <div class="recommendation-item">
+                                <div class="rec-icon"><i class="fas fa-user-friends"></i></div>
+                                <span class="text">${currentLanguage === 'te' ? "'సురక్షిత ప్రయాణ చిట్కాలు' కమ్యూనిటీ చర్చలో చేరండి" : "Join the community discussion on 'Safe Travel Tips'"}</span>
+                                <span class="priority low">${currentLanguage === 'te' ? 'తక్కువ ప్రాధాన్యత' : 'Low Priority'}</span>
+                            </div>
+                        `;
+                    } else {
+                        recList.innerHTML = '';
+                        recommendationsQuery.forEach((doc) => {
+                            const rec = doc.data();
+                            const item = document.createElement('div');
+                            item.className = 'recommendation-item';
+                            const text = currentLanguage === 'te' ? (rec.textTe || rec.text) : rec.text;
+                            const priority = rec.priority || 'medium';
+                            const priorityClass = priority === 'high' ? 'high' : priority === 'medium' ? 'medium' : 'low';
+                            const priorityLabel = currentLanguage === 'te' ? 
+                                (priority === 'high' ? 'అధిక ప్రాధాన్యత' : priority === 'medium' ? 'మధ్యస్థ ప్రాధాన్యత' : 'తక్కువ ప్రాధాన్యత') :
+                                (priority === 'high' ? 'High Priority' : priority === 'medium' ? 'Medium Priority' : 'Low Priority');
+                            item.innerHTML = `
+                                <div class="rec-icon"><i class="${rec.icon || 'fas fa-lightbulb'}"></i></div>
+                                <span class="text">${text}</span>
+                                <span class="priority ${priorityClass}">${priorityLabel}</span>
+                            `;
+                            recList.appendChild(item);
+                        });
+                    }
+                } catch (error) {
+                    console.error('Error loading recommendations:', error);
+                }
+
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                setDefaultValues();
+            }
+        }
+
+        function setDefaultValues() {
+            document.getElementById('totalIncidents').textContent = '12';
+            document.getElementById('safetyScore').textContent = '86%';
+            document.getElementById('lessonsCompleted').textContent = '5';
+            document.getElementById('achievements').textContent = '3';
+            document.getElementById('scoreNumber').textContent = '86';
+            document.getElementById('incidentsAvoided').textContent = '12';
+            document.getElementById('safetyTips').textContent = '8';
+            document.getElementById('communityHelp').textContent = '5';
+            document.getElementById('streakDays').textContent = '7';
+            
+            const scoreCircle = document.getElementById('scoreCircle');
+            if (scoreCircle) {
+                scoreCircle.style.background = 'conic-gradient(#E91E63 0% 86%, #F8BBD0 86% 100%)';
+            }
+        }
+
+        function renderDashboardContacts() {
+            const container = document.getElementById('dashboardContactChips');
+            if (!container) return;
+
+            if (trustedContacts.length === 0) {
+                container.innerHTML = `
+                    <span style="color: var(--text-muted); font-size: 13px;" data-en="No contacts added yet. Add contacts in Safety → My Contacts" data-te="ఇంకా కాంటాక్ట్లు జోడించలేదు. భద్రత → నా కాంటాక్ట్లలో కాంటాక్ట్లు జోడించండి">No contacts added yet. Add contacts in Safety → My Contacts</span>
+                `;
+                return;
+            }
+
+            container.innerHTML = trustedContacts.map(contact => `
+                <div class="contact-chip-dash">
+                    <i class="fas fa-user-circle"></i>
+                    <span>${contact.name}</span>
+                    <span style="font-size: 10px; color: var(--text-muted);">${contact.phone}</span>
+                </div>
+            `).join('');
+        }
+
+        function getActivityIcon(type) {
+            const icons = {
+                'safety': 'blue',
+                'learning': 'green',
+                'community': 'purple',
+                'incident': 'red',
+                'achievement': 'gold',
+                'default': 'blue'
+            };
+            return icons[type] || icons.default;
+        }
+
+        function formatTimeAgo(timestamp) {
+            if (!timestamp) return 'Just now';
+            const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+            const now = new Date();
+            const diff = Math.floor((now - date) / 1000);
+            
+            if (diff < 60) return 'Just now';
+            if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+            if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+            if (diff < 604800) return Math.floor(diff / 86400) + 'd ago';
+            return date.toLocaleDateString();
+        }
+
+        // ============================================
+        // LOGOUT FUNCTION
+        // ============================================
+
+        function logoutUser() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            }).catch((error) => {
+                showNotification(error.message, 'error');
+            });
+        }
+
+        // ============================================
+        // NOTIFICATION FUNCTION
+        // ============================================
+
+        function showNotification(message, type = 'success') {
+            const colors = {
+                success: '#4CAF50',
+                error: '#F44336',
+                warning: '#FF9800',
+                info: '#2196F3'
+            };
+
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                border-left: 4px solid ${colors[type] || colors.success};
+                z-index: 9999;
+                font-family: 'Poppins', sans-serif;
+                animation: slideIn 0.5s ease;
+                max-width: 350px;
+            `;
+            notification.innerHTML = `
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}" 
+                       style="color:${colors[type] || colors.success}; font-size:20px;"></i>
+                    <span style="color:#1E293B; font-weight:500;">${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease forwards';
+                setTimeout(() => {
+                    notification.remove();
+                }, 500);
+            }, 4000);
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ============================================
+        // SIDEBAR TOGGLE FOR MOBILE
+        // ============================================
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('mainSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar) {
+                sidebar.classList.toggle('open');
+            }
+            if (overlay) {
+                overlay.classList.toggle('active');
+            }
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('mainSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar) {
+                sidebar.classList.remove('open');
+            }
+            if (overlay) {
+                overlay.classList.remove('active');
+            }
+        }
+
+        // Close sidebar on overlay click
+        document.addEventListener('DOMContentLoaded', function() {
+            const overlay = document.getElementById('sidebarOverlay');
+            if (overlay) {
+                overlay.addEventListener('click', closeSidebar);
+            }
+            
+            // Close sidebar on window resize (if going from mobile to desktop)
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    closeSidebar();
+                }
+            });
+        });
+
+        // Also close sidebar when a nav link is clicked (for better UX)
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.sidebar-nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        closeSidebar();
+                    }
+                });
+            });
+        });
+
+        // ============================================
+        // AUTH STATE LISTENER
+        // ============================================
+
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                const displayName = user.displayName || user.email.split('@')[0];
+                document.getElementById('userNameDisplay').textContent = displayName;
+                document.getElementById('userBadgeName').textContent = displayName;
+
+                const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+                setLanguage(savedLang);
+
+                loadDashboardData();
+                console.log('✅ User logged in:', user.email);
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        console.log('✅ Dashboard page initialized successfully with safety features!');
+    </script>
+</body>
+</html>

@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeHer+ · అనలిటిక్స్</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        /* Analytics Page Styles */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .analytics-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .analytics-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-gradient);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .analytics-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .analytics-card .icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .analytics-card .value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .analytics-card .label {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .analytics-card .trend {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 10px;
+            border-radius: 40px;
+        }
+
+        .trend.up {
+            color: #4CAF50;
+            background: #E8F5E9;
+        }
+
+        .trend.down {
+            color: #F44336;
+            background: #FFEBEE;
+        }
+
+        /* SOS Stats */
+        .sos-stats {
+            background: linear-gradient(135deg, #FF1744, #D50000);
+            border-radius: var(--radius);
+            padding: 20px;
+            color: white;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            box-shadow: 0 8px 30px rgba(255, 23, 68, 0.3);
+            animation: pulseSOS 2s infinite;
+        }
+
+        @keyframes pulseSOS {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 30px rgba(255, 23, 68, 0.3); }
+            50% { transform: scale(1.01); box-shadow: 0 8px 50px rgba(255, 23, 68, 0.5); }
+        }
+
+        .sos-stats .stat {
+            text-align: center;
+        }
+
+        .sos-stats .stat .number {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .sos-stats .stat .label {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .lang-toggle button {
+            padding: 6px 16px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+
+        .lang-toggle button.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .lang-toggle button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .lang-toggle button.active:hover {
+            color: white;
+        }
+
+        /* Chart Containers */
+        .chart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .chart-box {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .chart-box h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+        }
+
+        /* Bar Chart */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            padding-top: 10px;
+            gap: 12px;
+        }
+
+        .bar-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .bar {
+            width: 100%;
+            max-width: 40px;
+            background: var(--primary-gradient);
+            border-radius: 6px 6px 0 0;
+            transition: height 0.8s ease;
+            min-height: 4px;
+            position: relative;
+        }
+
+        .bar .bar-value {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .bar-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        /* Donut Chart */
+        .donut-chart {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            position: relative;
+            margin: 0 auto 16px;
+        }
+
+        .donut-chart .donut-hole {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-chart .donut-hole .number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .donut-chart .donut-hole .label {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .donut-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .donut-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .donut-legend-item .color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Pattern Grid */
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .pattern-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            border: 2px solid var(--border);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .pattern-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .pattern-card .emoji {
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+
+        .pattern-card h5 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .pattern-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 4px 0 0;
+        }
+
+        /* Weekly Activity */
+        .weekly-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .weekly-day {
+            text-align: center;
+            padding: 10px 4px;
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            border: 2px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .weekly-day:hover {
+            transform: scale(1.05);
+        }
+
+        .weekly-day .day-name {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .weekly-day .day-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 4px 0;
+        }
+
+        .weekly-day .day-label {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .weekly-day.high {
+            background: #FFEBEE;
+            border-color: #EF5350;
+        }
+
+        .weekly-day.medium {
+            background: #FFF3E0;
+            border-color: #FF9800;
+        }
+
+        .weekly-day.low {
+            background: #E8F5E9;
+            border-color: #4CAF50;
+        }
+
+        /* AI Insights */
+        .insight-card {
+            background: linear-gradient(135deg, #FCE4EC, #F8BBD0);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            border: 2px solid var(--border);
+        }
+
+        .insight-card .insight-icon {
+            font-size: 24px;
+            margin-right: 12px;
+        }
+
+        .insight-card .insight-text {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .insight-card .insight-text strong {
+            color: var(--primary-dark);
+        }
+
+        /* Safety Level Badge */
+        .safety-level {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .safety-level.excellent {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .safety-level.good {
+            background: #E3F2FD;
+            color: #1565C0;
+        }
+
+        .safety-level.fair {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        .safety-level.needs-improvement {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        @media (max-width: 1024px) {
+            .chart-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .analytics-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .weekly-grid {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 4px;
+            }
+
+            .weekly-day {
+                padding: 6px 2px;
+            }
+
+            .weekly-day .day-name {
+                font-size: 9px;
+            }
+
+            .weekly-day .day-value {
+                font-size: 14px;
+            }
+
+            .pattern-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .sos-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pattern-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .weekly-grid {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 2px;
+            }
+
+            .weekly-day {
+                padding: 4px 2px;
+            }
+
+            .weekly-day .day-name {
+                font-size: 8px;
+            }
+
+            .weekly-day .day-value {
+                font-size: 12px;
+            }
+
+            .sos-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .donut-chart {
+                width: 120px;
+                height: 120px;
+            }
+
+            .donut-chart .donut-hole {
+                width: 70px;
+                height: 70px;
+                top: 25px;
+                left: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <!-- Sidebar -->
+        <aside class="sidebar" id="mainSidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>SafeHer+</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">
+                    <i class="fas fa-th-large"></i>
+                    <span data-en="Dashboard" data-te="డాష్బోర్డ్">Dashboard</span>
+                </a>
+                <a href="safety.html">
+                    <i class="fas fa-shield-virus"></i>
+                    <span data-en="Safety" data-te="భద్రత">Safety</span>
+                </a>
+                <a href="learning.html">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span data-en="Learning" data-te="నేర్చుకోవడం">Learning</span>
+                </a>
+                <a href="community.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Community" data-te="కమ్యూనిటీ">Community</span>
+                </a>
+                <a href="rights.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Rights" data-te="హక్కులు">Rights</span>
+                </a>
+                 <a href="digital_identity.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Digital Identity" data-te="డిజిటల్ షెడ్యూల్">Digital Identity</span>
+                </a>
+                 <a href="financial_freedom.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Financial Freedom" data-te="ఫైనాన్షల్ ఫ్రీడమ్">Financial Freedom</span>
+                </a>
+                 <a href="empower.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Empowerment" data-te="బలోపేతం">Empowerment</span>
+                </a>
+                <a href="profile.html">
+                    <i class="fas fa-user-circle"></i>
+                    <span data-en="Profile" data-te="ప్రొఫైల్">Profile</span>
+                </a>
+                <a href="analytics.html" class="active">
+                    <i class="fas fa-chart-line"></i>
+                    <span data-en="Analytics" data-te="అనలిటిక్స్">Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logoutUser()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span data-en="Logout" data-te="లాగవుట్">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <h1>
+                    <span data-en="Analytics · Safety Insights" data-te="అనలిటిక్స్ · భద్రతా అంతర్దృష్టులు">Analytics · Safety Insights</span>
+                </h1>
+                <div class="topbar-right">
+                    <!-- Language Toggle -->
+                    <div class="lang-toggle">
+                        <button class="active" onclick="setLanguage('en')">English</button>
+                        <button onclick="setLanguage('te')">తెలుగు</button>
+                    </div>
+                    <div class="user-badge">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userBadgeName">User</span>
+                    </div>
+                    <button class="btn-logout" onclick="logoutUser()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- SOS Emergency Stats -->
+            <div class="sos-stats">
+                <div class="stat">
+                    <div class="number" id="sosTotal">0</div>
+                    <div class="label" data-en="🚨 SOS Alerts" data-te="🚨 SOS హెచ్చరికలు">🚨 SOS Alerts</div>
+                </div>
+                <div class="stat">
+                    <div class="number" id="sosActive">0</div>
+                    <div class="label" data-en="🔴 Active Alerts" data-te="🔴 క్రియాశీల హెచ్చరికలు">🔴 Active Alerts</div>
+                </div>
+                <div class="stat">
+                    <div class="number" id="sosResolved">0</div>
+                    <div class="label" data-en="✅ Resolved" data-te="✅ పరిష్కరించబడింది">✅ Resolved</div>
+                </div>
+                <div class="stat">
+                    <div class="number" id="sosResponseTime">0s</div>
+                    <div class="label" data-en="⏱️ Avg Response" data-te="⏱️ సగటు స్పందన">⏱️ Avg Response</div>
+                </div>
+            </div>
+
+            <!-- Analytics Stats -->
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <div class="icon">📊</div>
+                    <div class="value" id="totalIncidents">0</div>
+                    <div class="label" data-en="Total Incidents" data-te="మొత్తం సంఘటనలు">Total Incidents</div>
+                    <div class="trend up"><i class="fas fa-arrow-up"></i> 12% this month</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="icon">🏠</div>
+                    <div class="value" id="safePlaces">0</div>
+                    <div class="label" data-en="Safe Places" data-te="సురక్షిత ప్రదేశాలు">Safe Places</div>
+                    <div class="trend up"><i class="fas fa-arrow-up"></i> 8 new</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="icon">⚠️</div>
+                    <div class="value" id="unsafePlaces">0</div>
+                    <div class="label" data-en="Unsafe Places" data-te="అసురక్షిత ప్రదేశాలు">Unsafe Places</div>
+                    <div class="trend down"><i class="fas fa-arrow-down"></i> 3 this month</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="icon">📈</div>
+                    <div class="value" id="safetyTrend">86%</div>
+                    <div class="label" data-en="Safety Trend" data-te="భద్రతా ధోరణి">Safety Trend</div>
+                    <div class="trend up"><i class="fas fa-arrow-up"></i> 5% this week</div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="chart-container">
+                <!-- Bar Chart: Incidents by Type -->
+                <div class="chart-box">
+                    <h3><i class="fas fa-chart-bar" style="color: var(--primary);"></i> <span data-en="Incidents by Type" data-te="రకం వారీగా సంఘటనలు">Incidents by Type</span></h3>
+                    <div class="bar-chart" id="incidentBarChart">
+                        <!-- Bars will be generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Donut Chart: Safety Score -->
+                <div class="chart-box">
+                    <h3><i class="fas fa-chart-pie" style="color: var(--primary);"></i> <span data-en="Safety Score Breakdown" data-te="భద్రతా స్కోర్ వివరాలు">Safety Score Breakdown</span></h3>
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div class="donut-chart" id="donutChart" style="background: conic-gradient(#E91E63 0% 50%, #F06292 50% 75%, #F8BBD0 75% 90%, #C2185B 90% 100%);">
+                            <div class="donut-hole">
+                                <div class="number" id="donutScore">86</div>
+                                <div class="label" data-en="Overall Score" data-te="మొత్తం స్కోర్">Overall Score</div>
+                            </div>
+                        </div>
+                        <div class="safety-level excellent" id="safetyLevelBadge">
+                            <i class="fas fa-star"></i>
+                            <span data-en="Excellent" data-te="అద్భుతం">Excellent</span>
+                        </div>
+                        <div class="donut-legend">
+                            <div class="donut-legend-item">
+                                <span class="color-dot" style="background: #E91E63;"></span>
+                                <span data-en="Safety" data-te="భద్రత">Safety</span> (<span id="donutSafety">50</span>%)
+                            </div>
+                            <div class="donut-legend-item">
+                                <span class="color-dot" style="background: #F06292;"></span>
+                                <span data-en="Learning" data-te="నేర్చుకోవడం">Learning</span> (<span id="donutLearning">25</span>%)
+                            </div>
+                            <div class="donut-legend-item">
+                                <span class="color-dot" style="background: #F8BBD0;"></span>
+                                <span data-en="Community" data-te="కమ్యూనిటీ">Community</span> (<span id="donutCommunity">15</span>%)
+                            </div>
+                            <div class="donut-legend-item">
+                                <span class="color-dot" style="background: #C2185B;"></span>
+                                <span data-en="Incidents" data-te="సంఘటనలు">Incidents</span> (<span id="donutIncidents">10</span>%)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Insights -->
+            <h3 style="margin: 24px 0 16px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-robot" style="color: var(--primary);"></i>
+                <span data-en="AI-Powered Insights" data-te="AI-ఆధారిత అంతర్దృష్టులు">AI-Powered Insights</span>
+            </h3>
+            <div id="aiInsights">
+                <div class="insight-card">
+                    <div style="display: flex; align-items: flex-start; gap: 12px;">
+                        <span class="insight-icon">🧠</span>
+                        <div class="insight-text">
+                            <strong data-en="Pattern Detected:" data-te="నమూనా కనుగొనబడింది:">Pattern Detected:</strong>
+                            <span data-en="Most incidents occur on" data-te="ఎక్కువ సంఘటనలు శుక్రవారం రాత్రి 8-10 గంటల మధ్య సిటీ సెంటర్ ప్రాంతంలో జరుగుతాయి.">Most incidents occur on <strong>Fridays</strong> between <strong>8-10 PM</strong> in the <strong>City Center</strong> area.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="insight-card" style="background: linear-gradient(135deg, #E8F5E9, #A5D6A7);">
+                    <div style="display: flex; align-items: flex-start; gap: 12px;">
+                        <span class="insight-icon">💡</span>
+                        <div class="insight-text">
+                            <strong data-en="Recommendation:" data-te="సిఫార్సు:">Recommendation:</strong>
+                            <span data-en="Complete the Self-Defense Basics lesson to improve your safety score by 15%." data-te="మీ భద్రతా స్కోర్ను 15% పెంచడానికి స్వీయ రక్షణ ప్రాథమిక పాఠాన్ని పూర్తి చేయండి.">Complete the <strong>Self-Defense Basics</strong> lesson to improve your safety score by 15%.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="insight-card" style="background: linear-gradient(135deg, #FFF3E0, #FFE0B2);">
+                    <div style="display: flex; align-items: flex-start; gap: 12px;">
+                        <span class="insight-icon">⚠️</span>
+                        <div class="insight-text">
+                            <strong data-en="Alert:" data-te="హెచ్చరిక:">Alert:</strong>
+                            <span data-en="Areas near City Plaza have been reported as unsafe. Consider avoiding this area after 9 PM." data-te="సిటీ ప్లాజా సమీప ప్రాంతాలు అసురక్షితంగా నివేదించబడ్డాయి. రాత్రి 9 గంటల తర్వాత ఈ ప్రాంతాన్ని నివారించండి.">Areas near <strong>City Plaza</strong> have been reported as unsafe. Consider avoiding this area after 9 PM.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Incident Patterns -->
+            <h3 style="margin: 24px 0 16px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-search" style="color: var(--primary);"></i>
+                <span data-en="Incident Patterns" data-te="సంఘటన నమూనాలు">Incident Patterns</span>
+            </h3>
+            <div class="pattern-grid" id="patternGrid">
+                <div class="pattern-card">
+                    <div class="emoji">📍</div>
+                    <h5 data-en="Most Unsafe Place" data-te="అత్యంత అసురక్షిత ప్రదేశం">Most Unsafe Place</h5>
+                    <p id="unsafePlace">City Center</p>
+                </div>
+                <div class="pattern-card">
+                    <div class="emoji">📅</div>
+                    <h5 data-en="Most Unsafe Day" data-te="అత్యంత అసురక్షిత రోజు">Most Unsafe Day</h5>
+                    <p id="unsafeDay">Friday</p>
+                </div>
+                <div class="pattern-card">
+                    <div class="emoji">⏰</div>
+                    <h5 data-en="Most Unsafe Time" data-te="అత్యంత అసురక్షిత సమయం">Most Unsafe Time</h5>
+                    <p id="unsafeTime">8-10 PM</p>
+                </div>
+                <div class="pattern-card">
+                    <div class="emoji">🏷️</div>
+                    <h5 data-en="Most Common Incident" data-te="అత్యంత సాధారణ సంఘటన">Most Common Incident</h5>
+                    <p id="commonIncident">Harassment</p>
+                </div>
+            </div>
+
+            <!-- Weekly Activity -->
+            <h3 style="margin: 24px 0 16px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-calendar-week" style="color: var(--primary);"></i>
+                <span data-en="Weekly Activity" data-te="వారపు కార్యకలాపాలు">Weekly Activity</span>
+            </h3>
+            <div class="chart-box" style="margin-bottom: 32px;">
+                <div class="weekly-grid" id="weeklyGrid">
+                    <!-- Weekly data will be generated by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script>
+        // ============================================
+        // FIREBASE CONFIG
+        // ============================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyA_ipIK6attux-E9ZfSYRWQKHV73ik9Hhg",
+            authDomain: "womens-6129e.firebaseapp.com",
+            projectId: "womens-6129e",
+            storageBucket: "womens-6129e.firebasestorage.app",
+            messagingSenderId: "310983427664",
+            appId: "1:310983427664:web:ae47cebf3fcaca0f89b355"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // ============================================
+        // GLOBAL VARIABLES
+        // ============================================
+        let currentUser = null;
+        let currentLanguage = 'en';
+
+        // ============================================
+        // LANGUAGE FUNCTIONS
+        // ============================================
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-toggle button').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang));
+            });
+            document.querySelectorAll('[data-en][data-te]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`) || el.textContent;
+            });
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // ============================================
+        // ANALYTICS FUNCTIONS
+        // ============================================
+
+        async function loadAnalytics() {
+            if (!currentUser) return;
+
+            try {
+                // Get incidents
+                const incidentsQuery = await db.collection('incidents')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+
+                const incidents = [];
+                incidentsQuery.forEach((doc) => {
+                    incidents.push({ id: doc.id, ...doc.data() });
+                });
+
+                // Update stats
+                document.getElementById('totalIncidents').textContent = incidents.length;
+
+                // Get SOS alerts
+                const sosQuery = await db.collection('sosAlerts')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+
+                let sosTotal = 0;
+                let sosActive = 0;
+                let sosResolved = 0;
+                sosQuery.forEach((doc) => {
+                    const data = doc.data();
+                    sosTotal++;
+                    if (data.status === 'active') sosActive++;
+                    else sosResolved++;
+                });
+
+                document.getElementById('sosTotal').textContent = sosTotal;
+                document.getElementById('sosActive').textContent = sosActive;
+                document.getElementById('sosResolved').textContent = sosResolved;
+                document.getElementById('sosResponseTime').textContent = '2.5s';
+
+                // Get safety reviews for places
+                const reviewsQuery = await db.collection('safetyReviews').get();
+                let safeCount = 0;
+                let unsafeCount = 0;
+                reviewsQuery.forEach((doc) => {
+                    const review = doc.data();
+                    if (review.rating >= 4) safeCount++;
+                    else if (review.rating <= 2) unsafeCount++;
+                });
+                document.getElementById('safePlaces').textContent = safeCount;
+                document.getElementById('unsafePlaces').textContent = unsafeCount;
+
+                // Get safety score
+                const safetyDoc = await db.collection('safetyScores').doc(currentUser.uid).get();
+                let safetyScore = 86;
+                if (safetyDoc.exists) {
+                    safetyScore = safetyDoc.data().score || 86;
+                }
+                document.getElementById('safetyTrend').textContent = safetyScore + '%';
+                document.getElementById('donutScore').textContent = safetyScore;
+
+                // Update safety level badge
+                updateSafetyLevelBadge(safetyScore);
+
+                // Generate charts
+                generateIncidentChart(incidents);
+                generateWeeklyChart(incidents);
+                updatePatterns(incidents);
+                updateDonutData(safetyScore);
+                updateAIInsights(incidents);
+
+            } catch (error) {
+                console.error('Error loading analytics:', error);
+                setDefaultValues();
+            }
+        }
+
+        function updateSafetyLevelBadge(score) {
+            const badge = document.getElementById('safetyLevelBadge');
+            let level, icon;
+            if (score >= 80) {
+                level = currentLanguage === 'te' ? 'అద్భుతం' : 'Excellent';
+                icon = 'fa-star';
+                badge.className = 'safety-level excellent';
+            } else if (score >= 60) {
+                level = currentLanguage === 'te' ? 'మంచిది' : 'Good';
+                icon = 'fa-thumbs-up';
+                badge.className = 'safety-level good';
+            } else if (score >= 40) {
+                level = currentLanguage === 'te' ? 'సరిపోతుంది' : 'Fair';
+                icon = 'fa-minus-circle';
+                badge.className = 'safety-level fair';
+            } else {
+                level = currentLanguage === 'te' ? 'మెరుగుపరచాలి' : 'Needs Improvement';
+                icon = 'fa-exclamation-triangle';
+                badge.className = 'safety-level needs-improvement';
+            }
+            badge.innerHTML = `<i class="fas ${icon}"></i> <span>${level}</span>`;
+        }
+
+        function setDefaultValues() {
+            document.getElementById('totalIncidents').textContent = '12';
+            document.getElementById('safePlaces').textContent = '8';
+            document.getElementById('unsafePlaces').textContent = '3';
+            document.getElementById('safetyTrend').textContent = '86%';
+            document.getElementById('donutScore').textContent = '86';
+            document.getElementById('sosTotal').textContent = '5';
+            document.getElementById('sosActive').textContent = '2';
+            document.getElementById('sosResolved').textContent = '3';
+            document.getElementById('sosResponseTime').textContent = '2.5s';
+            updateSafetyLevelBadge(86);
+            generateDefaultCharts();
+            updateDefaultPatterns();
+            updateDonutData(86);
+            updateDefaultAIInsights();
+        }
+
+        function generateDefaultCharts() {
+            const types = {
+                'Harassment': 6,
+                'Stalking': 3,
+                'Theft': 2,
+                'Domestic Violence': 1,
+                'Cyber Abuse': 2,
+                'Other': 1
+            };
+            renderBarChart(types);
+
+            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            const counts = [2, 1, 3, 2, 5, 1, 2];
+            renderWeeklyChart(days, counts);
+        }
+
+        function generateIncidentChart(incidents) {
+            const types = {
+                'Harassment': 0,
+                'Stalking': 0,
+                'Theft': 0,
+                'Domestic Violence': 0,
+                'Cyber Abuse': 0,
+                'Other': 0
+            };
+
+            incidents.forEach(incident => {
+                const type = incident.type || 'Other';
+                if (types[type] !== undefined) {
+                    types[type]++;
+                } else {
+                    types['Other']++;
+                }
+            });
+
+            renderBarChart(types);
+        }
+
+        function renderBarChart(types) {
+            const maxValue = Math.max(...Object.values(types), 1);
+            const chartContainer = document.getElementById('incidentBarChart');
+            if (!chartContainer) return;
+
+            const colors = {
+                'Harassment': '#E91E63',
+                'Stalking': '#F06292',
+                'Theft': '#EC407A',
+                'Domestic Violence': '#C2185B',
+                'Cyber Abuse': '#AB47BC',
+                'Other': '#CE93D8'
+            };
+
+            chartContainer.innerHTML = '';
+            Object.entries(types).forEach(([type, count]) => {
+                const percentage = (count / maxValue) * 100;
+                const item = document.createElement('div');
+                item.className = 'bar-item';
+                item.innerHTML = `
+                        <div class="bar" style="height: ${Math.max(percentage, 4)}%; background: ${colors[type] || '#E91E63'};">
+                            <span class="bar-value">${count}</span>
+                        </div>
+                        <span class="bar-label">${type}</span>
+                    `;
+                chartContainer.appendChild(item);
+            });
+        }
+
+        function generateWeeklyChart(incidents) {
+            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            const counts = new Array(7).fill(0);
+
+            incidents.forEach(incident => {
+                if (incident.date) {
+                    const date = new Date(incident.date);
+                    const day = date.getDay();
+                    const index = day === 0 ? 6 : day - 1;
+                    counts[index]++;
+                }
+            });
+
+            renderWeeklyChart(days, counts);
+        }
+
+        function renderWeeklyChart(days, counts) {
+            const maxCount = Math.max(...counts, 1);
+            const grid = document.getElementById('weeklyGrid');
+            if (!grid) return;
+
+            const dayLabels = {
+                'Mon': currentLanguage === 'te' ? 'సోమ' : 'Mon',
+                'Tue': currentLanguage === 'te' ? 'మంగ' : 'Tue',
+                'Wed': currentLanguage === 'te' ? 'బుధ' : 'Wed',
+                'Thu': currentLanguage === 'te' ? 'గురు' : 'Thu',
+                'Fri': currentLanguage === 'te' ? 'శుక్ర' : 'Fri',
+                'Sat': currentLanguage === 'te' ? 'శని' : 'Sat',
+                'Sun': currentLanguage === 'te' ? 'ఆది' : 'Sun'
+            };
+
+            grid.innerHTML = days.map((day, index) => {
+                const count = counts[index];
+                const percentage = (count / maxCount) * 100;
+                let level = 'low';
+                if (percentage > 60) level = 'high';
+                else if (percentage > 30) level = 'medium';
+
+                return `
+                        <div class="weekly-day ${level}">
+                            <div class="day-name">${dayLabels[day] || day}</div>
+                            <div class="day-value">${count}</div>
+                            <div class="day-label">${currentLanguage === 'te' ? 'సంఘటనలు' : 'incidents'}</div>
+                        </div>
+                    `;
+            }).join('');
+        }
+
+        function updatePatterns(incidents) {
+            if (incidents.length === 0) {
+                document.getElementById('unsafePlace').textContent = 'No data';
+                document.getElementById('unsafeDay').textContent = 'No data';
+                document.getElementById('unsafeTime').textContent = 'No data';
+                document.getElementById('commonIncident').textContent = 'No data';
+                return;
+            }
+
+            const typeCount = {};
+            incidents.forEach(i => {
+                const type = i.type || 'Other';
+                typeCount[type] = (typeCount[type] || 0) + 1;
+            });
+            let maxType = 'Other';
+            let maxCount = 0;
+            Object.entries(typeCount).forEach(([type, count]) => {
+                if (count > maxCount) {
+                    maxCount = count;
+                    maxType = type;
+                }
+            });
+            document.getElementById('commonIncident').textContent = maxType;
+
+            const locationCount = {};
+            incidents.forEach(i => {
+                const loc = i.location || 'Unknown';
+                locationCount[loc] = (locationCount[loc] || 0) + 1;
+            });
+            let maxLoc = 'Unknown';
+            let maxLocCount = 0;
+            Object.entries(locationCount).forEach(([loc, count]) => {
+                if (count > maxLocCount) {
+                    maxLocCount = count;
+                    maxLoc = loc;
+                }
+            });
+            document.getElementById('unsafePlace').textContent = maxLoc;
+
+            const dayCount = {};
+            incidents.forEach(i => {
+                if (i.date) {
+                    const date = new Date(i.date);
+                    const day = date.toLocaleDateString('en-US', { weekday: 'long' });
+                    dayCount[day] = (dayCount[day] || 0) + 1;
+                }
+            });
+            let maxDay = 'Unknown';
+            let maxDayCount = 0;
+            Object.entries(dayCount).forEach(([day, count]) => {
+                if (count > maxDayCount) {
+                    maxDayCount = count;
+                    maxDay = day;
+                }
+            });
+            document.getElementById('unsafeDay').textContent = maxDay;
+
+            const timeCount = {};
+            incidents.forEach(i => {
+                if (i.date) {
+                    const date = new Date(i.date);
+                    const hour = date.getHours();
+                    let timeRange;
+                    if (hour >= 6 && hour < 12) timeRange = '6-12 AM';
+                    else if (hour >= 12 && hour < 18) timeRange = '12-6 PM';
+                    else if (hour >= 18 && hour < 24) timeRange = '6-12 PM';
+                    else timeRange = '12-6 AM';
+                    timeCount[timeRange] = (timeCount[timeRange] || 0) + 1;
+                }
+            });
+            let maxTime = 'Unknown';
+            let maxTimeCount = 0;
+            Object.entries(timeCount).forEach(([time, count]) => {
+                if (count > maxTimeCount) {
+                    maxTimeCount = count;
+                    maxTime = time;
+                }
+            });
+            document.getElementById('unsafeTime').textContent = maxTime;
+        }
+
+        function updateDefaultPatterns() {
+            document.getElementById('unsafePlace').textContent = 'City Center';
+            document.getElementById('unsafeDay').textContent = 'Friday';
+            document.getElementById('unsafeTime').textContent = '8-10 PM';
+            document.getElementById('commonIncident').textContent = 'Harassment';
+        }
+
+        function updateDonutData(score) {
+            const safety = Math.min(60, score * 0.7);
+            const learning = Math.min(25, score * 0.3);
+            const community = Math.min(15, score * 0.18);
+            const incidents = Math.max(5, 100 - safety - learning - community);
+
+            document.getElementById('donutSafety').textContent = Math.round(safety);
+            document.getElementById('donutLearning').textContent = Math.round(learning);
+            document.getElementById('donutCommunity').textContent = Math.round(community);
+            document.getElementById('donutIncidents').textContent = Math.round(incidents);
+
+            const donut = document.getElementById('donutChart');
+            if (donut) {
+                donut.style.background = `conic-gradient(
+                        #E91E63 0% ${safety}%, 
+                        #F06292 ${safety}% ${safety + learning}%, 
+                        #F8BBD0 ${safety + learning}% ${safety + learning + community}%, 
+                        #C2185B ${safety + learning + community}% 100%
+                    )`;
+            }
+        }
+
+        function updateAIInsights(incidents) {
+            const insightsContainer = document.getElementById('aiInsights');
+            if (!insightsContainer) return;
+
+            const lang = currentLanguage;
+
+            if (incidents.length === 0) {
+                insightsContainer.innerHTML = `
+                        <div class="insight-card">
+                            <div style="display: flex; align-items: flex-start; gap: 12px;">
+                                <span class="insight-icon">📊</span>
+                                <div class="insight-text">
+                                    <strong>${lang === 'te' ? 'డేటా లేదు:' : 'No data yet:'}</strong>
+                                    ${lang === 'te' ? 'వ్యక్తిగతీకరించిన AI అంతర్దృష్టులను పొందడానికి సంఘటనలను నివేదించడం మరియు పాఠాలను పూర్తి చేయడం ప్రారంభించండి.' : 'Start reporting incidents and completing lessons to get personalized AI insights.'}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                return;
+            }
+
+            let insights = [];
+            const unsafePlace = document.getElementById('unsafePlace').textContent;
+
+            if (unsafePlace !== 'No data') {
+                insights.push(`
+                        <div class="insight-card">
+                            <div style="display: flex; align-items: flex-start; gap: 12px;">
+                                <span class="insight-icon">🧠</span>
+                                <div class="insight-text">
+                                    <strong>${lang === 'te' ? 'నమూనా కనుగొనబడింది:' : 'Pattern Detected:'}</strong>
+                                    ${lang === 'te' ? `ఎక్కువ సంఘటనలు <strong>${unsafePlace}</strong>లో <strong>${document.getElementById('unsafeDay').textContent}</strong> రోజు <strong>${document.getElementById('unsafeTime').textContent}</strong> మధ్య జరుగుతాయి.` : `Most incidents occur at <strong>${unsafePlace}</strong> on <strong>${document.getElementById('unsafeDay').textContent}</strong> between <strong>${document.getElementById('unsafeTime').textContent}</strong>.`}
+                                </div>
+                            </div>
+                        </div>
+                    `);
+            }
+
+            if (incidents.length > 5) {
+                insights.push(`
+                        <div class="insight-card" style="background: linear-gradient(135deg, #E8F5E9, #A5D6A7);">
+                            <div style="display: flex; align-items: flex-start; gap: 12px;">
+                                <span class="insight-icon">💡</span>
+                                <div class="insight-text">
+                                    <strong>${lang === 'te' ? 'సిఫార్సు:' : 'Recommendation:'}</strong>
+                                    ${lang === 'te' ? 'మీ భద్రతా అవగాహనను మెరుగుపరచడానికి <strong>అధునాతన స్వీయ రక్షణ</strong> పాఠాన్ని పూర్తి చేయండి.' : 'Complete the <strong>Advanced Self-Defense</strong> lesson to improve your safety awareness.'}
+                                </div>
+                            </div>
+                        </div>
+                    `);
+            }
+
+            const unsafeCount = parseInt(document.getElementById('unsafePlaces').textContent);
+            if (unsafeCount > 0) {
+                insights.push(`
+                        <div class="insight-card" style="background: linear-gradient(135deg, #FFF3E0, #FFE0B2);">
+                            <div style="display: flex; align-items: flex-start; gap: 12px;">
+                                <span class="insight-icon">⚠️</span>
+                                <div class="insight-text">
+                                    <strong>${lang === 'te' ? 'హెచ్చరిక:' : 'Alert:'}</strong>
+                                    ${lang === 'te' ? `మీ ప్రాంతంలో ${unsafeCount} అసురక్షిత ప్రదేశాలు నివేదించబడ్డాయి. కొత్త ప్రదేశాలను సందర్శించే ముందు కమ్యూనిటీ భద్రతా రేటింగ్లను సమీక్షించండి.` : `${unsafeCount} unsafe places have been reported in your area. Review community safety ratings before visiting new locations.`}
+                                </div>
+                            </div>
+                        </div>
+                    `);
+            }
+
+            const score = parseInt(document.getElementById('safetyTrend').textContent);
+            if (score > 80) {
+                insights.push(`
+                        <div class="insight-card" style="background: linear-gradient(135deg, #FCE4EC, #F8BBD0);">
+                            <div style="display: flex; align-items: flex-start; gap: 12px;">
+                                <span class="insight-icon">🏆</span>
+                                <div class="insight-text">
+                                    <strong>${lang === 'te' ? 'అద్భుతం!' : 'Great Job!'}</strong>
+                                    ${lang === 'te' ? `మీ భద్రతా స్కోరు <strong>${score}%</strong>. మీరు సురక్షితంగా ఉండటంలో అద్భుతమైన పని చేస్తున్నారు. కొనసాగించండి!` : `Your safety score is <strong>${score}%</strong>. You're doing an excellent job staying safe. Keep it up!`}
+                                </div>
+                            </div>
+                        </div>
+                    `);
+            }
+
+            insightsContainer.innerHTML = insights.join('');
+        }
+
+        function updateDefaultAIInsights() {
+            const insightsContainer = document.getElementById('aiInsights');
+            if (!insightsContainer) return;
+
+            const lang = currentLanguage;
+            insightsContainer.innerHTML = `
+                    <div class="insight-card">
+                        <div style="display: flex; align-items: flex-start; gap: 12px;">
+                            <span class="insight-icon">🧠</span>
+                            <div class="insight-text">
+                                <strong>${lang === 'te' ? 'నమూనా కనుగొనబడింది:' : 'Pattern Detected:'}</strong>
+                                ${lang === 'te' ? 'ఎక్కువ సంఘటనలు <strong>శుక్రవారం</strong> రాత్రి <strong>8-10 గంటల</strong> మధ్య <strong>సిటీ సెంటర్</strong> ప్రాంతంలో జరుగుతాయి.' : 'Most incidents occur on <strong>Fridays</strong> between <strong>8-10 PM</strong> in the <strong>City Center</strong> area.'}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="insight-card" style="background: linear-gradient(135deg, #E8F5E9, #A5D6A7);">
+                        <div style="display: flex; align-items: flex-start; gap: 12px;">
+                            <span class="insight-icon">💡</span>
+                            <div class="insight-text">
+                                <strong>${lang === 'te' ? 'సిఫార్సు:' : 'Recommendation:'}</strong>
+                                ${lang === 'te' ? 'మీ భద్రతా స్కోర్ను 15% పెంచడానికి <strong>స్వీయ రక్షణ ప్రాథమిక</strong> పాఠాన్ని పూర్తి చేయండి.' : 'Complete the <strong>Self-Defense Basics</strong> lesson to improve your safety score by 15%.'}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="insight-card" style="background: linear-gradient(135deg, #FFF3E0, #FFE0B2);">
+                        <div style="display: flex; align-items: flex-start; gap: 12px;">
+                            <span class="insight-icon">⚠️</span>
+                            <div class="insight-text">
+                                <strong>${lang === 'te' ? 'హెచ్చరిక:' : 'Alert:'}</strong>
+                                ${lang === 'te' ? '<strong>సిటీ ప్లాజా</strong> సమీప ప్రాంతాలు అసురక్షితంగా నివేదించబడ్డాయి. రాత్రి 9 గంటల తర్వాత ఈ ప్రాంతాన్ని నివారించండి.' : 'Areas near <strong>City Plaza</strong> have been reported as unsafe. Consider avoiding this area after 9 PM.'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+        }
+
+        // ============================================
+        // LOGOUT FUNCTION
+        // ============================================
+
+        function logoutUser() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            }).catch((error) => {
+                showNotification(error.message, 'error');
+            });
+        }
+
+        // ============================================
+        // NOTIFICATION FUNCTION
+        // ============================================
+
+        function showNotification(message, type = 'success') {
+            const colors = {
+                success: '#4CAF50',
+                error: '#F44336',
+                warning: '#FF9800',
+                info: '#2196F3'
+            };
+
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 15px 25px;
+                    background: white;
+                    border-radius: 10px;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                    border-left: 4px solid ${colors[type] || colors.success};
+                    z-index: 9999;
+                    font-family: 'Poppins', sans-serif;
+                    animation: slideIn 0.5s ease;
+                    max-width: 350px;
+                `;
+            notification.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}" 
+                           style="color:${colors[type] || colors.success}; font-size:20px;"></i>
+                        <span style="color:#1E293B; font-weight:500;">${message}</span>
+                    </div>
+                `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease forwards';
+                setTimeout(() => {
+                    notification.remove();
+                }, 500);
+            }, 4000);
+        }
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+        document.head.appendChild(style);
+
+        // ============================================
+        // AUTH STATE LISTENER
+        // ============================================
+
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                const userName = user.displayName || user.email.split('@')[0];
+                document.getElementById('userBadgeName').textContent = userName;
+
+                const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+                setLanguage(savedLang);
+
+                loadAnalytics();
+                console.log('✅ User logged in:', user.email);
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        console.log('✅ Analytics page initialized successfully!');
+    </script>
+        <!-- ========================================== -->
+    <!-- SIDEBAR TOGGLE FOR MOBILE -->
+    <!-- ========================================== -->
+    <script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('mainSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) sidebar.classList.toggle('open');
+        if (overlay) overlay.classList.toggle('active');
+    }
+
+    function closeSidebar() {
+        const sidebar = document.getElementById('mainSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) sidebar.classList.remove('open');
+        if (overlay) overlay.classList.remove('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const overlay = document.getElementById('sidebarOverlay');
+        if (overlay) {
+            overlay.addEventListener('click', closeSidebar);
+        }
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) closeSidebar();
+        });
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) closeSidebar();
+            });
+        });
+    });
+    </script>
+</body>
+</html>

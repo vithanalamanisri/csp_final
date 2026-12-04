@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Identity - SafeHer+</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ============================================
+                   DIGITAL IDENTITY - UNIQUE CYBER & PINK THEME
+                   ============================================ */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #E91E63;
+            --primary-dark: #AD1457;
+            --primary-light: #F06292;
+            --primary-bg: #FCE4EC;
+            --primary-gradient: linear-gradient(135deg, #E91E63, #AD1457);
+            --cyber: #0D47A1;
+            --cyber-dark: #0A1A3A;
+            --cyber-light: #1565C0;
+            --cyber-glow: rgba(13, 71, 161, 0.3);
+            --gold: #C9A84C;
+            --gold-light: #F5EDD6;
+            --gold-gradient: linear-gradient(135deg, #C9A84C, #F5A623);
+            --cream: #FFF8F5;
+            --rose: #FCE4EC;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --info: #2196F3;
+            --bg: #FFF5F7;
+            --card-bg: #FFFFFF;
+            --text: #4A1942;
+            --text-muted: #9C27B0;
+            --border: #F8BBD0;
+            --shadow: 0 4px 20px rgba(233, 30, 99, 0.10);
+            --shadow-hover: 0 12px 40px rgba(233, 30, 99, 0.18);
+            --shadow-lg: 0 20px 60px rgba(233, 30, 99, 0.15);
+            --radius: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --radius-xs: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            --sidebar-width: 260px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        ::selection { background: var(--primary); color: white; }
+
+        /* ============================================
+                   SIDEBAR
+                   ============================================ */
+        .app-container { display: flex; min-height: 100vh; background: var(--bg); }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, #FFFFFF 0%, #FCE4EC 100%);
+            border-right: 2px solid var(--border);
+            padding: 28px 16px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-toggle {
+            display: none;
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 1001;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .sidebar-toggle:hover { transform: scale(1.05); }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .sidebar-overlay.active { opacity: 1; pointer-events: all; }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 32px;
+            padding: 0 8px;
+            flex-shrink: 0;
+        }
+        .sidebar-brand i {
+            font-size: 32px;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 10px;
+            border-radius: 50%;
+        }
+        .sidebar-brand span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: var(--transition);
+            position: relative;
+        }
+        .sidebar-nav a i { width: 22px; font-size: 18px; text-align: center; flex-shrink: 0; }
+        .sidebar-nav a:hover { background: var(--primary-bg); color: var(--primary); }
+        .sidebar-nav a.active {
+            background: var(--primary-gradient);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(233, 30, 99, 0.3);
+        }
+        .sidebar-nav a.active i { color: #fff; }
+
+        .sidebar-footer {
+            margin-top: 20px;
+            border-top: 2px solid var(--border);
+            padding-top: 18px;
+            flex-shrink: 0;
+        }
+        .sidebar-footer button {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+        .sidebar-footer button i { width: 22px; text-align: center; font-size: 18px; }
+        .sidebar-footer button:hover { background: #FCE4EC; color: var(--danger); }
+
+        /* ============================================
+                   MAIN CONTENT
+                   ============================================ */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 28px 32px 40px;
+            min-height: 100vh;
+            width: calc(100% - var(--sidebar-width));
+            transition: margin-left 0.3s ease;
+        }
+
+        /* ============================================
+                   TOPBAR
+                   ============================================ */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .topbar h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .topbar h1 span { color: var(--primary); }
+        .topbar h1 i { color: var(--cyber); margin-right: 10px; }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .lang-toggle button {
+            padding: 6px 16px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .lang-toggle button.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+        }
+        .lang-toggle button:hover { border-color: var(--primary); color: var(--primary); }
+        .lang-toggle button.active:hover { color: white; }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            padding: 6px 16px 6px 12px;
+            border-radius: 60px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border);
+        }
+        .user-badge i {
+            font-size: 20px;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 6px;
+            border-radius: 50%;
+        }
+        .user-badge span { font-weight: 600; font-size: 14px; color: var(--text); }
+
+        .btn-logout {
+            background: transparent;
+            border: 2px solid var(--border);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            font-family: var(--font);
+        }
+        .btn-logout:hover { background: #FCE4EC; border-color: var(--primary); color: var(--primary); }
+
+        /* ============================================
+                   HERO SECTION - CYBER THEME
+                   ============================================ */
+        .identity-hero {
+            background: linear-gradient(135deg, #0A1A3A 0%, #0D47A1 40%, #1A237E 70%, var(--primary-dark) 100%);
+            border-radius: var(--radius);
+            padding: 50px 45px;
+            margin-bottom: 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(13, 71, 161, 0.3);
+        }
+
+        .identity-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(13, 71, 161, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .identity-hero::after {
+            content: '🔐';
+            position: absolute;
+            bottom: -40px;
+            left: 20px;
+            font-size: 200px;
+            opacity: 0.06;
+        }
+
+        .identity-hero .floating-lock {
+            position: absolute;
+            right: 40px;
+            top: 30px;
+            font-size: 60px;
+            opacity: 0.12;
+            animation: floatLock 6s ease-in-out infinite;
+        }
+
+        @keyframes floatLock {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .identity-hero .badge {
+            display: inline-block;
+            background: var(--gold-gradient);
+            color: #1a0a12;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .identity-hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .identity-hero h1 .cyber-text {
+            color: #64B5F6;
+        }
+
+        .identity-hero .sub-text {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 550px;
+            margin-top: 12px;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .identity-hero .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 28px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .identity-hero .hero-stats .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .identity-hero .hero-stats .stat .number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #64B5F6;
+        }
+
+        .identity-hero .hero-stats .stat .label {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        /* ============================================
+                   DIGITAL FOOTPRINT VISUALIZATION
+                   ============================================ */
+        .footprint-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 35px 30px;
+            margin-bottom: 40px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .footprint-section .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .footprint-section .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footprint-section .section-header h2 i {
+            color: var(--cyber);
+        }
+
+        .footprint-section .section-header .score-badge {
+            background: var(--cyber);
+            color: white;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .footprint-section .section-header .score-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(13, 71, 161, 0.3);
+        }
+
+        .footprint-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .footprint-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 18px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .footprint-item:hover {
+            border-color: var(--cyber);
+            transform: translateX(4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .footprint-item .icon {
+            font-size: 1.8rem;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-bg);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .footprint-item .info {
+            flex: 1;
+        }
+
+        .footprint-item .info h4 {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .footprint-item .info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footprint-item .status {
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .status.safe { background: #E8F5E9; color: #2E7D32; }
+        .status.warning { background: #FFF3E0; color: #E65100; }
+        .status.danger { background: #FFEBEE; color: #C62828; }
+        .status.protected { background: #E3F2FD; color: #1565C0; }
+
+        .footprint-item .expand-icon {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .footprint-item .expand-icon.rotated {
+            transform: rotate(180deg);
+        }
+
+        .footprint-detail {
+            display: none;
+            padding: 16px 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border);
+            margin-top: 8px;
+            animation: slideDown 0.3s ease;
+        }
+
+        .footprint-detail.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footprint-detail h5 {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .footprint-detail ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footprint-detail ul li {
+            padding: 4px 0;
+            padding-left: 24px;
+            position: relative;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footprint-detail ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--cyber);
+            font-weight: 700;
+        }
+
+        .footprint-detail .action-btn {
+            margin-top: 10px;
+            padding: 6px 18px;
+            border: none;
+            border-radius: 40px;
+            background: var(--cyber);
+            color: white;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+
+        .footprint-detail .action-btn:hover {
+            background: var(--cyber-dark);
+            transform: scale(1.05);
+        }
+
+        /* ============================================
+                   PRIVACY CHECK CARDS
+                   ============================================ */
+        .privacy-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 35px 30px;
+            margin-bottom: 40px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .privacy-section .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .privacy-section .section-header h2 i {
+            color: var(--gold);
+        }
+
+        .privacy-section .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .privacy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .privacy-card {
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 24px 20px;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .privacy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--cyber);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .privacy-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--cyber);
+        }
+
+        .privacy-card:hover::before {
+            opacity: 1;
+        }
+
+        .privacy-card .card-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .privacy-card h4 {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .privacy-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .privacy-card .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .privacy-card .checklist .item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 2px 4px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .privacy-card .checklist .item:hover {
+            background: var(--primary-bg);
+        }
+
+        .privacy-card .checklist .item i {
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .privacy-card .checklist .item.done i {
+            color: var(--success);
+        }
+
+        .privacy-card .checklist .item.pending i {
+            color: var(--warning);
+        }
+
+        .privacy-card .checklist .item i:hover {
+            transform: scale(1.2);
+        }
+
+        .privacy-card .progress-ring {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .privacy-card .progress-ring .ring {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 4px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--text);
+            position: relative;
+        }
+
+        .privacy-card .progress-ring .ring .fill {
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-top-color: var(--cyber);
+            border-right-color: var(--cyber);
+            transition: transform 0.6s ease;
+        }
+
+        /* ============================================
+                   PASSWORD STRENGTH CHECKER
+                   ============================================ */
+        .password-section {
+            background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+            border-radius: var(--radius);
+            padding: 35px 30px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(13, 71, 161, 0.15);
+        }
+
+        .password-section .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .password-section .section-header h2 i {
+            color: var(--cyber);
+        }
+
+        .password-section .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .password-checker {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .password-checker .input-group {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .password-checker .input-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .password-checker .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            transition: var(--transition);
+            background: var(--card-bg);
+            color: var(--text);
+        }
+
+        .password-checker .input-group input:focus {
+            border-color: var(--cyber);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(13, 71, 161, 0.1);
+        }
+
+        .password-checker .input-group .btn-check {
+            padding: 12px 28px;
+            background: var(--cyber);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            margin-top: 4px;
+            width: 100%;
+        }
+
+        .password-checker .input-group .btn-check:hover {
+            background: var(--cyber-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(13, 71, 161, 0.3);
+        }
+
+        .password-result {
+            flex: 1;
+            min-width: 200px;
+            padding: 16px 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border);
+        }
+
+        .password-result .strength-label {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .password-result .strength-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .password-result .strength-bar .fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        .password-result .feedback-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ============================================
+                   SOCIAL MEDIA AWARENESS
+                   ============================================ */
+        .social-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 35px 30px;
+            margin-bottom: 40px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .social-section .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .social-section .section-header h2 i {
+            color: #1DA1F2;
+        }
+
+        .social-section .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .social-card {
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 20px 18px;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .social-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .social-card .social-icon {
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .social-card h4 {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .social-card .tip {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .social-card .privacy-status {
+            margin-top: 8px;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .social-card .privacy-status.public { background: #FFEBEE; color: #C62828; }
+        .social-card .privacy-status.private { background: #E8F5E9; color: #2E7D32; }
+        .social-card .privacy-status.mixed { background: #FFF3E0; color: #E65100; }
+
+        .social-card .expand-detail {
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: var(--cyber);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .social-card .expand-detail:hover {
+            text-decoration: underline;
+        }
+
+        .social-detail {
+            display: none;
+            margin-top: 12px;
+            padding: 12px 16px;
+            background: var(--card-bg);
+            border-radius: var(--radius-xs);
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .social-detail.show {
+            display: block;
+        }
+
+        .social-detail ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .social-detail ul li {
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .social-detail ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+        }
+
+        /* ============================================
+                   DIGITAL PRIVACY QUIZ
+                   ============================================ */
+        .quiz-digital-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 35px 30px;
+            margin-bottom: 40px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .quiz-digital-section .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .quiz-digital-section .section-header h2 i {
+            color: var(--gold);
+        }
+
+        .quiz-digital-section .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .quiz-digital-container {
+            display: grid;
+            gap: 16px;
+        }
+
+        .quiz-digital-question {
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 20px 24px;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .quiz-digital-question:hover {
+            border-color: var(--cyber);
+        }
+
+        .quiz-digital-question .q-text {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .quiz-digital-question .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .quiz-digital-question .options button {
+            padding: 10px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--card-bg);
+            font-family: var(--font);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quiz-digital-question .options button:hover {
+            border-color: var(--cyber);
+            background: var(--primary-bg);
+            transform: translateX(4px);
+        }
+
+        .quiz-digital-question .options button.selected {
+            border-color: var(--cyber);
+            background: var(--cyber);
+            color: white;
+        }
+
+        .quiz-digital-question .options button.correct {
+            border-color: var(--success);
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .quiz-digital-question .options button.wrong {
+            border-color: var(--danger);
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .quiz-digital-question .options button:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .quiz-digital-question .feedback {
+            margin-top: 10px;
+            padding: 10px 16px;
+            border-radius: var(--radius-xs);
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .quiz-digital-question .feedback.show {
+            display: block;
+        }
+
+        .quiz-digital-question .feedback.correct {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .quiz-digital-question .feedback.wrong {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .quiz-digital-score {
+            background: var(--gold-gradient);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #1a0a12;
+            display: inline-block;
+        }
+
+        /* ============================================
+                   RESOURCES
+                   ============================================ */
+        .resources-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            color: white;
+            margin-bottom: 32px;
+        }
+
+        .resources-section h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .resources-section p {
+            opacity: 0.85;
+            margin-bottom: 24px;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .resource-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 16px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .resource-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-4px);
+        }
+
+        .resource-card .icon { font-size: 2rem; margin-bottom: 6px; display: block; }
+        .resource-card h4 { font-weight: 600; font-size: 0.95rem; margin-bottom: 2px; }
+        .resource-card .sub { font-size: 0.8rem; opacity: 0.7; }
+
+        /* ============================================
+                   FOOTER
+                   ============================================ */
+        .page-footer {
+            text-align: center;
+            padding: 24px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 2px solid var(--border);
+            margin-top: 10px;
+        }
+        .page-footer .hearts { color: var(--primary); }
+
+        /* ============================================
+                   MODAL
+                   ============================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 10, 18, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            max-width: 600px;
+            width: 100%;
+            padding: 35px 30px;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+            border: 2px solid var(--border);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal .close-btn:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .modal .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .modal h3 {
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .modal p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .modal ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .modal ul li {
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .modal ul li:last-child {
+            border-bottom: none;
+        }
+
+        .modal .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .modal .modal-actions button {
+            padding: 10px 24px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+
+        .modal .modal-actions .btn-primary-modal {
+            background: var(--cyber);
+            color: white;
+        }
+
+        .modal .modal-actions .btn-primary-modal:hover {
+            background: var(--cyber-dark);
+            transform: scale(1.02);
+        }
+
+        .modal .modal-actions .btn-secondary-modal {
+            background: var(--bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .modal .modal-actions .btn-secondary-modal:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* ============================================
+                   RESPONSIVE
+                   ============================================ */
+        @media (max-width: 1024px) { .main-content { padding: 20px 24px; } }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+                padding: 20px 16px;
+                box-shadow: 0 0 40px rgba(0,0,0,0.15);
+                border-radius: 0 20px 20px 0;
+            }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay { display: block; }
+            .sidebar-toggle { display: flex; align-items: center; justify-content: center; }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 16px;
+                padding-top: 70px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .topbar h1 { font-size: 20px; }
+            .topbar-right { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+
+            .identity-hero {
+                padding: 30px 24px;
+            }
+            .identity-hero h1 { font-size: 2.2rem; }
+            .identity-hero .hero-stats { gap: 20px; }
+
+            .footprint-item { flex-wrap: wrap; }
+            .privacy-grid { grid-template-columns: 1fr; }
+            .social-grid { grid-template-columns: 1fr 1fr; }
+            .password-checker { flex-direction: column; }
+            .resource-grid { grid-template-columns: 1fr 1fr; }
+            .quiz-digital-question .options { grid-template-columns: 1fr; }
+
+            .modal { padding: 24px 18px; margin: 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .identity-hero h1 { font-size: 1.8rem; }
+            .identity-hero .hero-stats { flex-direction: column; gap: 12px; }
+            .identity-hero .floating-lock { display: none; }
+            .social-grid { grid-template-columns: 1fr; }
+            .resource-grid { grid-template-columns: 1fr; }
+            .footprint-section { padding: 20px 16px; }
+            .privacy-section { padding: 20px 16px; }
+            .password-section { padding: 20px 16px; }
+            .social-section { padding: 20px 16px; }
+            .resources-section { padding: 24px 16px; }
+            .quiz-digital-section { padding: 20px 16px; }
+            .footprint-item .status { font-size: 0.6rem; padding: 2px 10px; }
+            .modal .modal-actions { flex-direction: column; }
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            --bg: #0f0e1a;
+            --card-bg: #1a1735;
+            --text: #e8e6f0;
+            --text-muted: #a8a6b8;
+            --border: #2d2a4a;
+            --shadow: 0 4px 16px rgba(0,0,0,0.6);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.8);
+            --primary-bg: rgba(233, 30, 99, 0.15);
+        }
+
+        body.dark-mode .sidebar {
+            background: #1a1735;
+            border-color: #2d2a4a;
+        }
+        body.dark-mode .sidebar-nav a { color: #a8a6b8; }
+        body.dark-mode .sidebar-nav a:hover { background: rgba(233, 30, 99, 0.15); color: #E91E63; }
+        body.dark-mode .user-badge { background: #1a1735; border-color: #2d2a4a; }
+        body.dark-mode .btn-logout { color: #a8a6b8; border-color: #2d2a4a; }
+        body.dark-mode .btn-logout:hover { background: rgba(233, 30, 99, 0.15); border-color: #E91E63; color: #E91E63; }
+
+        body.dark-mode .footprint-section,
+        body.dark-mode .privacy-section,
+        body.dark-mode .social-section,
+        body.dark-mode .quiz-digital-section { background: #1a1735; border-color: #2d2a4a; }
+
+        body.dark-mode .footprint-item { background: #0f0e1a; border-color: #2d2a4a; }
+        body.dark-mode .privacy-card { background: #0f0e1a; border-color: #2d2a4a; }
+        body.dark-mode .social-card { background: #0f0e1a; border-color: #2d2a4a; }
+        body.dark-mode .footprint-detail { background: #0f0e1a; border-color: #2d2a4a; }
+        body.dark-mode .social-detail { background: #0f0e1a; border-color: #2d2a4a; }
+
+        body.dark-mode .password-section {
+            background: linear-gradient(135deg, #1a1735, #2d2a4a);
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .password-result { background: #0f0e1a; border-color: #2d2a4a; }
+        body.dark-mode .password-checker .input-group input { background: #0f0e1a; color: #e8e6f0; border-color: #2d2a4a; }
+        body.dark-mode .password-checker .input-group input:focus { border-color: #E91E63; }
+
+        body.dark-mode .quiz-digital-question { background: #0f0e1a; border-color: #2d2a4a; }
+        body.dark-mode .quiz-digital-question .options button { background: #0f0e1a; color: #e8e6f0; border-color: #2d2a4a; }
+        body.dark-mode .quiz-digital-question .options button:hover { background: rgba(233, 30, 99, 0.15); }
+
+        body.dark-mode .identity-hero {
+            background: linear-gradient(135deg, #0A1A3A, #1a1735, #2d2a4a);
+        }
+
+        body.dark-mode .lang-toggle button { color: #a8a6b8; border-color: #2d2a4a; }
+        body.dark-mode .lang-toggle button:hover { color: #E91E63; border-color: #E91E63; }
+        body.dark-mode .lang-toggle button.active { background: linear-gradient(135deg, #E91E63, #AD1457); color: white; border-color: #E91E63; }
+
+        body.dark-mode .page-footer { border-color: #2d2a4a; }
+        body.dark-mode .identity-hero .badge { color: #1a0a12; }
+        body.dark-mode .modal { background: #1a1735; border-color: #2d2a4a; }
+        body.dark-mode .modal ul li { border-color: #2d2a4a; }
+    </style>
+</head>
+<body>
+
+    <!-- ===== SIDEBAR TOGGLE ===== -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-container">
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar" id="mainSidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>SafeHer+</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">
+                    <i class="fas fa-th-large"></i>
+                    <span data-en="Dashboard" data-te="డాష్బోర్డ్">Dashboard</span>
+                </a>
+                <a href="safety.html">
+                    <i class="fas fa-shield-virus"></i>
+                    <span data-en="Safety" data-te="భద్రత">Safety</span>
+                </a>
+                <a href="learning.html">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span data-en="Learning" data-te="నేర్చుకోవడం">Learning</span>
+                </a>
+                <a href="community.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Community" data-te="కమ్యూనిటీ">Community</span>
+                </a>
+                <a href="rights.html">
+                    <i class="fas fa-gavel"></i>
+                    <span data-en="Know Your Rights" data-te="మీ హక్కులను తెలుసుకోండి">Know Your Rights</span>
+                </a>
+                 <a href="digital_identity.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Digital Identity" data-te="డిజిటల్ షెడ్యూల్">Digital Identity</span>
+                </a>
+                <a href="financial_freedom.html">
+                    <i class="fas fa-coins"></i>
+                    <span data-en="Financial Freedom" data-te="ఆర్థిక స్వేచ్ఛ">Financial Freedom</span>
+                </a>
+                <a href="empower.html">
+                    <i class="fas fa-lightbulb"></i>
+                    <span data-en="Empowerment" data-te="శక్తివంతం చేయడం">Empowerment</span>
+                </a>
+                <a href="profile.html">
+                    <i class="fas fa-user-circle"></i>
+                    <span data-en="Profile" data-te="ప్రొఫైల్">Profile</span>
+                </a>
+                <a href="analytics.html">
+                    <i class="fas fa-chart-line"></i>
+                    <span data-en="Analytics" data-te="అనలిటిక్స్">Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logoutUser()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span data-en="Logout" data-te="లాగవుట్">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <h1>
+                    <i class="fas fa-fingerprint"></i>
+                    <span data-en="Digital" data-te="డిజిటల్">Digital</span>
+                    <span data-en="Identity" data-te="గుర్తింపు">Identity</span>
+                </h1>
+                <div class="topbar-right">
+                    <div class="lang-toggle">
+                        <button class="active" onclick="setLanguage('en')">English</button>
+                        <button onclick="setLanguage('te')">తెలుగు</button>
+                    </div>
+                    <div class="user-badge">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userBadgeName">User</span>
+                    </div>
+                    <button class="btn-logout" onclick="logoutUser()">
+                        <i class="fas fa-sign-out-alt"></i> 
+                        <span data-en="Logout" data-te="లాగవుట్">Logout</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== HERO SECTION ===== -->
+            <div class="identity-hero">
+                <div class="floating-lock">🔐</div>
+                <div class="badge">
+                    <span data-en="🛡️ Protect Your Digital Self" data-te="🛡️ మీ డిజిటల్ గుర్తింపును రక్షించండి">🛡️ Protect Your Digital Self</span>
+                </div>
+                <h1>
+                    <span data-en="Your" data-te="మీ">Your</span><br />
+                    <span class="cyber-text" data-en="Digital Identity" data-te="డిజిటల్ గుర్తింపు">Digital Identity</span>
+                    <span data-en="Matters" data-te="ముఖ్యమైనది">Matters</span>
+                </h1>
+                <p class="sub-text" data-en="In today's digital world, your online identity is as important as your physical identity. Learn how to protect your digital footprint, privacy, and personal information." data-te="నేటి డిజిటల్ ప్రపంచంలో, మీ ఆన్లైన్ గుర్తింపు మీ భౌతిక గుర్తింపు వలె ముఖ్యమైనది. మీ డిజిటల్ ఫుట్ప్రింట్, గోప్యత మరియు వ్యక్తిగత సమాచారాన్ని ఎలా రక్షించాలో నేర్చుకోండి.">
+                    In today's digital world, your online identity is as important as your physical identity. Learn how to protect your digital footprint, privacy, and personal information.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="number" data-en="5" data-te="5">5</span>
+                        <span class="label" data-en="Digital Checks" data-te="డిజిటల్ తనిఖీలు">Digital Checks</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number" data-en="6" data-te="6">6</span>
+                        <span class="label" data-en="Privacy Tips" data-te="గోప్యతా చిట్కాలు">Privacy Tips</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number" data-en="100%" data-te="100%">100%</span>
+                        <span class="label" data-en="For Women" data-te="మహిళల కోసం">For Women</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            DIGITAL FOOTPRINT VISUALIZATION - CLICK TO EXPAND
+            ========================================== -->
+            <div class="footprint-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-shoe-prints"></i> <span data-en="Your Digital Footprint" data-te="మీ డిజిటల్ ఫుట్ప్రింట్">Your Digital Footprint</span></h2>
+                    <span class="score-badge" onclick="openModal('privacyScoreDetail')">
+                        <i class="fas fa-shield-alt"></i> <span data-en="Privacy Score" data-te="గోప్యతా స్కోర్">Privacy Score</span>: <span id="privacyScore">72%</span>
+                    </span>
+                </div>
+                <div class="footprint-visual">
+                    <div class="footprint-item" onclick="toggleFootprint('personal')">
+                        <div class="icon">👤</div>
+                        <div class="info">
+                            <h4 data-en="Personal Information" data-te="వ్యక్తిగత సమాచారం">Personal Information</h4>
+                            <p data-en="Name, age, location, contact details" data-te="పేరు, వయస్సు, చిరునామా, కాంటాక్ట్ వివరాలు">Name, age, location, contact details</p>
+                        </div>
+                        <span class="status warning" data-en="⚠️ Partially Protected" data-te="⚠️ పాక్షికంగా రక్షించబడింది">⚠️ Partially Protected</span>
+                        <i class="fas fa-chevron-down expand-icon" id="expandIcon-personal"></i>
+                    </div>
+                    <div class="footprint-detail" id="detail-personal">
+                        <h5 data-en="What This Means" data-te="దీని అర్థం ఏమిటి">What This Means</h5>
+                        <ul>
+                            <li data-en="Your name and age are publicly available on social media" data-te="మీ పేరు మరియు వయస్సు సోషల్ మీడియాలో ప్రజాస్వామ్యంలో ఉన్నాయి">Your name and age are publicly available on social media</li>
+                            <li data-en="Location data is shared with some apps" data-te="లొకేషన్ డేటా కొన్ని యాప్లతో భాగస్వామ్యం చేయబడింది">Location data is shared with some apps</li>
+                            <li data-en="Contact details are visible on professional networks" data-te="కాంటాక్ట్ వివరాలు ప్రొఫెషనల్ నెట్వర్క్లలో కనిపిస్తాయి">Contact details are visible on professional networks</li>
+                        </ul>
+                        <button class="action-btn" onclick="openModal('personalInfoTip')" data-en="🔒 Protect This" data-te="🔒 రక్షించండి">🔒 Protect This</button>
+                    </div>
+
+                    <div class="footprint-item" onclick="toggleFootprint('social')">
+                        <div class="icon">📱</div>
+                        <div class="info">
+                            <h4 data-en="Social Media Presence" data-te="సోషల్ మీడియా ఉనికి">Social Media Presence</h4>
+                            <p data-en="Facebook, Instagram, Twitter, LinkedIn" data-te="ఫేస్బుక్, ఇన్స్టాగ్రామ్, ట్విట్టర్, లింక్డ్ఇన్">Facebook, Instagram, Twitter, LinkedIn</p>
+                        </div>
+                        <span class="status danger" data-en="🔴 High Exposure" data-te="🔴 అధిక బహిర్గతం">🔴 High Exposure</span>
+                        <i class="fas fa-chevron-down expand-icon" id="expandIcon-social"></i>
+                    </div>
+                    <div class="footprint-detail" id="detail-social">
+                        <h5 data-en="What This Means" data-te="దీని అర్థం ఏమిటి">What This Means</h5>
+                        <ul>
+                            <li data-en="Your social media accounts are publicly visible" data-te="మీ సోషల్ మీడియా ఖాతాలు ప్రజాస్వామ్యంలో కనిపిస్తాయి">Your social media accounts are publicly visible</li>
+                            <li data-en="You share location and personal photos regularly" data-te="మీరు క్రమం తప్పకుండా లొకేషన్ మరియు వ్యక్తిగత ఫోటోలను భాగస్వామ్యం చేస్తారు">You share location and personal photos regularly</li>
+                            <li data-en="Professional and personal content is mixed" data-te="వృత్తిపరమైన మరియు వ్యక్తిగత కంటెంట్ మిశ్రమంగా ఉంది">Professional and personal content is mixed</li>
+                        </ul>
+                        <button class="action-btn" onclick="openModal('socialMediaTip')" data-en="🔒 Lock It Down" data-te="🔒 లాక్ చేయండి">🔒 Lock It Down</button>
+                    </div>
+
+                    <div class="footprint-item" onclick="toggleFootprint('accounts')">
+                        <div class="icon">🔑</div>
+                        <div class="info">
+                            <h4 data-en="Online Accounts" data-te="ఆన్లైన్ ఖాతాలు">Online Accounts</h4>
+                            <p data-en="Email, banking, shopping, streaming" data-te="ఇమెయిల్, బ్యాంకింగ్, షాపింగ్, స్ట్రీమింగ్">Email, banking, shopping, streaming</p>
+                        </div>
+                        <span class="status safe" data-en="✅ Good Security" data-te="✅ మంచి భద్రత">✅ Good Security</span>
+                        <i class="fas fa-chevron-down expand-icon" id="expandIcon-accounts"></i>
+                    </div>
+                    <div class="footprint-detail" id="detail-accounts">
+                        <h5 data-en="What This Means" data-te="దీని అర్థం ఏమిటి">What This Means</h5>
+                        <ul>
+                            <li data-en="You use strong, unique passwords for most accounts" data-te="మీరు చాలా ఖాతాలకు బలమైన, ప్రత్యేకమైన పాస్వర్డ్లను ఉపయోగిస్తారు">You use strong, unique passwords for most accounts</li>
+                            <li data-en="2-factor authentication is enabled on critical accounts" data-te="క్లిష్టమైన ఖాతాలపై 2-కారకాల ప్రామాణీకరణ ప్రారంభించబడింది">2-factor authentication is enabled on critical accounts</li>
+                            <li data-en="Regular password updates and security checks are done" data-te="క్రమం తప్పకుండా పాస్వర్డ్ అప్డేట్లు మరియు భద్రతా తనిఖీలు చేయబడతాయి">Regular password updates and security checks are done</li>
+                        </ul>
+                        <button class="action-btn" onclick="openModal('accountSecurityTip')" data-en="🔒 Strengthen More" data-te="🔒 మరింత బలోపేతం చేయండి">🔒 Strengthen More</button>
+                    </div>
+
+                    <div class="footprint-item" onclick="toggleFootprint('photos')">
+                        <div class="icon">📸</div>
+                        <div class="info">
+                            <h4 data-en="Photos & Videos" data-te="ఫోటోలు & వీడియోలు">Photos & Videos</h4>
+                            <p data-en="Shared photos, tagged images, videos" data-te="భాగస్వామ్యం చేసిన ఫోటోలు, ట్యాగ్ చేసిన చిత్రాలు, వీడియోలు">Shared photos, tagged images, videos</p>
+                        </div>
+                        <span class="status warning" data-en="⚠️ Review Needed" data-te="⚠️ సమీక్ష అవసరం">⚠️ Review Needed</span>
+                        <i class="fas fa-chevron-down expand-icon" id="expandIcon-photos"></i>
+                    </div>
+                    <div class="footprint-detail" id="detail-photos">
+                        <h5 data-en="What This Means" data-te="దీని అర్థం ఏమిటి">What This Means</h5>
+                        <ul>
+                            <li data-en="Several photos are publicly accessible" data-te="అనేక ఫోటోలు ప్రజాస్వామ్యంలో అందుబాటులో ఉన్నాయి">Several photos are publicly accessible</li>
+                            <li data-en="Location tags are enabled on some images" data-te="కొన్ని చిత్రాలపై లొకేషన్ ట్యాగ్లు ప్రారంభించబడ్డాయి">Location tags are enabled on some images</li>
+                            <li data-en="You're tagged in photos you haven't approved" data-te="మీరు ఆమోదించని ఫోటోలలో మీరు ట్యాగ్ చేయబడ్డారు">You're tagged in photos you haven't approved</li>
+                        </ul>
+                        <button class="action-btn" onclick="openModal('photoPrivacyTip')" data-en="🔒 Secure Photos" data-te="🔒 ఫోటోలను భద్రపరచండి">🔒 Secure Photos</button>
+                    </div>
+
+                    <div class="footprint-item" onclick="toggleFootprint('location')">
+                        <div class="icon">📍</div>
+                        <div class="info">
+                            <h4 data-en="Location Data" data-te="లొకేషన్ డేటా">Location Data</h4>
+                            <p data-en="GPS, check-ins, travel history" data-te="GPS, చెక్-ఇన్లు, ప్రయాణ చరిత్ర">GPS, check-ins, travel history</p>
+                        </div>
+                        <span class="status protected" data-en="🔵 Privacy Protected" data-te="🔵 గోప్యత రక్షించబడింది">🔵 Privacy Protected</span>
+                        <i class="fas fa-chevron-down expand-icon" id="expandIcon-location"></i>
+                    </div>
+                    <div class="footprint-detail" id="detail-location">
+                        <h5 data-en="What This Means" data-te="దీని అర్థం ఏమిటి">What This Means</h5>
+                        <ul>
+                            <li data-en="Location sharing is turned off for most apps" data-te="చాలా యాప్ల కోసం లొకేషన్ షేరింగ్ ఆఫ్ చేయబడింది">Location sharing is turned off for most apps</li>
+                            <li data-en="Check-in features are disabled on social media" data-te="సోషల్ మీడియాలో చెక్-ఇన్ ఫీచర్లు నిలిపివేయబడ్డాయి">Check-in features are disabled on social media</li>
+                            <li data-en="Travel history is private and not shared" data-te="ప్రయాణ చరిత్ర ప్రైవేట్ మరియు భాగస్వామ్యం చేయబడలేదు">Travel history is private and not shared</li>
+                        </ul>
+                        <button class="action-btn" onclick="openModal('locationPrivacyTip')" data-en="🔒 Maintain Protection" data-te="🔒 రక్షణను నిర్వహించండి">🔒 Maintain Protection</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            PRIVACY CHECK CARDS - INTERACTIVE CHECKLISTS
+            ========================================== -->
+            <div class="privacy-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-check-circle"></i> <span data-en="🔍 Privacy Self-Check" data-te="🔍 గోప్యతా స్వీయ-తనిఖీ">🔍 Privacy Self-Check</span></h2>
+                    <p class="subtitle" data-en="Click on checklist items to mark them complete. Track your privacy progress!" data-te="వాటిని పూర్తి చేయడానికి చెక్లిస్ట్ అంశాలపై క్లిక్ చేయండి. మీ గోప్యతా పురోగతిని ట్రాక్ చేయండి!">
+                        Click on checklist items to mark them complete. Track your privacy progress!
+                    </p>
+                </div>
+                <div class="privacy-grid">
+                    <div class="privacy-card" onclick="togglePrivacyCard(this)">
+                        <span class="card-icon">🔐</span>
+                        <h4 data-en="Strong Passwords" data-te="బలమైన పాస్వర్డ్లు">Strong Passwords</h4>
+                        <p data-en="Use unique, strong passwords for each account. Never reuse passwords across different platforms." data-te="ప్రతి ఖాతాకు ప్రత్యేకమైన, బలమైన పాస్వర్డ్లను ఉపయోగించండి. వేర్వేరు ప్లాట్ఫారమ్లలో పాస్వర్డ్లను మళ్లీ ఉపయోగించవద్దు.">
+                            Use unique, strong passwords for each account. Never reuse passwords across different platforms.
+                        </p>
+                        <div class="checklist" id="checklist-passwords">
+                            <div class="item done" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-check-circle"></i> <span data-en="Used password manager" data-te="పాస్వర్డ్ మేనేజర్ ఉపయోగించారు">Used password manager</span>
+                            </div>
+                            <div class="item pending" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-clock"></i> <span data-en="Enable 2-factor authentication" data-te="2-కారకాల ప్రామాణీకరణను ప్రారంభించండి">Enable 2-factor authentication</span>
+                            </div>
+                            <div class="item done" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-check-circle"></i> <span data-en="Unique passwords for all accounts" data-te="అన్ని ఖాతాలకు ప్రత్యేక పాస్వర్డ్లు">Unique passwords for all accounts</span>
+                            </div>
+                            <div class="item pending" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-clock"></i> <span data-en="Change passwords every 90 days" data-te="ప్రతి 90 రోజులకు పాస్వర్డ్లు మార్చండి">Change passwords every 90 days</span>
+                            </div>
+                        </div>
+                        <div class="progress-ring">
+                            <span data-en="Progress" data-te="పురోగతి">Progress</span>
+                            <div class="ring">
+                                <span id="progress-passwords">50%</span>
+                                <div class="fill" id="ring-passwords" style="transform: rotate(180deg);"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="privacy-card" onclick="togglePrivacyCard(this)">
+                        <span class="card-icon">🛡️</span>
+                        <h4 data-en="Social Media Privacy" data-te="సోషల్ మీడియా గోప్యత">Social Media Privacy</h4>
+                        <p data-en="Review your privacy settings on all social media platforms. Limit who can see your personal information." data-te="అన్ని సోషల్ మీడియా ప్లాట్ఫారమ్లలో మీ గోప్యతా సెట్టింగ్లను సమీక్షించండి. మీ వ్యక్తిగత సమాచారాన్ని ఎవరు చూడగలరో పరిమితం చేయండి.">
+                            Review your privacy settings on all social media platforms. Limit who can see your personal information.
+                        </p>
+                        <div class="checklist" id="checklist-social">
+                            <div class="item pending" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-clock"></i> <span data-en="Check Facebook privacy" data-te="ఫేస్బుక్ గోప్యతను తనిఖీ చేయండి">Check Facebook privacy</span>
+                            </div>
+                            <div class="item pending" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-clock"></i> <span data-en="Review Instagram settings" data-te="ఇన్స్టాగ్రామ్ సెట్టింగ్లను సమీక్షించండి">Review Instagram settings</span>
+                            </div>
+                            <div class="item pending" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-clock"></i> <span data-en="Limit public posts" data-te="పబ్లిక్ పోస్ట్లను పరిమితం చేయండి">Limit public posts</span>
+                            </div>
+                            <div class="item pending" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-clock"></i> <span data-en="Review tagged photos" data-te="ట్యాగ్ చేసిన ఫోటోలను సమీక్షించండి">Review tagged photos</span>
+                            </div>
+                        </div>
+                        <div class="progress-ring">
+                            <span data-en="Progress" data-te="పురోగతి">Progress</span>
+                            <div class="ring">
+                                <span id="progress-social">0%</span>
+                                <div class="fill" id="ring-social" style="transform: rotate(0deg);"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="privacy-card" onclick="togglePrivacyCard(this)">
+                        <span class="card-icon">📧</span>
+                        <h4 data-en="Email & Communication" data-te="ఇమెయిల్ & కమ్యూనికేషన్">Email & Communication</h4>
+                        <p data-en="Protect your email from phishing and spam. Use secure communication channels for sensitive information." data-te="ఫిషింగ్ మరియు స్పామ్ నుండి మీ ఇమెయిల్ను రక్షించండి. సున్నితమైన సమాచారం కోసం సురక్షిత కమ్యూనికేషన్ ఛానెల్లను ఉపయోగించండి.">
+                            Protect your email from phishing and spam. Use secure communication channels for sensitive information.
+                        </p>
+                        <div class="checklist" id="checklist-email">
+                            <div class="item done" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-check-circle"></i> <span data-en="Enable spam filters" data-te="స్పామ్ ఫిల్టర్లను ప్రారంభించండి">Enable spam filters</span>
+                            </div>
+                            <div class="item pending" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-clock"></i> <span data-en="Use encrypted messaging" data-te="ఎన్క్రిప్టెడ్ మెసేజింగ్ ఉపయోగించండి">Use encrypted messaging</span>
+                            </div>
+                            <div class="item pending" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-clock"></i> <span data-en="Check email forwarding" data-te="ఇమెయిల్ ఫార్వార్డింగ్ను తనిఖీ చేయండి">Check email forwarding</span>
+                            </div>
+                            <div class="item pending" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-clock"></i> <span data-en="Enable 2FA for email" data-te="ఇమెయిల్ కోసం 2FA ప్రారంభించండి">Enable 2FA for email</span>
+                            </div>
+                        </div>
+                        <div class="progress-ring">
+                            <span data-en="Progress" data-te="పురోగతి">Progress</span>
+                            <div class="ring">
+                                <span id="progress-email">25%</span>
+                                <div class="fill" id="ring-email" style="transform: rotate(90deg);"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="privacy-card" onclick="togglePrivacyCard(this)">
+                        <span class="card-icon">📱</span>
+                        <h4 data-en="Mobile Device Security" data-te="మొబైల్ పరికర భద్రత">Mobile Device Security</h4>
+                        <p data-en="Secure your smartphone and apps. Use biometric locks and keep your operating system updated." data-te="మీ స్మార్ట్ఫోన్ మరియు యాప్లను సురక్షితంగా ఉంచండి. బయోమెట్రిక్ లాక్లను ఉపయోగించండి మరియు మీ ఆపరేటింగ్ సిస్టమ్ను నవీకరించండి.">
+                            Secure your smartphone and apps. Use biometric locks and keep your operating system updated.
+                        </p>
+                        <div class="checklist" id="checklist-mobile">
+                            <div class="item done" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-check-circle"></i> <span data-en="Screen lock enabled" data-te="స్క్రీన్ లాక్ ప్రారంభించబడింది">Screen lock enabled</span>
+                            </div>
+                            <div class="item done" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-check-circle"></i> <span data-en="Regular app updates" data-te="క్రమం తప్పకుండా యాప్ అప్డేట్లు">Regular app updates</span>
+                            </div>
+                            <div class="item pending" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-clock"></i> <span data-en="Review app permissions" data-te="యాప్ అనుమతులను సమీక్షించండి">Review app permissions</span>
+                            </div>
+                            <div class="item pending" onclick="event.stopPropagation(); toggleChecklistItem(this)">
+                                <i class="fas fa-clock"></i> <span data-en="Install security app" data-te="భద్రతా యాప్ ఇన్స్టాల్ చేయండి">Install security app</span>
+                            </div>
+                        </div>
+                        <div class="progress-ring">
+                            <span data-en="Progress" data-te="పురోగతి">Progress</span>
+                            <div class="ring">
+                                <span id="progress-mobile">50%</span>
+                                <div class="fill" id="ring-mobile" style="transform: rotate(180deg);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            PASSWORD STRENGTH CHECKER
+            ========================================== -->
+            <div class="password-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-key"></i> <span data-en="🔑 Password Strength Checker" data-te="🔑 పాస్వర్డ్ బలం చెక్కర్">🔑 Password Strength Checker</span></h2>
+                    <p class="subtitle" data-en="Check how strong your passwords are and get tips to improve them." data-te="మీ పాస్వర్డ్లు ఎంత బలంగా ఉన్నాయో తనిఖీ చేయండి మరియు వాటిని మెరుగుపరచడానికి చిట్కాలను పొందండి.">
+                        Check how strong your passwords are and get tips to improve them.
+                    </p>
+                </div>
+                <div class="password-checker">
+                    <div class="input-group">
+                        <label data-en="Enter a password to check" data-te="తనిఖీ చేయడానికి పాస్వర్డ్ను నమోదు చేయండి">Enter a password to check</label>
+                        <input type="text" id="passwordInput" placeholder="Type a password..." oninput="checkPassword()" />
+                        <button class="btn-check" onclick="checkPassword()">
+                            <i class="fas fa-shield-alt"></i> <span data-en="Check Strength" data-te="బలం తనిఖీ చేయండి">Check Strength</span>
+                        </button>
+                    </div>
+                    <div class="password-result" id="passwordResult">
+                        <div class="strength-label" id="strengthLabel" data-en="Enter a password to check" data-te="తనిఖీ చేయడానికి పాస్వర్డ్ను నమోదు చేయండి">Enter a password to check</div>
+                        <div class="strength-bar">
+                            <div class="fill" id="strengthBar" style="width: 0%; background: #9E9E9E;"></div>
+                        </div>
+                        <div class="feedback-text" id="strengthFeedback" data-en="Type a password to see feedback" data-te="ఫీడ్బ్యాక్ చూడటానికి పాస్వర్డ్ టైప్ చేయండి">Type a password to see feedback</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            SOCIAL MEDIA AWARENESS - CLICK TO EXPAND
+            ========================================== -->
+            <div class="social-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-share-alt"></i> <span data-en="📱 Social Media Awareness" data-te="📱 సోషల్ మీడియా అవగాహన">📱 Social Media Awareness</span></h2>
+                    <p class="subtitle" data-en="Click on any platform to see detailed privacy tips and recommendations." data-te="వివరణాత్మక గోప్యతా చిట్కాలు మరియు సిఫార్సులను చూడటానికి ఏదైనా ప్లాట్ఫారమ్పై క్లిక్ చేయండి.">
+                        Click on any platform to see detailed privacy tips and recommendations.
+                    </p>
+                </div>
+                <div class="social-grid">
+                    <div class="social-card" onclick="toggleSocialDetail('facebook')">
+                        <span class="social-icon">📘</span>
+                        <h4 data-en="Facebook" data-te="ఫేస్బుక్">Facebook</h4>
+                        <div class="tip" data-en="Check your privacy settings regularly. Limit posts to 'Friends Only'." data-te="మీ గోప్యతా సెట్టింగ్లను క్రమం తప్పకుండా తనిఖీ చేయండి. పోస్ట్లను 'స్నేహితులు మాత్రమే'కి పరిమితం చేయండి.">
+                            Check your privacy settings regularly. Limit posts to 'Friends Only'.
+                        </div>
+                        <span class="privacy-status mixed" data-en="Review Needed" data-te="సమీక్ష అవసరం">Review Needed</span>
+                        <div class="expand-detail" data-en="Click for details ▼" data-te="వివరాల కోసం క్లిక్ చేయండి ▼">Click for details ▼</div>
+                        <div class="social-detail" id="socialDetail-facebook">
+                            <ul>
+                                <li data-en="Review your profile visibility settings" data-te="మీ ప్రొఫైల్ దృశ్యమానత సెట్టింగ్లను సమీక్షించండి">Review your profile visibility settings</li>
+                                <li data-en="Limit who can see your friends list" data-te="మీ స్నేహితుల జాబితాను ఎవరు చూడగలరో పరిమితం చేయండి">Limit who can see your friends list</li>
+                                <li data-en="Turn off location sharing in posts" data-te="పోస్ట్లలో లొకేషన్ షేరింగ్ను ఆఫ్ చేయండి">Turn off location sharing in posts</li>
+                                <li data-en="Review apps connected to your account" data-te="మీ ఖాతాకు కనెక్ట్ చేయబడిన యాప్లను సమీక్షించండి">Review apps connected to your account</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="social-card" onclick="toggleSocialDetail('instagram')">
+                        <span class="social-icon">📸</span>
+                        <h4 data-en="Instagram" data-te="ఇన్స్టాగ్రామ్">Instagram</h4>
+                        <div class="tip" data-en="Make your account private. Remove location tags on sensitive posts." data-te="మీ ఖాతాను ప్రైవేట్ చేయండి. సున్నితమైన పోస్ట్లపై లొకేషన్ ట్యాగ్లను తీసివేయండి.">
+                            Make your account private. Remove location tags on sensitive posts.
+                        </div>
+                        <span class="privacy-status public" data-en="⚠️ Public Account" data-te="⚠️ పబ్లిక్ ఖాతా">⚠️ Public Account</span>
+                        <div class="expand-detail" data-en="Click for details ▼" data-te="వివరాల కోసం క్లిక్ చేయండి ▼">Click for details ▼</div>
+                        <div class="social-detail" id="socialDetail-instagram">
+                            <ul>
+                                <li data-en="Switch to private account immediately" data-te="వెంటనే ప్రైవేట్ ఖాతాకు మారండి">Switch to private account immediately</li>
+                                <li data-en="Remove location tags from old posts" data-te="పాత పోస్ట్ల నుండి లొకేషన్ ట్యాగ్లను తీసివేయండి">Remove location tags from old posts</li>
+                                <li data-en="Review tagged photos and remove unwanted tags" data-te="ట్యాగ్ చేసిన ఫోటోలను సమీక్షించండి మరియు అవాంఛిత ట్యాగ్లను తీసివేయండి">Review tagged photos and remove unwanted tags</li>
+                                <li data-en="Turn off activity status" data-te="యాక్టివిటీ స్టేటస్ను ఆఫ్ చేయండి">Turn off activity status</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="social-card" onclick="toggleSocialDetail('twitter')">
+                        <span class="social-icon">🐦</span>
+                        <h4 data-en="Twitter/X" data-te="ట్విట్టర్/X">Twitter/X</h4>
+                        <div class="tip" data-en="Protect your tweets. Avoid sharing personal information in public threads." data-te="మీ ట్వీట్లను రక్షించండి. పబ్లిక్ థ్రెడ్లలో వ్యక్తిగత సమాచారాన్ని పంచుకోవడం మానుకోండి.">
+                            Protect your tweets. Avoid sharing personal information in public threads.
+                        </div>
+                        <span class="privacy-status private" data-en="✅ Protected" data-te="✅ రక్షించబడింది">✅ Protected</span>
+                        <div class="expand-detail" data-en="Click for details ▼" data-te="వివరాల కోసం క్లిక్ చేయండి ▼">Click for details ▼</div>
+                        <div class="social-detail" id="socialDetail-twitter">
+                            <ul>
+                                <li data-en="Enable tweet protection (private account)" data-te="ట్వీట్ రక్షణను ప్రారంభించండి (ప్రైవేట్ ఖాతా)">Enable tweet protection (private account)</li>
+                                <li data-en="Remove location from tweets" data-te="ట్వీట్ల నుండి లొకేషన్ను తీసివేయండి">Remove location from tweets</li>
+                                <li data-en="Review followers and remove suspicious accounts" data-te="ఫాలోవర్లను సమీక్షించండి మరియు అనుమానాస్పద ఖాతాలను తీసివేయండి">Review followers and remove suspicious accounts</li>
+                                <li data-en="Disable read receipts" data-te="రీడ్ రిసీప్ట్లను నిలిపివేయండి">Disable read receipts</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="social-card" onclick="toggleSocialDetail('linkedin')">
+                        <span class="social-icon">💼</span>
+                        <h4 data-en="LinkedIn" data-te="లింక్డ్ఇన్">LinkedIn</h4>
+                        <div class="tip" data-en="Keep work-related information professional. Limit contact details." data-te="పని-సంబంధిత సమాచారాన్ని ప్రొఫెషనల్గా ఉంచండి. కాంటాక్ట్ వివరాలను పరిమితం చేయండి.">
+                            Keep work-related information professional. Limit contact details.
+                        </div>
+                        <span class="privacy-status mixed" data-en="⚠️ Moderate Exposure" data-te="⚠️ మధ్యస్థ బహిర్గతం">⚠️ Moderate Exposure</span>
+                        <div class="expand-detail" data-en="Click for details ▼" data-te="వివరాల కోసం క్లిక్ చేయండి ▼">Click for details ▼</div>
+                        <div class="social-detail" id="socialDetail-linkedin">
+                            <ul>
+                                <li data-en="Limit profile visibility to connections only" data-te="కనెక్షన్లకు మాత్రమే ప్రొఫైల్ దృశ్యమానతను పరిమితం చేయండి">Limit profile visibility to connections only</li>
+                                <li data-en="Remove personal contact details" data-te="వ్యక్తిగత కాంటాక్ట్ వివరాలను తీసివేయండి">Remove personal contact details</li>
+                                <li data-en="Review who can see your connections" data-te="మీ కనెక్షన్లను ఎవరు చూడగలరో సమీక్షించండి">Review who can see your connections</li>
+                                <li data-en="Turn off activity broadcasts" data-te="యాక్టివిటీ బ్రాడ్కాస్ట్లను ఆఫ్ చేయండి">Turn off activity broadcasts</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            DIGITAL PRIVACY QUIZ
+            ========================================== -->
+            <div class="quiz-digital-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-brain"></i> <span data-en="📝 Digital Privacy Quiz" data-te="📝 డిజిటల్ గోప్యతా క్విజ్">📝 Digital Privacy Quiz</span></h2>
+                    <span class="quiz-digital-score" id="digitalQuizScore"><span data-en="Score" data-te="స్కోర్">Score</span>: 0/6</span>
+                </div>
+                <p class="subtitle" data-en="Test your knowledge about digital privacy and online safety." data-te="డిజిటల్ గోప్యత మరియు ఆన్లైన్ భద్రత గురించి మీ జ్ఞానాన్ని పరీక్షించండి.">
+                    Test your knowledge about digital privacy and online safety.
+                </p>
+                <div class="quiz-digital-container" id="digitalQuizContainer">
+                    <!-- Questions inserted by JS -->
+                </div>
+            </div>
+
+            <!-- ==========================================
+            RESOURCES
+            ========================================== -->
+            <div class="resources-section">
+                <h2 data-en="📚 Digital Safety Resources" data-te="📚 డిజిటల్ భద్రతా వనరులు">📚 Digital Safety Resources</h2>
+                <p data-en="Explore these trusted resources to protect your digital identity and stay safe online." data-te="మీ డిజిటల్ గుర్తింపును రక్షించడానికి మరియు ఆన్లైన్లో సురక్షితంగా ఉండటానికి ఈ విశ్వసనీయ వనరులను అన్వేషించండి.">
+                    Explore these trusted resources to protect your digital identity and stay safe online.
+                </p>
+                <div class="resource-grid">
+                    <div class="resource-card" onclick="window.open('https://cybercrime.gov.in', '_blank')">
+                        <span class="icon">🛡️</span>
+                        <h4 data-en="Cyber Crime Portal" data-te="సైబర్ క్రైమ్ పోర్టల్">Cyber Crime Portal</h4>
+                        <div class="sub">cybercrime.gov.in</div>
+                    </div>
+                    <div class="resource-card" onclick="window.open('https://www.cert-in.org.in', '_blank')">
+                        <span class="icon">🔐</span>
+                        <h4 data-en="CERT-In - Security Alerts" data-te="CERT-In - భద్రతా హెచ్చరికలు">CERT-In - Security Alerts</h4>
+                        <div class="sub">cert-in.org.in</div>
+                    </div>
+                    <div class="resource-card" onclick="window.open('https://www.nationalcybersecurity.gov.in', '_blank')">
+                        <span class="icon">🏛️</span>
+                        <h4 data-en="National Cyber Security" data-te="జాతీయ సైబర్ భద్రత">National Cyber Security</h4>
+                        <div class="sub">nationalcybersecurity.gov.in</div>
+                    </div>
+                    <div class="resource-card" onclick="window.open('https://www.cyberswachhtakendra.gov.in', '_blank')">
+                        <span class="icon">🖥️</span>
+                        <h4 data-en="Cyber Swachhta Kendra" data-te="సైబర్ స్వచ్ఛత కేంద్రం">Cyber Swachhta Kendra</h4>
+                        <div class="sub">cyberswachhtakendra.gov.in</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            FOOTER
+            ========================================== -->
+            <div class="page-footer">
+                <p>
+                    <span class="hearts">❤️</span>
+                    <span data-en="Your digital identity is your digital self. Protect it with knowledge and awareness." data-te="మీ డిజిటల్ గుర్తింపు మీ డిజిటల్ స్వరూపం. జ్ఞానం మరియు అవగాహనతో దానిని రక్షించండి.">
+                        Your digital identity is your digital self. Protect it with knowledge and awareness.
+                    </span>
+                    <span class="hearts">❤️</span>
+                </p>
+                <p style="margin-top: 6px; font-size: 0.75rem; opacity: 0.7;">
+                    SafeHer+ — <span data-en="Empowering women with digital safety &amp; privacy awareness." data-te="డిజిటల్ భద్రత &amp; గోప్యతా అవగాహనతో మహిళలను శక్తివంతం చేయడం.">Empowering women with digital safety &amp; privacy awareness.</span>
+                </p>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ==========================================
+    MODAL
+    ========================================== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <div id="modalContent">
+                <!-- Dynamic content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+    JAVASCRIPT - Firebase Integration
+    ========================================== -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        // =============================================
+        // FIREBASE CONFIG
+        // =============================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyA_ipIK6attux-E9ZfSYRWQKHV73ik9Hhg",
+            authDomain: "womens-6129e.firebaseapp.com",
+            projectId: "womens-6129e",
+            storageBucket: "womens-6129e.firebasestorage.app",
+            messagingSenderId: "310983427664",
+            appId: "1:310983427664:web:ae47cebf3fcaca0f89b355"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // =============================================
+        // LANGUAGE FUNCTIONS
+        // =============================================
+        let currentLanguage = 'en';
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-toggle button').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang));
+            });
+            document.querySelectorAll('[data-en][data-te]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`) || el.textContent;
+            });
+            localStorage.setItem('preferredLanguage', lang);
+            updatePrivacyScore();
+            renderDigitalQuiz();
+        }
+
+        // =============================================
+        // FOOTPRINT TOGGLE - CLICK TO EXPAND
+        // =============================================
+        function toggleFootprint(type) {
+            const detail = document.getElementById(`detail-${type}`);
+            const icon = document.getElementById(`expandIcon-${type}`);
+            
+            if (detail.classList.contains('show')) {
+                detail.classList.remove('show');
+                icon.classList.remove('rotated');
+            } else {
+                // Close all other details
+                document.querySelectorAll('.footprint-detail').forEach(d => d.classList.remove('show'));
+                document.querySelectorAll('.expand-icon').forEach(i => i.classList.remove('rotated'));
+                
+                detail.classList.add('show');
+                icon.classList.add('rotated');
+            }
+        }
+
+        // =============================================
+        // PRIVACY CARD - TOGGLE CLICK
+        // =============================================
+        function togglePrivacyCard(card) {
+            // Just a visual feedback - cards are already interactive
+            card.style.borderColor = '#0D47A1';
+            setTimeout(() => {
+                card.style.borderColor = '';
+            }, 1000);
+        }
+
+        // =============================================
+        // CHECKLIST ITEM TOGGLE
+        // =============================================
+        function toggleChecklistItem(item) {
+            const isDone = item.classList.contains('done');
+            const isPending = item.classList.contains('pending');
+            
+            if (isDone) {
+                item.classList.remove('done');
+                item.classList.add('pending');
+                item.querySelector('i').className = 'fas fa-clock';
+            } else if (isPending) {
+                item.classList.remove('pending');
+                item.classList.add('done');
+                item.querySelector('i').className = 'fas fa-check-circle';
+            }
+            
+            // Update progress for the card
+            updatePrivacyCardProgress(item.closest('.privacy-card'));
+        }
+
+        function updatePrivacyCardProgress(card) {
+            const checklist = card.querySelector('.checklist');
+            const items = checklist.querySelectorAll('.item');
+            const doneItems = checklist.querySelectorAll('.item.done');
+            const total = items.length;
+            const done = doneItems.length;
+            const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+            
+            const progressSpan = card.querySelector('.ring span');
+            const ringFill = card.querySelector('.ring .fill');
+            
+            if (progressSpan) {
+                progressSpan.textContent = `${percent}%`;
+            }
+            
+            if (ringFill) {
+                const rotation = (percent / 100) * 360;
+                ringFill.style.transform = `rotate(${rotation}deg)`;
+            }
+        }
+
+        // =============================================
+        // SOCIAL DETAIL TOGGLE
+        // =============================================
+        function toggleSocialDetail(platform) {
+            const detail = document.getElementById(`socialDetail-${platform}`);
+            const card = detail.closest('.social-card');
+            const expandText = card.querySelector('.expand-detail');
+            
+            if (detail.classList.contains('show')) {
+                detail.classList.remove('show');
+                if (expandText) {
+                    expandText.textContent = currentLanguage === 'te' ? 'వివరాల కోసం క్లిక్ చేయండి ▼' : 'Click for details ▼';
+                }
+            } else {
+                // Close all other social details
+                document.querySelectorAll('.social-detail').forEach(d => d.classList.remove('show'));
+                document.querySelectorAll('.expand-detail').forEach(e => {
+                    e.textContent = currentLanguage === 'te' ? 'వివరాల కోసం క్లిక్ చేయండి ▼' : 'Click for details ▼';
+                });
+                
+                detail.classList.add('show');
+                if (expandText) {
+                    expandText.textContent = currentLanguage === 'te' ? 'వివరాలను మూసివేయండి ▲' : 'Hide details ▲';
+                }
+            }
+        }
+
+        // =============================================
+        // PRIVACY SCORE
+        // =============================================
+        function updatePrivacyScore() {
+            const score = Math.floor(Math.random() * 25) + 65;
+            document.getElementById('privacyScore').textContent = score + '%';
+        }
+
+        // =============================================
+        // PASSWORD STRENGTH CHECKER
+        // =============================================
+        function checkPassword() {
+            const password = document.getElementById('passwordInput').value;
+            const strengthLabel = document.getElementById('strengthLabel');
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthFeedback = document.getElementById('strengthFeedback');
+
+            if (!password) {
+                strengthLabel.textContent = currentLanguage === 'te' ? 'పాస్వర్డ్ నమోదు చేయండి' : 'Enter a password';
+                strengthBar.style.width = '0%';
+                strengthBar.style.background = '#9E9E9E';
+                strengthFeedback.textContent = currentLanguage === 'te' ? 'ఫీడ్బ్యాక్ కోసం పాస్వర్డ్ టైప్ చేయండి' : 'Type a password for feedback';
+                return;
+            }
+
+            let score = 0;
+            let feedback = [];
+
+            if (password.length >= 8) { score += 20; } else { feedback.push(currentLanguage === 'te' ? 'కనీసం 8 అక్షరాలు ఉండాలి' : 'At least 8 characters'); }
+            if (/[A-Z]/.test(password)) { score += 20; } else { feedback.push(currentLanguage === 'te' ? 'కనీసం ఒక పెద్ద అక్షరం ఉండాలి' : 'Include at least one uppercase letter'); }
+            if (/[a-z]/.test(password)) { score += 20; } else { feedback.push(currentLanguage === 'te' ? 'కనీసం ఒక చిన్న అక్షరం ఉండాలి' : 'Include at least one lowercase letter'); }
+            if (/\d/.test(password)) { score += 20; } else { feedback.push(currentLanguage === 'te' ? 'కనీసం ఒక సంఖ్య ఉండాలి' : 'Include at least one number'); }
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) { score += 20; } else { feedback.push(currentLanguage === 'te' ? 'కనీసం ఒక ప్రత్యేక అక్షరం ఉండాలి' : 'Include at least one special character'); }
+
+            let strengthText, color;
+            if (score >= 80) { strengthText = currentLanguage === 'te' ? '💪 బలమైన పాస్వర్డ్!' : '💪 Strong Password!'; color = '#4CAF50'; }
+            else if (score >= 60) { strengthText = currentLanguage === 'te' ? '👍 మంచి పాస్వర్డ్' : '👍 Good Password'; color = '#FF9800'; }
+            else if (score >= 40) { strengthText = currentLanguage === 'te' ? '⚠️ మధ్యస్థ పాస్వర్డ్' : '⚠️ Medium Password'; color = '#FFC107'; }
+            else { strengthText = currentLanguage === 'te' ? '🔴 బలహీనమైన పాస్వర్డ్' : '🔴 Weak Password'; color = '#F44336'; }
+
+            strengthLabel.textContent = strengthText;
+            strengthBar.style.width = score + '%';
+            strengthBar.style.background = color;
+
+            if (feedback.length === 0) {
+                strengthFeedback.textContent = currentLanguage === 'te' ? '✅ అద్భుతం! ఇది చాలా బలమైన పాస్వర్డ్.' : '✅ Excellent! This is a very strong password.';
+            } else {
+                strengthFeedback.textContent = (currentLanguage === 'te' ? '🔧 చిట్కాలు: ' : '🔧 Tips: ') + feedback.join(', ');
+            }
+        }
+
+        // =============================================
+        // DIGITAL PRIVACY QUIZ
+        // =============================================
+        const digitalQuizQuestions = [{
+            id: 1,
+            questionEn: 'What is the safest way to create a password?',
+            questionTe: 'పాస్వర్డ్ సృష్టించడానికి సురక్షితమైన మార్గం ఏది?',
+            options: [
+                'Using your birthday and name',
+                'A mix of uppercase, lowercase, numbers, and special characters',
+                'Using the same password for all accounts'
+            ],
+            correct: 1,
+            explanationEn: '✅ A strong password uses a mix of uppercase, lowercase, numbers, and special characters.',
+            explanationTe: '✅ బలమైన పాస్వర్డ్ పెద్ద అక్షరాలు, చిన్న అక్షరాలు, సంఖ్యలు మరియు ప్రత్యేక అక్షరాల మిశ్రమాన్ని ఉపయోగిస్తుంది.'
+        }, {
+            id: 2,
+            questionEn: 'What should you do if you receive a suspicious email asking for personal information?',
+            questionTe: 'వ్యక్తిగత సమాచారం కోసం అడుగుతూ అనుమానాస్పద ఇమెయిల్ వస్తే మీరు ఏమి చేయాలి?',
+            options: [
+                'Reply with the requested information',
+                'Delete it and report it as spam',
+                'Forward it to your friends'
+            ],
+            correct: 1,
+            explanationEn: '✅ Never respond to suspicious emails. Delete and report them as spam immediately.',
+            explanationTe: '✅ అనుమానాస్పద ఇమెయిల్లకు ఎప్పుడూ స్పందించవద్దు. వాటిని వెంటనే తొలగించి స్పామ్గా నివేదించండి.'
+        }, {
+            id: 3,
+            questionEn: 'What is two-factor authentication (2FA)?',
+            questionTe: 'రెండు-కారకాల ప్రామాణీకరణ (2FA) అంటే ఏమిటి?',
+            options: [
+                'A password that is used twice',
+                'An extra layer of security requiring a second verification step',
+                'A type of antivirus software'
+            ],
+            correct: 1,
+            explanationEn: '✅ 2FA adds an extra security layer by requiring a second verification step (like an OTP) in addition to your password.',
+            explanationTe: '✅ 2FA మీ పాస్వర్డ్తో పాటు రెండవ ధృవీకరణ దశ (OTP వంటివి) అవసరం ద్వారా అదనపు భద్రతా పొరను జోడిస్తుంది.'
+        }, {
+            id: 4,
+            questionEn: 'What information should you NEVER share on social media?',
+            questionTe: 'సోషల్ మీడియాలో మీరు ఎప్పుడూ ఏ సమాచారాన్ని షేర్ చేయకూడదు?',
+            options: [
+                'Your favorite movie',
+                'Your bank account details, Aadhaar, and passwords',
+                'Your holiday photos'
+            ],
+            correct: 1,
+            explanationEn: '✅ Never share sensitive information like bank details, Aadhaar, passwords, or personal IDs on social media.',
+            explanationTe: '✅ బ్యాంక్ వివరాలు, ఆధార్, పాస్వర్డ్లు లేదా వ్యక్తిగత IDల వంటి సున్నితమైన సమాచారాన్ని సోషల్ మీడియాలో ఎప్పుడూ షేర్ చేయవద్దు.'
+        }, {
+            id: 5,
+            questionEn: 'How often should you update your passwords?',
+            questionTe: 'మీరు ఎంత తరచుగా మీ పాస్వర్డ్లను అప్డేట్ చేయాలి?',
+            options: [
+                'Never, once is enough',
+                'Every 3-6 months',
+                'Only when you forget them'
+            ],
+            correct: 1,
+            explanationEn: '✅ It is recommended to update your passwords every 3-6 months for better security.',
+            explanationTe: '✅ మెరుగైన భద్రత కోసం ప్రతి 3-6 నెలలకు మీ పాస్వర్డ్లను అప్డేట్ చేయాలని సిఫార్సు చేయబడింది.'
+        }, {
+            id: 6,
+            questionEn: 'What is the best practice for public Wi-Fi usage?',
+            questionTe: 'పబ్లిక్ Wi-Fi వినియోగానికి ఉత్తమ పద్ధతి ఏమిటి?',
+            options: [
+                'Use it for banking transactions',
+                'Avoid entering sensitive information on public Wi-Fi',
+                'Share your password with others'
+            ],
+            correct: 1,
+            explanationEn: '✅ Public Wi-Fi is not secure. Avoid entering sensitive information like banking passwords on public networks.',
+            explanationTe: '✅ పబ్లిక్ Wi-Fi సురక్షితం కాదు. పబ్లిక్ నెట్వర్క్లలో బ్యాంకింగ్ పాస్వర్డ్లు వంటి సున్నితమైన సమాచారాన్ని నమోదు చేయడం మానుకోండి.'
+        }];
+
+        let digitalQuizScore = 0;
+        let digitalAnsweredQuestions = new Set();
+
+        function renderDigitalQuiz() {
+            // Get 6 random questions
+            const shuffled = [...digitalQuizQuestions].sort(() => Math.random() - 0.5);
+            const selectedQuestions = shuffled.slice(0, 6);
+            
+            digitalQuizScore = 0;
+            digitalAnsweredQuestions = new Set();
+
+            const container = document.getElementById('digitalQuizContainer');
+            container.innerHTML = '';
+            
+            selectedQuestions.forEach((q, index) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-digital-question';
+                div.id = `dq-${q.id}`;
+                const questionText = currentLanguage === 'te' ? q.questionTe : q.questionEn;
+                div.innerHTML = `
+                            <div class="q-text">${index + 1}. ${questionText}</div>
+                            <div class="options" id="dq-options-${q.id}">
+                                ${q.options.map((opt, i) => `
+                                    <button onclick="selectDigitalAnswer(${q.id}, ${i})" data-index="${i}" id="dq-opt-${q.id}-${i}">
+                                        ${String.fromCharCode(65 + i)}. ${opt}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div class="feedback" id="dq-feedback-${q.id}"></div>
+                        `;
+                container.appendChild(div);
+            });
+            updateDigitalQuizScore();
+        }
+
+        function selectDigitalAnswer(qId, selected) {
+            const question = digitalQuizQuestions.find(q => q.id === qId);
+            if (!question) return;
+
+            const buttons = document.querySelectorAll(`#dq-options-${qId} button`);
+            const feedback = document.getElementById(`dq-feedback-${qId}`);
+
+            if (digitalAnsweredQuestions.has(qId)) {
+                buttons.forEach((btn, i) => {
+                    btn.disabled = false;
+                    btn.className = '';
+                    btn.style.borderColor = '';
+                    btn.style.background = '';
+                    btn.style.color = '';
+                });
+                feedback.className = 'feedback';
+                feedback.textContent = '';
+                digitalAnsweredQuestions.delete(qId);
+                digitalQuizScore = Math.max(0, digitalQuizScore - 1);
+                updateDigitalQuizScore();
+                return;
+            }
+
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === question.correct) {
+                    btn.classList.add('correct');
+                } else if (i === selected && selected !== question.correct) {
+                    btn.classList.add('wrong');
+                }
+                if (i === selected) {
+                    btn.classList.add('selected');
+                }
+            });
+
+            const isCorrect = selected === question.correct;
+            if (isCorrect) digitalQuizScore++;
+
+            const explanation = currentLanguage === 'te' ? question.explanationTe : question.explanationEn;
+            feedback.textContent = explanation;
+            feedback.className = `feedback show ${isCorrect ? 'correct' : 'wrong'}`;
+
+            digitalAnsweredQuestions.add(qId);
+            updateDigitalQuizScore();
+        }
+
+        function updateDigitalQuizScore() {
+            const scoreEl = document.getElementById('digitalQuizScore');
+            const total = digitalQuizQuestions.length;
+            if (currentLanguage === 'te') {
+                scoreEl.innerHTML = `స్కోర్: ${digitalQuizScore}/${total}`;
+            } else {
+                scoreEl.innerHTML = `Score: ${digitalQuizScore}/${total}`;
+            }
+        }
+
+        // =============================================
+        // MODAL FUNCTIONS
+        // =============================================
+        const modalData = {
+            'privacyScoreDetail': {
+                icon: '🛡️',
+                titleEn: 'Your Privacy Score Explained',
+                titleTe: 'మీ గోప్యతా స్కోర్ వివరణ',
+                contentEn: `
+                    <p>Your privacy score is calculated based on the security of your digital footprint:</p>
+                    <ul>
+                        <li>✅ Personal Information Protection</li>
+                        <li>✅ Social Media Privacy Settings</li>
+                        <li>✅ Password Strength & Security</li>
+                        <li>✅ Location Data Privacy</li>
+                        <li>✅ Mobile Device Security</li>
+                    </ul>
+                    <p>A score above 70% is good. Aim for 85%+ for excellent privacy protection.</p>
+                `,
+                contentTe: `
+                    <p>మీ గోప్యతా స్కోర్ మీ డిజిటల్ ఫుట్ప్రింట్ భద్రత ఆధారంగా లెక్కించబడుతుంది:</p>
+                    <ul>
+                        <li>✅ వ్యక్తిగత సమాచార రక్షణ</li>
+                        <li>✅ సోషల్ మీడియా గోప్యతా సెట్టింగ్లు</li>
+                        <li>✅ పాస్వర్డ్ బలం & భద్రత</li>
+                        <li>✅ లొకేషన్ డేటా గోప్యత</li>
+                        <li>✅ మొబైల్ పరికర భద్రత</li>
+                    </ul>
+                    <p>70% పైన స్కోర్ మంచిది. అద్భుతమైన గోప్యతా రక్షణ కోసం 85%+ కోసం లక్ష్యంగా పెట్టుకోండి.</p>
+                `
+            },
+            'personalInfoTip': {
+                icon: '👤',
+                titleEn: 'Protect Your Personal Information',
+                titleTe: 'మీ వ్యక్తిగత సమాచారాన్ని రక్షించండి',
+                contentEn: `
+                    <ul>
+                        <li>Limit the personal information you share online</li>
+                        <li>Review privacy settings on all platforms</li>
+                        <li>Consider using an alias for non-essential accounts</li>
+                        <li>Remove your contact details from public profiles</li>
+                        <li>Be cautious about sharing your location</li>
+                    </ul>
+                `,
+                contentTe: `
+                    <ul>
+                        <li>మీరు ఆన్లైన్లో భాగస్వామ్యం చేసే వ్యక్తిగత సమాచారాన్ని పరిమితం చేయండి</li>
+                        <li>అన్ని ప్లాట్ఫారమ్లలో గోప్యతా సెట్టింగ్లను సమీక్షించండి</li>
+                        <li>అవసరం లేని ఖాతాలకు అలియాస్ ఉపయోగించడాన్ని పరిగణించండి</li>
+                        <li>పబ్లిక్ ప్రొఫైల్ల నుండి మీ కాంటాక్ట్ వివరాలను తీసివేయండి</li>
+                        <li>మీ లొకేషన్ను భాగస్వామ్యం చేయడంలో జాగ్రత్తగా ఉండండి</li>
+                    </ul>
+                `
+            },
+            'socialMediaTip': {
+                icon: '📱',
+                titleEn: 'Secure Your Social Media',
+                titleTe: 'మీ సోషల్ మీడియాను భద్రపరచండి',
+                contentEn: `
+                    <ul>
+                        <li>Make your accounts private</li>
+                        <li>Remove location tags from posts</li>
+                        <li>Review and remove unwanted tags</li>
+                        <li>Limit who can see your friends/followers list</li>
+                        <li>Review connected apps regularly</li>
+                    </ul>
+                `,
+                contentTe: `
+                    <ul>
+                        <li>మీ ఖాతాలను ప్రైవేట్గా మార్చండి</li>
+                        <li>పోస్ట్ల నుండి లొకేషన్ ట్యాగ్లను తీసివేయండి</li>
+                        <li>అవాంఛిత ట్యాగ్లను సమీక్షించండి మరియు తీసివేయండి</li>
+                        <li>మీ స్నేహితులు/ఫాలోవర్ల జాబితాను ఎవరు చూడగలరో పరిమితం చేయండి</li>
+                        <li>కనెక్ట్ చేయబడిన యాప్లను క్రమం తప్పకుండా సమీక్షించండి</li>
+                    </ul>
+                `
+            },
+            'accountSecurityTip': {
+                icon: '🔑',
+                titleEn: 'Strengthen Account Security',
+                titleTe: 'ఖాతా భద్రతను బలోపేతం చేయండి',
+                contentEn: `
+                    <ul>
+                        <li>Enable 2-factor authentication on all critical accounts</li>
+                        <li>Use a password manager for unique passwords</li>
+                        <li>Change passwords every 90 days</li>
+                        <li>Monitor account activity for suspicious logins</li>
+                        <li>Use a security key for extra protection</li>
+                    </ul>
+                `,
+                contentTe: `
+                    <ul>
+                        <li>అన్ని క్లిష్టమైన ఖాతాలపై 2-కారకాల ప్రామాణీకరణను ప్రారంభించండి</li>
+                        <li>ప్రత్యేక పాస్వర్డ్ల కోసం పాస్వర్డ్ మేనేజర్ను ఉపయోగించండి</li>
+                        <li>ప్రతి 90 రోజులకు పాస్వర్డ్లు మార్చండి</li>
+                        <li>అనుమానాస్పద లాగిన్ల కోసం ఖాతా కార్యకలాపాలను పర్యవేక్షించండి</li>
+                        <li>అదనపు రక్షణ కోసం భద్రతా కీని ఉపయోగించండి</li>
+                    </ul>
+                `
+            },
+            'photoPrivacyTip': {
+                icon: '📸',
+                titleEn: 'Protect Your Photos',
+                titleTe: 'మీ ఫోటోలను రక్షించండి',
+                contentEn: `
+                    <ul>
+                        <li>Make photo albums private</li>
+                        <li>Remove location metadata from images</li>
+                        <li>Review tagged photos regularly</li>
+                        <li>Don't share sensitive photos publicly</li>
+                        <li>Use private sharing options</li>
+                    </ul>
+                `,
+                contentTe: `
+                    <ul>
+                        <li>ఫోటో ఆల్బమ్లను ప్రైవేట్గా మార్చండి</li>
+                        <li>చిత్రాల నుండి లొకేషన్ మెటాడేటాను తీసివేయండి</li>
+                        <li>క్రమం తప్పకుండా ట్యాగ్ చేసిన ఫోటోలను సమీక్షించండి</li>
+                        <li>సున్నితమైన ఫోటోలను ప్రజాస్వామ్యంలో షేర్ చేయవద్దు</li>
+                        <li>ప్రైవేట్ షేరింగ్ ఆప్షన్లను ఉపయోగించండి</li>
+                    </ul>
+                `
+            },
+            'locationPrivacyTip': {
+                icon: '📍',
+                titleEn: 'Protect Your Location Privacy',
+                titleTe: 'మీ లొకేషన్ గోప్యతను రక్షించండి',
+                contentEn: `
+                    <ul>
+                        <li>Turn off location sharing in all apps</li>
+                        <li>Check which apps have location access</li>
+                        <li>Use VPN when traveling</li>
+                        <li>Don't share travel plans in real-time</li>
+                        <li>Review location history settings</li>
+                    </ul>
+                `,
+                contentTe: `
+                    <ul>
+                        <li>అన్ని యాప్లలో లొకేషన్ షేరింగ్ను ఆఫ్ చేయండి</li>
+                        <li>ఏ యాప్లకు లొకేషన్ యాక్సెస్ ఉందో తనిఖీ చేయండి</li>
+                        <li>ప్రయాణిస్తున్నప్పుడు VPN ఉపయోగించండి</li>
+                        <li>ప్రయాణ ప్రణాళికలను నిజ-సమయంలో షేర్ చేయవద్దు</li>
+                        <li>లొకేషన్ చరిత్ర సెట్టింగ్లను సమీక్షించండి</li>
+                    </ul>
+                `
+            }
+        };
+
+        function openModal(id) {
+            const data = modalData[id];
+            if (!data) return;
+
+            const title = currentLanguage === 'te' ? data.titleTe : data.titleEn;
+            const content = currentLanguage === 'te' ? data.contentTe : data.contentEn;
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                        <div class="modal-icon">${data.icon}</div>
+                        <h3>${title}</h3>
+                        ${content}
+                        <div class="modal-actions">
+                            <button class="btn-primary-modal" onclick="closeModal()">
+                                <span data-en="Got it!" data-te="సరే!">Got it!</span>
+                            </button>
+                            <button class="btn-secondary-modal" onclick="closeModal()">
+                                <span data-en="Close" data-te="మూసివేయి">Close</span>
+                            </button>
+                        </div>
+                    `;
+
+            document.getElementById('modalOverlay').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // =============================================
+        // SIDEBAR FUNCTIONS
+        // =============================================
+        function toggleSidebar() {
+            const sidebar = document.getElementById('mainSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar) sidebar.classList.toggle('open');
+            if (overlay) overlay.classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('mainSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar) sidebar.classList.remove('open');
+            if (overlay) overlay.classList.remove('active');
+        }
+
+        document.getElementById('sidebarOverlay')?.addEventListener('click', closeSidebar);
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) closeSidebar();
+            });
+        });
+
+        // =============================================
+        // LOGOUT
+        // =============================================
+        function logoutUser() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            }).catch(() => {
+                window.location.href = 'index.html';
+            });
+        }
+
+        // =============================================
+        // AUTH STATE LISTENER
+        // =============================================
+        auth.onAuthStateChanged((user) => {
+            if (!user) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const badge = document.getElementById('userBadgeName');
+            db.collection('users').doc(user.uid).get()
+                .then((doc) => {
+                    if (doc.exists) {
+                        const data = doc.data();
+                        const name = data.displayName || user.displayName || user.email.split('@')[0];
+                        badge.textContent = name;
+                        localStorage.setItem('userName', name);
+                    } else {
+                        const name = user.displayName || user.email.split('@')[0];
+                        badge.textContent = name;
+                        localStorage.setItem('userName', name);
+                    }
+                })
+                .catch(() => {
+                    const name = user.displayName || user.email.split('@')[0];
+                    badge.textContent = name;
+                    localStorage.setItem('userName', name);
+                });
+
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            setLanguage(savedLang);
+            updatePrivacyScore();
+            renderDigitalQuiz();
+        });
+
+        // =============================================
+        // CONSOLE WELCOME
+        // =============================================
+        console.log('%c🔐 Digital Identity - SafeHer+', 'font-size:24px; font-weight:bold; color:#0D47A1;');
+        console.log('%c🛡️ Protect your digital self!', 'font-size:14px; color:#9C27B0;');
+        console.log('%c🌟 Your online identity matters.', 'font-size:14px; color:#C9A84C;');
+    </script>
+
+</body>
+</html>

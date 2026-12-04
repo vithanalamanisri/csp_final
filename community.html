@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeHer+ · కమ్యూనిటీ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        /* Community Page Specific Styles */
+        .community-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .community-stat {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .community-stat:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .community-stat .number {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .community-stat .label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .lang-toggle button {
+            padding: 6px 16px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+
+        .lang-toggle button.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .lang-toggle button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .lang-toggle button.active:hover {
+            color: white;
+        }
+
+        /* Travel Check-in Section */
+        .travel-checkin {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .travel-checkin h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .travel-checkin .form-group {
+            margin-bottom: 12px;
+        }
+
+        .travel-checkin .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .travel-checkin .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            background: var(--bg);
+            transition: var(--transition);
+        }
+
+        .travel-checkin .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .travel-checkin .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            background: var(--bg);
+            transition: var(--transition);
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .travel-checkin .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .travel-checkin .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .checkin-status {
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .checkin-status.safe {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .checkin-status.missed {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .checkin-status.waiting {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        .checkin-timer {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            padding: 10px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            margin-top: 8px;
+        }
+
+        /* SOS Button */
+        .sos-container {
+            background: linear-gradient(135deg, #FF1744, #D50000);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 24px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(255, 23, 68, 0.3);
+            animation: pulseSOS 2s infinite;
+        }
+
+        @keyframes pulseSOS {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 30px rgba(255, 23, 68, 0.3); }
+            50% { transform: scale(1.01); box-shadow: 0 8px 50px rgba(255, 23, 68, 0.5); }
+        }
+
+        .sos-btn {
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            font-size: 32px;
+            color: #D50000;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sos-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+        }
+
+        .sos-btn:active {
+            transform: scale(0.95);
+        }
+
+        .sos-text {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .sos-sub-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 12px;
+        }
+
+        /* Trusted Contacts Section */
+        .trusted-contacts {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .trusted-contacts h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .trusted-contacts .contact-input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .trusted-contacts .contact-input-group input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            background: var(--bg);
+            transition: var(--transition);
+            min-width: 120px;
+        }
+
+        .trusted-contacts .contact-input-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .trusted-contacts .contact-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .trusted-contacts .contact-chip {
+            background: var(--primary-bg);
+            border: 2px solid var(--primary);
+            border-radius: 40px;
+            padding: 6px 14px 6px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .trusted-contacts .contact-chip .remove-contact {
+            cursor: pointer;
+            color: var(--danger);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .trusted-contacts .contact-chip .remove-contact:hover {
+            transform: scale(1.2);
+        }
+
+        /* Alert Buttons */
+        .alert-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 12px 0;
+        }
+
+        .alert-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .alert-btn-danger {
+            background: #F44336;
+            color: white;
+        }
+
+        .alert-btn-danger:hover {
+            background: #C62828;
+            transform: scale(1.02);
+        }
+
+        .alert-btn-warning {
+            background: #FF9800;
+            color: white;
+        }
+
+        .alert-btn-warning:hover {
+            background: #E65100;
+            transform: scale(1.02);
+        }
+
+        .alert-btn-success {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .alert-btn-success:hover {
+            background: #2E7D32;
+            transform: scale(1.02);
+        }
+
+        .alert-btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .alert-btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        /* Forum Tabs */
+        .forum-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .forum-tab {
+            padding: 10px 24px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            white-space: nowrap;
+        }
+
+        .forum-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .forum-tab.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        /* Create Post */
+        .create-post {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .create-post h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .create-post input,
+        .create-post textarea,
+        .create-post select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            margin-bottom: 12px;
+            background: var(--bg);
+            transition: var(--transition);
+            color: var(--text);
+        }
+
+        .create-post input:focus,
+        .create-post textarea:focus,
+        .create-post select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.1);
+        }
+
+        .create-post textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .create-post .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .create-post .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .create-post .checkbox-group label {
+            font-size: 14px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        /* Post Cards */
+        .post-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+            transition: var(--transition);
+        }
+
+        .post-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .post-user .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .post-user .avatar.anonymous {
+            background: #F5F5F5;
+            color: #9E9E9E;
+        }
+
+        .post-user .name {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        .post-user .name .anonymous-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .post-user .time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .post-tag {
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tag-discussion {
+            background: #E3F2FD;
+            color: #1565C0;
+        }
+
+        .tag-question {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        .tag-advice {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .tag-support {
+            background: #FCE4EC;
+            color: #C62828;
+        }
+
+        .tag-emergency {
+            background: #FFEBEE;
+            color: #C62828;
+            animation: pulseTag 1.5s infinite;
+        }
+
+        @keyframes pulseTag {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .post-content {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 14px;
+            color: var(--text-muted);
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .post-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-family: var(--font);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .post-actions button:hover {
+            color: var(--primary);
+        }
+
+        .post-actions button.liked {
+            color: var(--primary);
+        }
+
+        .post-actions button.liked i {
+            font-weight: 900;
+        }
+
+        /* Replies */
+        .replies-section {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .reply-item {
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .reply-item:last-child {
+            border-bottom: none;
+        }
+
+        .reply-item .reply-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #F5F5F5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .reply-item .reply-content {
+            flex: 1;
+        }
+
+        .reply-item .reply-content .reply-name {
+            font-weight: 500;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .reply-item .reply-content .reply-text {
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .reply-item .reply-content .reply-time {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .reply-form {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .reply-form input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            transition: var(--transition);
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .reply-form input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.1);
+        }
+
+        .reply-form button {
+            padding: 10px 20px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+
+        .reply-form button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .community-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .forum-tabs {
+                flex-wrap: nowrap;
+                gap: 4px;
+            }
+
+            .forum-tab {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .post-header {
+                flex-direction: column;
+            }
+
+            .alert-actions {
+                flex-direction: column;
+            }
+
+            .trusted-contacts .contact-input-group {
+                flex-direction: column;
+            }
+
+            .travel-checkin .btn-group {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .community-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .post-actions {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .reply-form {
+                flex-direction: column;
+            }
+
+            .sos-btn {
+                width: 70px;
+                height: 70px;
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <!-- Sidebar -->
+        <aside class="sidebar" id="mainSidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>SafeHer+</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">
+                    <i class="fas fa-th-large"></i>
+                    <span data-en="Dashboard" data-te="డాష్బోర్డ్">Dashboard</span>
+                </a>
+                <a href="safety.html">
+                    <i class="fas fa-shield-virus"></i>
+                    <span data-en="Safety" data-te="భద్రత">Safety</span>
+                </a>
+                <a href="learning.html">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span data-en="Learning" data-te="నేర్చుకోవడం">Learning</span>
+                </a>
+                <a href="community.html" class="active">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Community" data-te="కమ్యూనిటీ">Community</span>
+                </a>
+                <a href="rights.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Rights" data-te="హక్కులు">Rights</span>
+                </a>
+                <a href="digital_identity.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Digital Identity" data-te="డిజిటల్ షెడ్యూల్">Digital Identity</span>
+                </a>
+                 <a href="financial_freedom.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Financial Freedom" data-te="ఫైనాన్షల్ ఫ్రీడమ్">Financial Freedom</span>
+                </a>
+                <a href="empower.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Empowerment" data-te="బలోపేతం">Empowerment</span>
+                </a>
+                <a href="profile.html">
+                    <i class="fas fa-user-circle"></i>
+                    <span data-en="Profile" data-te="ప్రొఫైల్">Profile</span>
+                </a>
+                <a href="analytics.html">
+                    <i class="fas fa-chart-line"></i>
+                    <span data-en="Analytics" data-te="అనలిటిక్స్">Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logoutUser()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span data-en="Logout" data-te="లాగవుట్">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <h1>
+                    <span data-en="Community · Support & Connect" data-te="కమ్యూనిటీ · మద్దతు & కనెక్ట్">Community · Support & Connect</span>
+                </h1>
+                <div class="topbar-right">
+                    <div class="lang-toggle">
+                        <button class="active" onclick="setLanguage('en')">English</button>
+                        <button onclick="setLanguage('te')">తెలుగు</button>
+                    </div>
+                    <div class="user-badge">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userBadgeName">User</span>
+                    </div>
+                    <button class="btn-logout" onclick="logoutUser()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- SOS Emergency Button -->
+            <div class="sos-container">
+                <button class="sos-btn" onclick="triggerSOS()">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </button>
+                <div class="sos-text" data-en="🚨 SOS EMERGENCY" data-te="🚨 SOS అత్యవసర">🚨 SOS EMERGENCY</div>
+                <div class="sos-sub-text" data-en="Tap for immediate help · Your location will be shared with emergency contacts" data-te="తక్షణ సహాయం కోసం నొక్కండి · మీ లొకేషన్ అత్యవసర కాంటాక్ట్లకు పంపబడుతుంది">Tap for immediate help · Your location will be shared with emergency contacts</div>
+            </div>
+
+            <!-- Community Stats -->
+            <div class="community-stats">
+                <div class="community-stat">
+                    <div class="number" id="totalPosts">0</div>
+                    <div class="label" data-en="📝 Total Posts" data-te="📝 మొత్తం పోస్ట్లు">📝 Total Posts</div>
+                </div>
+                <div class="community-stat">
+                    <div class="number" id="totalMembers">0</div>
+                    <div class="label" data-en="👥 Members" data-te="👥 సభ్యులు">👥 Members</div>
+                </div>
+                <div class="community-stat">
+                    <div class="number" id="onlineNow">0</div>
+                    <div class="label" data-en="🟢 Online Now" data-te="🟢 ఇప్పుడు ఆన్లైన్">🟢 Online Now</div>
+                </div>
+                <div class="community-stat">
+                    <div class="number" id="yourPosts">0</div>
+                    <div class="label" data-en="✏️ Your Posts" data-te="✏️ మీ పోస్ట్లు">✏️ Your Posts</div>
+                </div>
+            </div>
+
+            <!-- Trusted Contacts Section -->
+            <div class="trusted-contacts">
+                <h3>
+                    <i class="fas fa-address-book" style="color: var(--primary);"></i>
+                    <span data-en="📞 Trusted Emergency Contacts" data-te="📞 నమ్మకమైన అత్యవసర కాంటాక్ట్లు">📞 Trusted Emergency Contacts</span>
+                </h3>
+                <div class="contact-input-group">
+                    <input type="text" id="contactNameInput" placeholder="Name" />
+                    <input type="tel" id="contactPhoneInput" placeholder="Phone Number" />
+                    <input type="email" id="contactEmailInput" placeholder="Email (optional)" />
+                    <button class="alert-btn alert-btn-primary" onclick="addTrustedContact()">
+                        <i class="fas fa-plus"></i> <span data-en="Add Contact" data-te="కాంటాక్ట్ జోడించు">Add Contact</span>
+                    </button>
+                </div>
+                <div class="contact-list" id="trustedContactsList">
+                    <!-- Contacts will be added here -->
+                </div>
+            </div>
+            <!-- Create Post -->
+            <div class="create-post">
+                <h3>
+                    <i class="fas fa-edit" style="color: var(--primary);"></i>
+                    <span data-en="Create a Post" data-te="పోస్ట్ సృష్టించండి">Create a Post</span>
+                </h3>
+                <form id="createPostForm">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div>
+                            <label data-en="Title" data-te="శీర్షిక" style="font-weight: 500; font-size: 14px;">Title</label>
+                            <input type="text" id="postTitle" placeholder="What's on your mind?" required />
+                        </div>
+                        <div>
+                            <label data-en="Category" data-te="వర్గం" style="font-weight: 500; font-size: 14px;">Category</label>
+                            <select id="postCategory" required>
+                                <option value="discussion">💬 <span data-en="Discussion" data-te="చర్చ">Discussion</span></option>
+                                <option value="question">❓ <span data-en="Question" data-te="ప్రశ్న">Question</span></option>
+                                <option value="advice">💡 <span data-en="Advice" data-te="సలహా">Advice</span></option>
+                                <option value="support">🤝 <span data-en="Support" data-te="మద్దతు">Support</span></option>
+                                <option value="emergency">🚨 <span data-en="Emergency" data-te="అత్యవసర">Emergency</span></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label data-en="Content" data-te="విషయం" style="font-weight: 500; font-size: 14px;">Content</label>
+                        <textarea id="postContent" placeholder="Share your experience, ask a question, or offer support..." required></textarea>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="anonymousPost" />
+                        <label for="anonymousPost">
+                            <span data-en="Post anonymously (your identity will be hidden)" data-te="అనామకంగా పోస్ట్ చేయండి (మీ గుర్తింపు దాచబడుతుంది)">Post anonymously (your identity will be hidden)</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: auto; padding: 12px 40px;">
+                        <i class="fas fa-paper-plane"></i>
+                        <span data-en="Post" data-te="పోస్ట్ చేయండి">Post</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Forum Tabs -->
+            <div class="forum-tabs">
+                <button class="forum-tab active" data-filter="all">
+                    <i class="fas fa-list"></i> <span data-en="All Posts" data-te="అన్ని పోస్ట్లు">All Posts</span>
+                </button>
+                <button class="forum-tab" data-filter="discussion">
+                    <i class="fas fa-comments"></i> <span data-en="Discussions" data-te="చర్చలు">Discussions</span>
+                </button>
+                <button class="forum-tab" data-filter="question">
+                    <i class="fas fa-question-circle"></i> <span data-en="Questions" data-te="ప్రశ్నలు">Questions</span>
+                </button>
+                <button class="forum-tab" data-filter="advice">
+                    <i class="fas fa-lightbulb"></i> <span data-en="Advice" data-te="సలహా">Advice</span>
+                </button>
+                <button class="forum-tab" data-filter="support">
+                    <i class="fas fa-hand-holding-heart"></i> <span data-en="Support" data-te="మద్దతు">Support</span>
+                </button>
+                <button class="forum-tab" data-filter="emergency">
+                    <i class="fas fa-exclamation-triangle"></i> <span data-en="Emergency" data-te="అత్యవసర">Emergency</span>
+                </button>
+                <button class="forum-tab" data-filter="my-posts">
+                    <i class="fas fa-user"></i> <span data-en="My Posts" data-te="నా పోస్ట్లు">My Posts</span>
+                </button>
+            </div>
+
+            <!-- Posts Container -->
+            <div id="postsContainer">
+                <!-- Posts will be loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+
+    <script>
+        // ============================================
+        // FIREBASE CONFIG
+        // ============================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyA_ipIK6attux-E9ZfSYRWQKHV73ik9Hhg",
+            authDomain: "womens-6129e.firebaseapp.com",
+            projectId: "womens-6129e",
+            storageBucket: "womens-6129e.firebasestorage.app",
+            messagingSenderId: "310983427664",
+            appId: "1:310983427664:web:ae47cebf3fcaca0f89b355"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // ============================================
+        // EMAILJS CONFIGURATION
+        // ============================================
+        const EMAILJS_CONFIG = {
+            PUBLIC_KEY: 'pGARru8PVVCmA6jLT',
+            SERVICE_ID: 'service_ihfa0ub',
+            TEMPLATE_ID: 'template_63bibqd'
+        };
+
+        emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+
+        // ============================================
+        // GLOBAL VARIABLES
+        // ============================================
+        let currentUser = null;
+        let currentFilter = 'all';
+        let currentLanguage = 'en';
+        let allPosts = [];
+        let trustedContacts = [];
+        let selectedContacts = [];
+        let checkinTimer = null;
+        let checkinCountdown = 0;
+        let isTravelActive = false;
+        let checkinDocId = null;
+
+        // ============================================
+        // LANGUAGE FUNCTIONS
+        // ============================================
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-toggle button').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang));
+            });
+
+            document.querySelectorAll('[data-en][data-te]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`) || el.textContent;
+            });
+
+            localStorage.setItem('preferredLanguage', lang);
+            renderPosts(allPosts);
+        }
+
+        // ============================================
+        // WHATSAPP FUNCTION
+        // ============================================
+        function sendWhatsAppMessage(phoneNumber, message) {
+            let number = phoneNumber.replace(/[^0-9+]/g, '');
+            if (!number.startsWith('+')) {
+                number = '+91' + number;
+            }
+            const whatsappUrl = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            return true;
+        }
+
+        // ============================================
+        // TRAVEL CHECK-IN FUNCTIONS
+        // ============================================
+
+        function loadContactCheckboxes() {
+            const container = document.getElementById('contactCheckboxes');
+            if (!container) return;
+
+            if (trustedContacts.length === 0) {
+                container.innerHTML =
+                    '<p style="color: var(--text-muted); font-size: 14px;">No contacts added yet. Add contacts below.</p>';
+                return;
+            }
+
+            container.innerHTML = trustedContacts.map(contact => `
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 14px; padding: 4px 12px; background: var(--bg); border-radius: 20px; border: 1px solid var(--border);">
+                        <input type="checkbox" class="contact-checkbox" value="${contact.id}" data-name="${contact.name}" data-phone="${contact.phone}" data-email="${contact.email || ''}" />
+                        ${contact.name} (${contact.phone})
+                    </label>
+                `).join('');
+        }
+
+        function getSelectedContacts() {
+            const checkboxes = document.querySelectorAll('.contact-checkbox:checked');
+            const selected = [];
+            checkboxes.forEach(cb => {
+                selected.push({
+                    id: parseInt(cb.value),
+                    name: cb.dataset.name,
+                    phone: cb.dataset.phone,
+                    email: cb.dataset.email || ''
+                });
+            });
+            return selected;
+        }
+
+        function startTravelCheckin() {
+            const destination = document.getElementById('destinationInput').value;
+            const arrivalTime = document.getElementById('arrivalTimeInput').value;
+            const manualInput = document.getElementById('manualContactsInput').value;
+
+            if (!destination || !arrivalTime) {
+                showNotification('Please fill destination and arrival time', 'warning');
+                return;
+            }
+
+            // Get selected contacts from checkboxes
+            selectedContacts = getSelectedContacts();
+
+            // Parse manual contacts
+            if (manualInput) {
+                const manualContacts = manualInput.split(',').map(c => {
+                    const parts = c.trim().split(':');
+                    return { name: parts[0]?.trim() || 'Contact', phone: parts[1]?.trim() || '' };
+                }).filter(c => c.phone);
+                selectedContacts = [...selectedContacts, ...manualContacts];
+            }
+
+            if (selectedContacts.length === 0) {
+                showNotification('Please select or add at least one contact', 'warning');
+                return;
+            }
+
+            isTravelActive = true;
+
+            const arrivalDate = new Date(arrivalTime);
+            const now = new Date();
+            const diffSeconds = Math.floor((arrivalDate - now) / 1000);
+
+            if (diffSeconds <= 0) {
+                showNotification('Arrival time must be in the future', 'error');
+                return;
+            }
+
+            checkinCountdown = diffSeconds;
+
+            const travelData = {
+                userId: currentUser.uid,
+                destination: destination,
+                arrivalTime: arrivalTime,
+                contacts: selectedContacts,
+                status: 'active',
+                startTime: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            db.collection('travelCheckins').add(travelData)
+                .then((docRef) => {
+                    checkinDocId = docRef.id;
+                    startCheckinTimer(diffSeconds);
+                    showNotification('✅ Journey started! Check-in timer is active.', 'success');
+                    document.getElementById('checkinStatus').className = 'checkin-status waiting';
+                    updateCheckinStatus('⏳ Journey in progress... Waiting for check-in', 'waiting');
+                    document.getElementById('checkinTimer').style.display = 'block';
+
+                    // Send WhatsApp notification to selected contacts
+                    const msg = `🚗 Journey Started!\n\n${currentUser.displayName || 'User'} is traveling to ${destination}.\nExpected arrival: ${arrivalTime}\n\nWill check-in upon arrival.`;
+                    selectedContacts.forEach(contact => {
+                        if (contact.phone) {
+                            setTimeout(() => {
+                                sendWhatsAppMessage(contact.phone, msg);
+                            }, 500);
+                        }
+                    });
+                })
+                .catch((error) => {
+                    showNotification('Error starting journey: ' + error.message, 'error');
+                });
+        }
+
+        function startCheckinTimer(seconds) {
+            if (checkinTimer) clearInterval(checkinTimer);
+
+            checkinTimer = setInterval(() => {
+                checkinCountdown--;
+                const minutes = Math.floor(checkinCountdown / 60);
+                const secs = checkinCountdown % 60;
+                document.getElementById('checkinTimer').textContent = `⏱️ ${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+                if (checkinCountdown === 300) {
+                    showNotification('⏰ 5 minutes remaining! Please check-in.', 'warning');
+                    // Send reminder
+                    sendReminderToContacts();
+                }
+
+                if (checkinCountdown === 60) {
+                    showNotification('⏰ 1 minute remaining! Please check-in NOW!', 'warning');
+                }
+
+                if (checkinCountdown <= 0) {
+                    clearInterval(checkinTimer);
+                    handleMissedCheckin();
+                }
+            }, 1000);
+        }
+
+        function sendReminderToContacts() {
+            const msg = `⏰ Reminder: ${currentUser.displayName || 'User'} is traveling and needs to check-in! Please contact them.`;
+            selectedContacts.forEach(contact => {
+                if (contact.phone) {
+                    sendWhatsAppMessage(contact.phone, msg);
+                }
+            });
+        }
+
+        function markSafe() {
+            if (!isTravelActive) {
+                showNotification('No active journey. Start a journey first.', 'warning');
+                return;
+            }
+
+            clearInterval(checkinTimer);
+            isTravelActive = false;
+            document.getElementById('checkinTimer').style.display = 'none';
+            document.getElementById('checkinStatus').className = 'checkin-status safe';
+            updateCheckinStatus('✅ You\'ve marked yourself safe!', 'safe');
+            showNotification('✅ You\'re safe! Your contacts have been notified.', 'success');
+
+            // Send safe notification via WhatsApp
+            const msg = `✅ ${currentUser.displayName || 'User'} has safely reached their destination!`;
+            selectedContacts.forEach(contact => {
+                if (contact.phone) {
+                    sendWhatsAppMessage(contact.phone, msg);
+                }
+                // Send email if available
+                if (contact.email && contact.email.includes('@')) {
+                    sendEmail(contact, '✅ Safe Arrival', msg, null);
+                }
+            });
+
+            if (checkinDocId) {
+                db.collection('travelCheckins').doc(checkinDocId).update({
+                    status: 'safe',
+                    checkedInAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            }
+        }
+
+        function handleMissedCheckin() {
+            isTravelActive = false;
+            document.getElementById('checkinStatus').className = 'checkin-status missed';
+            updateCheckinStatus('⚠️ MISSED CHECK-IN! Emergency contacts notified.', 'missed');
+            document.getElementById('checkinTimer').style.display = 'none';
+
+            // Get current location
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const location = {
+                            lat: position.coords.latitude,
+                            lng: position.coords.longitude
+                        };
+                        sendMissedCheckinAlert(location);
+                    },
+                    () => {
+                        sendMissedCheckinAlert(null);
+                    }
+                );
+            } else {
+                sendMissedCheckinAlert(null);
+            }
+        }
+
+        function sendMissedCheckinAlert(location) {
+            const locationText = location ?
+                `📍 Last known location: https://www.google.com/maps?q=${location.lat},${location.lng}` :
+                '📍 Location: Could not retrieve';
+
+            const timestamp = new Date().toLocaleString('en-US', {
+                dateStyle: 'full',
+                timeStyle: 'medium'
+            });
+
+            const msg = `⚠️ CHECK-IN MISSED!\n\n` +
+                `${currentUser.displayName || 'User'} has missed their scheduled check-in.\n` +
+                `⏰ Time: ${timestamp}\n` +
+                `${locationText}\n\n` +
+                `Please contact them immediately!`;
+
+            // Send emergency alerts to all contacts
+            selectedContacts.forEach(contact => {
+                if (contact.phone) {
+                    sendWhatsAppMessage(contact.phone, msg);
+                }
+                if (contact.email && contact.email.includes('@')) {
+                    sendEmail(contact, '⚠️ MISSED CHECK-IN!', msg, location);
+                }
+            });
+
+            if (checkinDocId) {
+                db.collection('travelCheckins').doc(checkinDocId).update({
+                    status: 'missed',
+                    missedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    lastLocation: location || null
+                });
+            }
+
+            showNotification('⚠️ CHECK-IN MISSED! Emergency contacts have been notified.', 'error');
+        }
+
+        function updateCheckinStatus(message, type) {
+            const statusEl = document.getElementById('checkinStatus');
+            statusEl.textContent = message;
+            statusEl.className = `checkin-status ${type}`;
+        }
+
+        // ============================================
+        // EMAIL SEND FUNCTION
+        // ============================================
+        function sendEmail(contact, subject, message, location) {
+            const locationUrl = location ?
+                `https://www.google.com/maps?q=${location.lat},${location.lng}` :
+                'Location not available';
+
+            const templateParams = {
+                to_name: contact.name,
+                to_email: contact.email,
+                from_name: currentUser?.displayName || 'User',
+                message: message,
+                time: new Date().toLocaleString('en-US', {
+                    dateStyle: 'full',
+                    timeStyle: 'medium'
+                }),
+                location: locationUrl,
+                user_phone: currentUser?.phone || 'Not provided'
+            };
+
+            return emailjs.send(
+                EMAILJS_CONFIG.SERVICE_ID,
+                EMAILJS_CONFIG.TEMPLATE_ID,
+                templateParams
+            );
+        }
+
+        // ============================================
+        // SOS FUNCTION
+        // ============================================
+
+        function triggerSOS() {
+            if (!currentUser) {
+                showNotification('Please login first', 'error');
+                return;
+            }
+
+            if (trustedContacts.length === 0) {
+                showNotification('Please add trusted contacts first', 'warning');
+                return;
+            }
+
+            if (confirm('⚠️ SOS Alert! Your emergency contacts will be notified via WhatsApp. Continue?')) {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            const location = {
+                                lat: position.coords.latitude,
+                                lng: position.coords.longitude
+                            };
+                            sendSOSWithWhatsApp(location);
+                        },
+                        () => {
+                            sendSOSWithWhatsApp(null);
+                        }
+                    );
+                } else {
+                    sendSOSWithWhatsApp(null);
+                }
+            }
+        }
+
+        function sendSOSWithWhatsApp(location) {
+            const locationText = location ?
+                `📍 Location: https://www.google.com/maps?q=${location.lat},${location.lng}` :
+                '📍 Location: Could not retrieve location';
+
+            const timestamp = new Date().toLocaleString('en-US', {
+                dateStyle: 'full',
+                timeStyle: 'medium'
+            });
+
+            const message = `🚨 SOS EMERGENCY ALERT!\n\n` +
+                `⚠️ ${currentUser.displayName || 'User'} needs immediate help!\n` +
+                `⏰ Time: ${timestamp}\n` +
+                `${locationText}\n\n` +
+                `Please contact immediately!`;
+
+            // Save to Firebase
+            const alertData = {
+                userId: currentUser.uid,
+                userEmail: currentUser.email,
+                displayName: currentUser.displayName || 'User',
+                location: location,
+                locationText: locationText,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                type: 'SOS',
+                status: 'active',
+                contacts: trustedContacts,
+                message: message
+            };
+
+            db.collection('sosAlerts').add(alertData)
+                .then(() => {
+                    // Send to each contact via WhatsApp and Email
+                    let whatsappSent = 0;
+                    let emailSent = 0;
+
+                    trustedContacts.forEach((contact, index) => {
+                        if (contact.phone && contact.phone.length > 0) {
+                            setTimeout(() => {
+                                sendWhatsAppMessage(contact.phone, message);
+                                whatsappSent++;
+                                console.log(`✅ WhatsApp opened for ${contact.name}`);
+                            }, index * 1500);
+                        }
+
+                        if (contact.email && contact.email !== 'N/A' && contact.email.includes('@')) {
+                            setTimeout(() => {
+                                sendEmail(contact, '🚨 SOS Emergency Alert!', message, location)
+                                    .then(() => {
+                                        emailSent++;
+                                        console.log(`✅ Email sent to ${contact.name}`);
+                                    })
+                                    .catch((error) => {
+                                        console.error(`❌ Email failed to ${contact.name}:`, error);
+                                    });
+                            }, index * 1500 + 500);
+                        }
+                    });
+
+                    setTimeout(() => {
+                        if (whatsappSent > 0) {
+                            showNotification(`📱 WhatsApp opened for ${whatsappSent} contacts!`, 'success');
+                        }
+                        if (emailSent > 0) {
+                            showNotification(`📧 Emails sent to ${emailSent} contacts!`, 'success');
+                        }
+                        if (whatsappSent === 0 && emailSent === 0) {
+                            showNotification('⚠️ No valid contact information found.', 'warning');
+                        }
+                    }, (trustedContacts.length * 1500) + 1000);
+
+                    if (confirm('Would you like to call emergency services (100)?')) {
+                        window.location.href = 'tel:100';
+                    }
+                })
+                .catch((error) => {
+                    showNotification('Error sending SOS: ' + error.message, 'error');
+                });
+        }
+
+        // ============================================
+        // TRUSTED CONTACTS FUNCTIONS
+        // ============================================
+
+        function addTrustedContact() {
+            const name = document.getElementById('contactNameInput').value.trim();
+            const phone = document.getElementById('contactPhoneInput').value.trim();
+            const email = document.getElementById('contactEmailInput').value.trim();
+
+            if (!name || !phone) {
+                showNotification('Please enter name and phone number', 'warning');
+                return;
+            }
+
+            const contact = { id: Date.now(), name, phone, email: email || 'N/A' };
+            trustedContacts.push(contact);
+            renderTrustedContacts();
+            loadContactCheckboxes();
+
+            document.getElementById('contactNameInput').value = '';
+            document.getElementById('contactPhoneInput').value = '';
+            document.getElementById('contactEmailInput').value = '';
+
+            if (currentUser) {
+                db.collection('trustedContacts').doc(currentUser.uid).set({
+                    contacts: trustedContacts,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            }
+
+            showNotification('Contact added successfully!', 'success');
+        }
+
+        function removeTrustedContact(id) {
+            trustedContacts = trustedContacts.filter(c => c.id !== id);
+            renderTrustedContacts();
+            loadContactCheckboxes();
+
+            if (currentUser) {
+                db.collection('trustedContacts').doc(currentUser.uid).set({
+                    contacts: trustedContacts,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            }
+        }
+
+        function renderTrustedContacts() {
+            const container = document.getElementById('trustedContactsList');
+            if (trustedContacts.length === 0) {
+                container.innerHTML = `
+                        <div style="text-align:center; padding:20px; color: var(--text-muted); width:100%;">
+                            <i class="fas fa-address-book" style="font-size: 32px; opacity: 0.5;"></i>
+                            <p style="margin-top: 8px;">${currentLanguage === 'te' ? 'ఇంకా కాంటాక్ట్లు లేవు' : 'No contacts added yet'}</p>
+                        </div>
+                    `;
+                return;
+            }
+
+            container.innerHTML = trustedContacts.map(contact => `
+                    <div class="contact-chip">
+                        <i class="fas fa-user-circle" style="color: var(--primary);"></i>
+                        <span><strong>${contact.name}</strong> (${contact.phone})</span>
+                        ${contact.email && contact.email !== 'N/A' ? `<span style="font-size: 11px; color: var(--text-muted);">📧 ${contact.email}</span>` : ''}
+                        <span class="remove-contact" onclick="removeTrustedContact(${contact.id})">
+                            <i class="fas fa-times-circle"></i>
+                        </span>
+                    </div>
+                `).join('');
+        }
+
+        // ============================================
+        // ALERT FUNCTIONS
+        // ============================================
+
+        function sendAlert(type) {
+            if (!currentUser) {
+                showNotification('Please login first', 'error');
+                return;
+            }
+
+            if (trustedContacts.length === 0) {
+                showNotification('Please add trusted contacts first', 'warning');
+                return;
+            }
+
+            const alertMessages = {
+                'emergency': currentLanguage === 'te' ? '🚨 అత్యవసర హెచ్చరిక! తక్షణ సహాయం అవసరం!' : '🚨 EMERGENCY ALERT! Immediate help needed!',
+                'warning': currentLanguage === 'te' ? '⚠️ హెచ్చరిక: జాగ్రత్తగా ఉండండి' : '⚠️ Warning: Please be careful',
+                'safe': currentLanguage === 'te' ? '✅ నేను సురక్షితంగా ఉన్నాను! చింతించకండి.' : '✅ I\'m safe! Don\'t worry.',
+                'checkin': currentLanguage === 'te' ? '📍 నా లొకేషన్ ఇక్కడ ఉంది' : '📍 My location is here'
+            };
+
+            if (type === 'checkin' || type === 'emergency') {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            const location = {
+                                lat: position.coords.latitude,
+                                lng: position.coords.longitude
+                            };
+                            sendAlertWithLocation(type, alertMessages[type], location);
+                        },
+                        () => {
+                            sendAlertWithLocation(type, alertMessages[type], null);
+                        }
+                    );
+                } else {
+                    sendAlertWithLocation(type, alertMessages[type], null);
+                }
+            } else {
+                sendAlertWithLocation(type, alertMessages[type], null);
+            }
+        }
+
+        function sendAlertWithLocation(type, message, location) {
+            let locationText = '';
+            if (location) {
+                locationText = `📍 Location: https://www.google.com/maps?q=${location.lat},${location.lng}`;
+            } else if (type === 'checkin' || type === 'emergency') {
+                locationText = '📍 Location: Could not retrieve location';
+            }
+
+            const fullMessage = `${message}\n${locationText}\n\n⏰ ${new Date().toLocaleString()}`;
+
+            const alertData = {
+                userId: currentUser.uid,
+                userEmail: currentUser.email,
+                displayName: currentUser.displayName || 'User',
+                type: type,
+                message: fullMessage,
+                location: location,
+                locationText: locationText,
+                contacts: trustedContacts,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                status: 'sent'
+            };
+
+            db.collection('communityAlerts').add(alertData)
+                .then(() => {
+                    const contactNames = trustedContacts.map(c => c.name).join(', ');
+                    const messages = {
+                        'emergency': `🚨 Emergency alert sent to: ${contactNames}`,
+                        'warning': `⚠️ Warning alert sent to: ${contactNames}`,
+                        'safe': `✅ Safe notification sent to: ${contactNames}`,
+                        'checkin': `📍 Location shared with: ${contactNames}`
+                    };
+                    showNotification(messages[type] || 'Alert sent!', 'success');
+
+                    // Send WhatsApp
+                    trustedContacts.forEach(contact => {
+                        if (contact.phone) {
+                            sendWhatsAppMessage(contact.phone, fullMessage);
+                        }
+                        if (contact.email && contact.email.includes('@')) {
+                            sendEmail(contact, `📢 ${type.toUpperCase()} Alert`, fullMessage, location);
+                        }
+                    });
+                })
+                .catch((error) => {
+                    showNotification('Error sending alert: ' + error.message, 'error');
+                });
+        }
+
+        // ============================================
+        // COMMUNITY POSTS FUNCTIONS
+        // ============================================
+
+        async function createPost(data) {
+            try {
+                const postData = {
+                    title: data.title,
+                    content: data.content,
+                    category: data.category,
+                    userId: currentUser.uid,
+                    userEmail: currentUser.email,
+                    displayName: data.anonymous ? 'Anonymous' : (currentUser.displayName || 'User'),
+                    anonymous: data.anonymous,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    likes: [],
+                    likeCount: 0,
+                    replyCount: 0,
+                    lastActivity: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                const docRef = await db.collection('forumPosts').add(postData);
+                showNotification('Post created successfully!', 'success');
+                document.getElementById('createPostForm').reset();
+                loadPosts(currentFilter);
+                updateStats();
+                return docRef.id;
+            } catch (error) {
+                console.error('Error creating post:', error);
+                showNotification('Error creating post: ' + error.message, 'error');
+                return null;
+            }
+        }
+
+        async function loadPosts(filter = 'all') {
+            try {
+                let q;
+                if (filter === 'my-posts') {
+                    q = db.collection('forumPosts')
+                        .where('userId', '==', currentUser.uid)
+                        .orderBy('createdAt', 'desc');
+                } else if (filter === 'all') {
+                    q = db.collection('forumPosts')
+                        .orderBy('createdAt', 'desc');
+                } else {
+                    q = db.collection('forumPosts')
+                        .where('category', '==', filter)
+                        .orderBy('createdAt', 'desc');
+                }
+
+                const snapshot = await q.get();
+                const posts = [];
+                snapshot.forEach((doc) => {
+                    posts.push({
+                        id: doc.id,
+                        ...doc.data()
+                    });
+                });
+
+                allPosts = posts;
+                renderPosts(posts);
+            } catch (error) {
+                console.error('Error loading posts:', error);
+                loadMockPosts();
+            }
+        }
+
+        function loadMockPosts() {
+            const mockPosts = [
+                {
+                    id: 'mock1',
+                    title: 'How to stay safe while traveling alone?',
+                    content: "I'm planning a solo trip and want to know safety tips for women traveling alone. Any advice would be helpful!",
+                    category: 'question',
+                    displayName: 'Traveler123',
+                    anonymous: false,
+                    createdAt: new Date(Date.now() - 7200000),
+                    likeCount: 15,
+                    replyCount: 8,
+                    likes: []
+                },
+                {
+                    id: 'mock2',
+                    title: 'Just completed the self-defense workshop!',
+                    content: 'I attended a self-defense workshop today and it was amazing! I feel more confident now. Highly recommend it to everyone.',
+                    category: 'discussion',
+                    displayName: 'ConfidentWoman',
+                    anonymous: false,
+                    createdAt: new Date(Date.now() - 18000000),
+                    likeCount: 42,
+                    replyCount: 12,
+                    likes: []
+                },
+                {
+                    id: 'mock3',
+                    title: 'URGENT: Unsafe incident reported near City Center',
+                    content: 'Multiple women reported harassment near City Center bus stop. Please avoid the area or travel in groups. Stay safe!',
+                    category: 'emergency',
+                    displayName: 'SafetyAlert',
+                    anonymous: false,
+                    createdAt: new Date(Date.now() - 3600000),
+                    likeCount: 78,
+                    replyCount: 23,
+                    likes: []
+                },
+                {
+                    id: 'mock4',
+                    title: 'My experience with workplace harassment',
+                    content: 'I want to share my story to help others. I faced harassment at work but I spoke up and got support. You\'re not alone.',
+                    category: 'support',
+                    displayName: 'Anonymous',
+                    anonymous: true,
+                    createdAt: new Date(Date.now() - 86400000),
+                    likeCount: 28,
+                    replyCount: 15,
+                    likes: []
+                },
+                {
+                    id: 'mock5',
+                    title: '5 tips for cyber safety every woman should know',
+                    content: 'After being a victim of cyber stalking, I\'ve learned these important lessons. Stay safe online!',
+                    category: 'advice',
+                    displayName: 'CyberSafe',
+                    anonymous: false,
+                    createdAt: new Date(Date.now() - 172800000),
+                    likeCount: 56,
+                    replyCount: 9,
+                    likes: []
+                }
+            ];
+
+            let filtered = mockPosts;
+            if (currentFilter === 'my-posts') {
+                filtered = mockPosts.filter(p => p.displayName === (currentUser?.displayName || ''));
+            } else if (currentFilter !== 'all') {
+                filtered = mockPosts.filter(p => p.category === currentFilter);
+            }
+
+            allPosts = filtered;
+            renderPosts(filtered);
+        }
+
+        function renderPosts(posts) {
+            const container = document.getElementById('postsContainer');
+            if (!container) return;
+
+            const lang = currentLanguage;
+
+            if (posts.length === 0) {
+                container.innerHTML = `
+                        <div style="text-align:center; padding:60px 20px; color: var(--text-muted);">
+                            <i class="fas fa-comments" style="font-size: 48px; margin-bottom: 16px; opacity: 0.5;"></i>
+                            <h3 style="margin-bottom: 8px;">${lang === 'te' ? 'పోస్ట్లు లేవు' : 'No posts yet'}</h3>
+                            <p>${lang === 'te' ? 'మొదటి చర్చను ప్రారంభించండి!' : 'Be the first to start a discussion!'}</p>
+                        </div>
+                    `;
+                return;
+            }
+
+            const categoryLabels = {
+                'discussion': lang === 'te' ? 'చర్చ' : 'Discussion',
+                'question': lang === 'te' ? 'ప్రశ్న' : 'Question',
+                'advice': lang === 'te' ? 'సలహా' : 'Advice',
+                'support': lang === 'te' ? 'మద్దతు' : 'Support',
+                'emergency': lang === 'te' ? '🚨 అత్యవసర' : '🚨 Emergency'
+            };
+
+            container.innerHTML = posts.map(post => `
+                    <div class="post-card" id="post-${post.id}">
+                        <div class="post-header">
+                            <div class="post-user">
+                                <div class="avatar ${post.anonymous ? 'anonymous' : ''}">
+                                    ${post.anonymous ? '<i class="fas fa-user-secret"></i>' : (post.displayName?.charAt(0)?.toUpperCase() || 'U')}
+                                </div>
+                                <div>
+                                    <div class="name">
+                                        ${post.anonymous ? 'Anonymous' : post.displayName || 'User'}
+                                        ${post.anonymous ? '<span class="anonymous-label">(Anonymous)</span>' : ''}
+                                    </div>
+                                    <div class="time">${formatTimeAgo(post.createdAt)}</div>
+                                </div>
+                            </div>
+                            <span class="post-tag tag-${post.category || 'discussion'}">
+                                ${getCategoryIcon(post.category)} ${categoryLabels[post.category] || 'Discussion'}
+                            </span>
+                        </div>
+                        <h4 style="font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text);">${post.title}</h4>
+                        <div class="post-content">${post.content}</div>
+                        <div class="post-actions">
+                            <button onclick="toggleLike('${post.id}')" class="${post.likes?.includes(currentUser?.uid) ? 'liked' : ''}">
+                                <i class="fas fa-heart"></i> <span id="like-count-${post.id}">${post.likeCount || 0}</span>
+                            </button>
+                            <button onclick="toggleReplies('${post.id}')">
+                                <i class="fas fa-comment"></i> <span id="reply-count-${post.id}">${post.replyCount || 0}</span> ${lang === 'te' ? 'సమాధానాలు' : 'Replies'}
+                            </button>
+                            ${post.userId === currentUser?.uid ? `
+                                <button onclick="deletePost('${post.id}')" style="color: #EF4444;">
+                                    <i class="fas fa-trash"></i> ${lang === 'te' ? 'తొలగించు' : 'Delete'}
+                                </button>
+                            ` : ''}
+                        </div>
+                        <div class="replies-section" id="replies-${post.id}" style="display: none;">
+                            <div id="reply-list-${post.id}"></div>
+                            <div class="reply-form">
+                                <input type="text" id="reply-input-${post.id}" placeholder="${lang === 'te' ? 'సమాధానం రాయండి...' : 'Write a reply...'}" />
+                                <button onclick="addReply('${post.id}')">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                'discussion': '💬',
+                'question': '❓',
+                'advice': '💡',
+                'support': '🤝',
+                'emergency': '🚨'
+            };
+            return icons[category] || '💬';
+        }
+
+        function formatTimeAgo(timestamp) {
+            if (!timestamp) return 'Just now';
+            const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+            const now = new Date();
+            const diff = Math.floor((now - date) / 1000);
+
+            if (diff < 60) return 'Just now';
+            if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+            if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+            if (diff < 604800) return Math.floor(diff / 86400) + 'd ago';
+            return date.toLocaleDateString();
+        }
+
+        async function toggleLike(postId) {
+            if (!currentUser) {
+                showNotification('Please login to like posts', 'warning');
+                return;
+            }
+
+            try {
+                const postRef = db.collection('forumPosts').doc(postId);
+                const postDoc = await postRef.get();
+                if (!postDoc.exists) return;
+
+                const postData = postDoc.data();
+                const likes = postData.likes || [];
+                const userLiked = likes.includes(currentUser.uid);
+
+                if (userLiked) {
+                    await postRef.update({
+                        likes: firebase.firestore.FieldValue.arrayRemove(currentUser.uid),
+                        likeCount: firebase.firestore.FieldValue.increment(-1)
+                    });
+                } else {
+                    await postRef.update({
+                        likes: firebase.firestore.FieldValue.arrayUnion(currentUser.uid),
+                        likeCount: firebase.firestore.FieldValue.increment(1)
+                    });
+                }
+
+                const likeSpan = document.getElementById(`like-count-${postId}`);
+                if (likeSpan) {
+                    const currentCount = parseInt(likeSpan.textContent) || 0;
+                    likeSpan.textContent = userLiked ? currentCount - 1 : currentCount + 1;
+                }
+
+            } catch (error) {
+                console.error('Error toggling like:', error);
+            }
+        }
+
+        async function toggleReplies(postId) {
+            const repliesSection = document.getElementById(`replies-${postId}`);
+            if (!repliesSection) return;
+
+            if (repliesSection.style.display === 'none') {
+                repliesSection.style.display = 'block';
+                await loadReplies(postId);
+            } else {
+                repliesSection.style.display = 'none';
+            }
+        }
+
+        async function loadReplies(postId) {
+            try {
+                const q = db.collection('forumReplies')
+                    .where('postId', '==', postId)
+                    .orderBy('createdAt', 'asc');
+
+                const snapshot = await q.get();
+                const replyList = document.getElementById(`reply-list-${postId}`);
+                if (!replyList) return;
+
+                const lang = currentLanguage;
+
+                if (snapshot.empty) {
+                    replyList.innerHTML = `
+                            <div style="text-align:center; padding:16px; color: var(--text-muted); font-size:14px;">
+                                ${lang === 'te' ? 'ఇంకా సమాధానాలు లేవు. మొదటి స్పందన ఇవ్వండి!' : 'No replies yet. Be the first to respond!'}
+                            </div>
+                        `;
+                    return;
+                }
+
+                replyList.innerHTML = '';
+                snapshot.forEach((doc) => {
+                    const reply = doc.data();
+                    const item = document.createElement('div');
+                    item.className = 'reply-item';
+                    item.innerHTML = `
+                            <div class="reply-avatar">
+                                ${reply.anonymous ? '<i class="fas fa-user-secret"></i>' : (reply.displayName?.charAt(0)?.toUpperCase() || 'U')}
+                            </div>
+                            <div class="reply-content">
+                                <div class="reply-name">
+                                    ${reply.anonymous ? 'Anonymous' : reply.displayName || 'User'}
+                                    <span class="reply-time"> · ${formatTimeAgo(reply.createdAt)}</span>
+                                </div>
+                                <div class="reply-text">${reply.content}</div>
+                            </div>
+                        `;
+                    replyList.appendChild(item);
+                });
+            } catch (error) {
+                console.error('Error loading replies:', error);
+            }
+        }
+
+        async function addReply(postId) {
+            if (!currentUser) {
+                showNotification('Please login to reply', 'warning');
+                return;
+            }
+
+            const input = document.getElementById(`reply-input-${postId}`);
+            if (!input) return;
+            const content = input.value.trim();
+
+            if (!content) {
+                showNotification('Please enter a reply', 'warning');
+                return;
+            }
+
+            try {
+                const replyData = {
+                    postId: postId,
+                    content: content,
+                    userId: currentUser.uid,
+                    userEmail: currentUser.email,
+                    displayName: currentUser.displayName || 'User',
+                    anonymous: false,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                await db.collection('forumReplies').add(replyData);
+
+                const postRef = db.collection('forumPosts').doc(postId);
+                await postRef.update({
+                    replyCount: firebase.firestore.FieldValue.increment(1),
+                    lastActivity: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                input.value = '';
+                showNotification('Reply added!', 'success');
+                await loadReplies(postId);
+
+                const replySpan = document.getElementById(`reply-count-${postId}`);
+                if (replySpan) {
+                    const currentCount = parseInt(replySpan.textContent) || 0;
+                    replySpan.textContent = currentCount + 1;
+                }
+            } catch (error) {
+                console.error('Error adding reply:', error);
+                showNotification('Error adding reply', 'error');
+            }
+        }
+
+        async function deletePost(postId) {
+            if (!confirm('Are you sure you want to delete this post?')) return;
+
+            try {
+                await db.collection('forumPosts').doc(postId).delete();
+
+                const repliesQuery = await db.collection('forumReplies')
+                    .where('postId', '==', postId)
+                    .get();
+
+                repliesQuery.forEach(async (doc) => {
+                    await doc.ref.delete();
+                });
+
+                showNotification('Post deleted', 'success');
+                loadPosts(currentFilter);
+                updateStats();
+            } catch (error) {
+                console.error('Error deleting post:', error);
+                showNotification('Error deleting post', 'error');
+            }
+        }
+
+        async function updateStats() {
+            try {
+                const postsSnapshot = await db.collection('forumPosts').get();
+                document.getElementById('totalPosts').textContent = postsSnapshot.size;
+
+                if (currentUser) {
+                    const userPostsQuery = await db.collection('forumPosts')
+                        .where('userId', '==', currentUser.uid)
+                        .get();
+                    document.getElementById('yourPosts').textContent = userPostsQuery.size;
+                }
+
+                const usersSet = new Set();
+                postsSnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    if (data.userId) usersSet.add(data.userId);
+                });
+                document.getElementById('totalMembers').textContent = usersSet.size;
+                document.getElementById('onlineNow').textContent = Math.floor(Math.random() * 20) + 5;
+            } catch (error) {
+                document.getElementById('totalPosts').textContent = '12';
+                document.getElementById('totalMembers').textContent = '45';
+                document.getElementById('onlineNow').textContent = '8';
+                document.getElementById('yourPosts').textContent = '3';
+            }
+        }
+
+        // ============================================
+        // UI HELPER FUNCTIONS
+        // ============================================
+
+        function showNotification(message, type = 'success') {
+            const colors = {
+                success: '#4CAF50',
+                error: '#F44336',
+                warning: '#FF9800',
+                info: '#2196F3'
+            };
+
+            const existing = document.querySelectorAll('.custom-notification');
+            existing.forEach(el => el.remove());
+
+            const notification = document.createElement('div');
+            notification.className = 'custom-notification';
+            notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 15px 25px;
+                    background: white;
+                    border-radius: 10px;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                    border-left: 4px solid ${colors[type] || colors.success};
+                    z-index: 9999;
+                    font-family: 'Poppins', sans-serif;
+                    animation: slideIn 0.5s ease;
+                    max-width: 350px;
+                `;
+            notification.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}" 
+                           style="color:${colors[type] || colors.success}; font-size:20px;"></i>
+                        <span style="color:#1E293B; font-weight:500;">${message}</span>
+                    </div>
+                `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease forwards';
+                setTimeout(() => {
+                    notification.remove();
+                }, 500);
+            }, 5000);
+        }
+
+        function logoutUser() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            }).catch((error) => {
+                showNotification(error.message, 'error');
+            });
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+        document.head.appendChild(style);
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+
+        document.querySelectorAll('.forum-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.forum-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                loadPosts(currentFilter);
+            });
+        });
+
+        document.getElementById('createPostForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                title: document.getElementById('postTitle').value,
+                content: document.getElementById('postContent').value,
+                category: document.getElementById('postCategory').value,
+                anonymous: document.getElementById('anonymousPost').checked
+            };
+            createPost(data);
+        });
+
+        // ============================================
+        // AUTH STATE LISTENER
+        // ============================================
+
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                const userName = user.displayName || user.email.split('@')[0];
+                document.getElementById('userBadgeName').textContent = userName;
+
+                const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+                setLanguage(savedLang);
+
+                // Load trusted contacts
+                db.collection('trustedContacts').doc(user.uid).get()
+                    .then((doc) => {
+                        if (doc.exists) {
+                            trustedContacts = doc.data().contacts || [];
+                            renderTrustedContacts();
+                            loadContactCheckboxes();
+                        }
+                    });
+
+                loadPosts('all');
+                updateStats();
+                console.log('✅ User logged in:', user.email);
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        console.log('✅ Community page initialized successfully!');
+    </script>
+        <!-- ========================================== -->
+    <!-- SIDEBAR TOGGLE FOR MOBILE -->
+    <!-- ========================================== -->
+    <script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('mainSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) sidebar.classList.toggle('open');
+        if (overlay) overlay.classList.toggle('active');
+    }
+
+    function closeSidebar() {
+        const sidebar = document.getElementById('mainSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) sidebar.classList.remove('open');
+        if (overlay) overlay.classList.remove('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const overlay = document.getElementById('sidebarOverlay');
+        if (overlay) {
+            overlay.addEventListener('click', closeSidebar);
+        }
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) closeSidebar();
+        });
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) closeSidebar();
+            });
+        });
+    });
+    </script>
+</body>
+</html>

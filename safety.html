@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeHer+ · భద్రత</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        /* Safety Page Styles */
+        .sos-container {
+            background: linear-gradient(135deg, #FF1744, #D50000);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 24px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(255, 23, 68, 0.3);
+            animation: pulseSOS 2s infinite;
+        }
+
+        @keyframes pulseSOS {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 30px rgba(255, 23, 68, 0.3); }
+            50% { transform: scale(1.01); box-shadow: 0 8px 50px rgba(255, 23, 68, 0.5); }
+        }
+
+        .sos-btn {
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            font-size: 42px;
+            color: #D50000;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sos-btn:hover { transform: scale(1.1); box-shadow: 0 8px 40px rgba(0,0,0,0.3); }
+        .sos-btn:active { transform: scale(0.95); }
+
+        .sos-text { color: white; font-size: 20px; font-weight: 700; margin-top: 8px; }
+        .sos-sub-text { color: rgba(255,255,255,0.9); font-size: 14px; }
+
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .emergency-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .emergency-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary);
+        }
+
+        .emergency-card .icon { font-size: 36px; color: var(--secondary); margin-bottom: 10px; }
+        .emergency-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+        .emergency-card p { font-size: 13px; color: var(--text-muted); margin: 0; }
+        .emergency-card .phone { font-size: 20px; font-weight: 700; color: var(--secondary); margin-top: 8px; }
+
+        .emergency-card .call-btn {
+            margin-top: 10px;
+            padding: 8px 24px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+
+        .emergency-card .call-btn:hover { background: #C62828; transform: scale(1.05); }
+
+        .lang-toggle {
+            display: flex; gap: 8px; align-items: center;
+        }
+
+        .lang-toggle button {
+            padding: 6px 16px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+
+        .lang-toggle button.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .lang-toggle button:hover { border-color: var(--primary); color: var(--primary); }
+        .lang-toggle button.active:hover { color: white; }
+
+        .tab-container {
+            display: flex; gap: 8px; margin-bottom: 24px;
+            overflow-x: auto; padding-bottom: 8px; flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 24px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-bg); }
+        .tab-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .form-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .form-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 16px; color: var(--text); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { margin-bottom: 16px; }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            transition: var(--transition);
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.1);
+        }
+
+        .form-group textarea { resize: vertical; min-height: 80px; }
+
+        .form-group .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .form-group .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            padding: 12px 32px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3); }
+
+        .btn-secondary {
+            padding: 10px 24px;
+            background: var(--bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .review-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .review-card:hover { box-shadow: var(--shadow-hover); }
+        .review-card .place { font-weight: 600; font-size: 16px; color: var(--text); }
+        .review-card .stars { color: #FF9800; letter-spacing: 2px; margin: 4px 0; }
+
+        .review-card .meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            gap: 12px;
+            margin: 4px 0 8px;
+            flex-wrap: wrap;
+        }
+
+        .review-card .comment { font-size: 14px; color: var(--text); margin: 8px 0; }
+
+        .badge-safe { background: #E8F5E9; color: #2E7D32; padding: 2px 12px; border-radius: 40px; font-size: 12px; font-weight: 600; }
+        .badge-moderate { background: #FFF3E0; color: #E65100; padding: 2px 12px; border-radius: 40px; font-size: 12px; font-weight: 600; }
+        .badge-unsafe { background: #FFEBEE; color: #C62828; padding: 2px 12px; border-radius: 40px; font-size: 12px; font-weight: 600; }
+
+        .incident-list { display: flex; flex-direction: column; gap: 12px; }
+
+        .incident-item {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            border: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .incident-item:hover { border-color: var(--primary); }
+
+        .incident-item .info { flex: 1; }
+        .incident-item .info h4 { font-size: 15px; font-weight: 600; color: var(--text); }
+        .incident-item .info p { font-size: 13px; color: var(--text-muted); margin: 4px 0; }
+
+        .incident-item .status {
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status.resolved { background: #E8F5E9; color: #2E7D32; }
+        .status.pending { background: #FFF3E0; color: #E65100; }
+        .status.investigating { background: #E3F2FD; color: #1565C0; }
+
+        /* Travel Check-in Section - Enhanced */
+        .travel-checkin {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .travel-checkin h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .travel-checkin .form-group {
+            margin-bottom: 12px;
+        }
+
+        .travel-checkin .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .travel-checkin .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            background: var(--bg);
+            transition: var(--transition);
+        }
+
+        .travel-checkin .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .travel-checkin .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            background: var(--bg);
+            transition: var(--transition);
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .travel-checkin .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .travel-checkin .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .checkin-status {
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .checkin-status.safe { background: #E8F5E9; color: #2E7D32; }
+        .checkin-status.missed { background: #FFEBEE; color: #C62828; }
+        .checkin-status.waiting { background: #FFF3E0; color: #E65100; }
+
+        .checkin-timer {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            padding: 10px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            margin-top: 8px;
+        }
+
+        /* Contact Checkboxes */
+        .contact-checkboxes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .contact-checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: var(--bg);
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .contact-checkbox-item:hover {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .contact-checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .contact-checkbox-item .contact-name {
+            font-weight: 500;
+        }
+
+        .contact-checkbox-item .contact-phone {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Trusted Contacts Section */
+        .trusted-contacts {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .trusted-contacts h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .trusted-contacts .contact-input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .trusted-contacts .contact-input-group input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            background: var(--bg);
+            transition: var(--transition);
+            min-width: 120px;
+        }
+
+        .trusted-contacts .contact-input-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .trusted-contacts .contact-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .trusted-contacts .contact-chip {
+            background: var(--primary-bg);
+            border: 2px solid var(--primary);
+            border-radius: 40px;
+            padding: 6px 14px 6px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .trusted-contacts .contact-chip .remove-contact {
+            cursor: pointer;
+            color: #F44336;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .trusted-contacts .contact-chip .remove-contact:hover {
+            transform: scale(1.2);
+        }
+
+        /* Alert Buttons */
+        .alert-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 12px 0;
+        }
+
+        .alert-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .alert-btn-danger { background: #F44336; color: white; }
+        .alert-btn-danger:hover { background: #C62828; transform: scale(1.02); }
+        .alert-btn-warning { background: #FF9800; color: white; }
+        .alert-btn-warning:hover { background: #E65100; transform: scale(1.02); }
+        .alert-btn-success { background: #4CAF50; color: white; }
+        .alert-btn-success:hover { background: #2E7D32; transform: scale(1.02); }
+        .alert-btn-primary { background: var(--primary-gradient); color: white; }
+        .alert-btn-primary:hover { transform: scale(1.02); box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3); }
+
+        /* Anonymous Reporting */
+        .anon-report-container {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .anon-report-container h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .anon-report-container .file-upload {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        .anon-report-container .file-upload input[type="file"] { display: none; }
+
+        .anon-report-container .file-upload label {
+            padding: 8px 16px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .anon-report-container .file-upload label:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Safety Tips */
+        .safety-tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .safety-tip-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            border: 2px solid var(--border);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .safety-tip-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .safety-tip-card .tip-icon { font-size: 32px; margin-bottom: 8px; }
+        .safety-tip-card h5 { font-size: 14px; font-weight: 600; color: var(--text); }
+        .safety-tip-card p { font-size: 13px; color: var(--text-muted); margin: 4px 0; }
+
+        /* Country Code Selector */
+        .country-code-select {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .country-code-select select {
+            width: 100px;
+            padding: 10px 8px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .country-code-select select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .country-code-select input {
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .emergency-grid { grid-template-columns: 1fr 1fr; }
+            .tab-container { flex-wrap: nowrap; gap: 4px; }
+            .tab-btn { padding: 8px 16px; font-size: 13px; }
+            .safety-tips-grid { grid-template-columns: 1fr 1fr; }
+            .country-code-select { flex-direction: column; align-items: stretch; }
+            .country-code-select select { width: 100%; }
+            .travel-checkin .btn-group { flex-direction: column; }
+            .alert-actions { flex-direction: column; }
+            .trusted-contacts .contact-input-group { flex-direction: column; }
+        }
+
+        @media (max-width: 480px) {
+            .emergency-grid { grid-template-columns: 1fr; }
+            .review-grid { grid-template-columns: 1fr; }
+            .sos-btn { width: 80px; height: 80px; font-size: 32px; }
+            .safety-tips-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <!-- Sidebar -->
+        <aside class="sidebar" id="mainSidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>SafeHer+</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html"><i class="fas fa-th-large"></i><span data-en="Dashboard" data-te="డాష్బోర్డ్">Dashboard</span></a>
+                <a href="safety.html" class="active"><i class="fas fa-shield-virus"></i><span data-en="Safety" data-te="భద్రత">Safety</span></a>
+                <a href="learning.html"><i class="fas fa-graduation-cap"></i><span data-en="Learning" data-te="నేర్చుకోవడం">Learning</span></a>
+                <a href="community.html"><i class="fas fa-users"></i><span data-en="Community" data-te="కమ్యూనిటీ">Community</span></a>
+                <a href="rights.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Rights" data-te="హక్కులు">Rights</span>
+                </a>
+                <a href="digital_identity.html">
+                    <i class="fas fa-fingerprint"></i>
+                    <span data-en="Digital Identity" data-te="డిజిటల్ గుర్తింపు">Digital Identity</span>
+                </a>
+                <a href="financial_freedom.html">
+                    <i class="fas fa-coins"></i>
+                    <span data-en="Financial Freedom" data-te="ఆర్థిక స్వేచ్ఛ">Financial Freedom</span>
+                </a>
+                <a href="empower.html">
+                    <i class="fas fa-lightbulb"></i>
+                    <span data-en="Empower" data-te="శక్తివంతం చేయండి">Empower</span>
+                </a>
+                <a href="profile.html"><i class="fas fa-user-circle"></i><span data-en="Profile" data-te="ప్రొఫైల్">Profile</span></a>
+                <a href="analytics.html"><i class="fas fa-chart-line"></i><span data-en="Analytics" data-te="అనలిటిక్స్">Analytics</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i><span data-en="Logout" data-te="లాగవుట్">Logout</span></button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <h1><span data-en="Safety · Stay Protected" data-te="భద్రత · సురక్షితంగా ఉండండి">Safety · Stay Protected</span></h1>
+                <div class="topbar-right">
+                    <div class="lang-toggle">
+                        <button class="active" onclick="setLanguage('en')">English</button>
+                        <button onclick="setLanguage('te')">తెలుగు</button>
+                    </div>
+                    <div class="user-badge">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userBadgeName">User</span>
+                    </div>
+                    <button class="btn-logout" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+
+            <!-- SOS Emergency Button -->
+            <div class="sos-container">
+                <button class="sos-btn" onclick="triggerSOS()"><i class="fas fa-exclamation-triangle"></i></button>
+                <div class="sos-text" data-en="🚨 SOS EMERGENCY" data-te="🚨 SOS అత్యవసర">🚨 SOS EMERGENCY</div>
+                <div class="sos-sub-text" data-en="Tap for immediate help · Your location will be shared with emergency contacts" data-te="తక్షణ సహాయం కోసం నొక్కండి · మీ లొకేషన్ అత్యవసర కాంటాక్ట్లకు పంపబడుతుంది">Tap for immediate help · Your location will be shared with emergency contacts</div>
+            </div>
+
+            <!-- Emergency Contacts -->
+            <h2 style="margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-phone-alt" style="color: var(--secondary);"></i>
+                <span data-en="Emergency Contacts" data-te="అత్యవసర కాంటాక్ట్లు">Emergency Contacts</span>
+            </h2>
+            <div class="emergency-grid" id="emergencyContacts">
+                <div class="emergency-card">
+                    <div class="icon"><i class="fas fa-phone"></i></div>
+                    <h4 data-en="Police" data-te="పోలీస్">Police</h4>
+                    <p data-en="Emergency" data-te="అత్యవసర">Emergency</p>
+                    <div class="phone">100</div>
+                    <button class="call-btn" onclick="callNumber('100')"><i class="fas fa-phone"></i> <span data-en="Call Now" data-te="ఇప్పుడు కాల్ చేయండి">Call Now</span></button>
+                </div>
+                <div class="emergency-card">
+                    <div class="icon"><i class="fas fa-ambulance"></i></div>
+                    <h4 data-en="Ambulance" data-te="అంబులెన్స్">Ambulance</h4>
+                    <p data-en="Medical Emergency" data-te="వైద్య అత్యవసర">Medical Emergency</p>
+                    <div class="phone">102</div>
+                    <button class="call-btn" onclick="callNumber('102')"><i class="fas fa-phone"></i> <span data-en="Call Now" data-te="ఇప్పుడు కాల్ చేయండి">Call Now</span></button>
+                </div>
+                <div class="emergency-card">
+                    <div class="icon"><i class="fas fa-female"></i></div>
+                    <h4 data-en="Women Helpline" data-te="మహిళా హెల్ప్లైన్">Women Helpline</h4>
+                    <p data-en="Domestic Violence" data-te="గృహ హింస">Domestic Violence</p>
+                    <div class="phone">181</div>
+                    <button class="call-btn" onclick="callNumber('181')"><i class="fas fa-phone"></i> <span data-en="Call Now" data-te="ఇప్పుడు కాల్ చేయండి">Call Now</span></button>
+                </div>
+                <div class="emergency-card">
+                    <div class="icon"><i class="fas fa-fire-extinguisher"></i></div>
+                    <h4 data-en="Fire" data-te="అగ్నిమాపక">Fire</h4>
+                    <p data-en="Fire Emergency" data-te="అగ్ని అత్యవసర">Fire Emergency</p>
+                    <div class="phone">101</div>
+                    <button class="call-btn" onclick="callNumber('101')"><i class="fas fa-phone"></i> <span data-en="Call Now" data-te="ఇప్పుడు కాల్ చేయండి">Call Now</span></button>
+                </div>
+            </div>
+
+            <!-- Safety Tips -->
+            <h2 style="margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-lightbulb" style="color: #FF9800;"></i>
+                <span data-en="Daily Safety Tips" data-te="రోజువారీ భద్రతా చిట్కాలు">Daily Safety Tips</span>
+            </h2>
+            <div class="safety-tips-grid" id="safetyTips">
+                <div class="safety-tip-card">
+                    <div class="tip-icon">🔑</div>
+                    <h5 data-en="Trust Your Instincts" data-te="మీ సహజ ప్రవృత్తిని నమ్మండి">Trust Your Instincts</h5>
+                    <p data-en="If something feels wrong, it probably is. Trust your gut feeling." data-te="ఏదైనా తప్పుగా అనిపిస్తే, అది బహుశా తప్పే. మీ అంతర్ ప్రవృత్తిని నమ్మండి.">If something feels wrong, it probably is. Trust your gut feeling.</p>
+                </div>
+                <div class="safety-tip-card">
+                    <div class="tip-icon">📱</div>
+                    <h5 data-en="Share Your Location" data-te="మీ లొకేషన్ షేర్ చేయండి">Share Your Location</h5>
+                    <p data-en="Always share your location with trusted contacts when traveling." data-te="ప్రయాణించేటప్పుడు ఎల్లప్పుడూ మీ లొకేషన్ను నమ్మకమైన కాంటాక్ట్లతో పంచుకోండి.">Always share your location with trusted contacts when traveling.</p>
+                </div>
+                <div class="safety-tip-card">
+                    <div class="tip-icon">🔋</div>
+                    <h5 data-en="Keep Phone Charged" data-te="ఫోన్ ఛార్జ్ ఉంచండి">Keep Phone Charged</h5>
+                    <p data-en="Always keep your phone charged and carry a power bank." data-te="ఎల్లప్పుడూ మీ ఫోన్ ఛార్జ్ ఉంచండి మరియు పవర్ బ్యాంక్ తీసుకెళ్లండి.">Always keep your phone charged and carry a power bank.</p>
+                </div>
+                <div class="safety-tip-card">
+                    <div class="tip-icon">👀</div>
+                    <h5 data-en="Stay Aware" data-te="అప్రమత్తంగా ఉండండి">Stay Aware</h5>
+                    <p data-en="Be aware of your surroundings. Avoid distractions like headphones." data-te="మీ పరిసరాల గురించి అవగాహన కలిగి ఉండండి. హెడ్ఫోన్లు వంటి పరధ్యానాలను నివారించండి.">Be aware of your surroundings. Avoid distractions like headphones.</p>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tab-container">
+                <button class="tab-btn active" data-tab="report"><i class="fas fa-flag"></i> <span data-en="Report Incident" data-te="సంఘటన నివేదించండి">Report Incident</span></button>
+                <button class="tab-btn" data-tab="reviews"><i class="fas fa-star"></i> <span data-en="Safety Reviews" data-te="భద్రతా సమీక్షలు">Safety Reviews</span></button>
+                <button class="tab-btn" data-tab="incidents"><i class="fas fa-list"></i> <span data-en="My Incidents" data-te="నా సంఘటనలు">My Incidents</span></button>
+                <button class="tab-btn" data-tab="contacts"><i class="fas fa-address-book"></i> <span data-en="My Contacts" data-te="నా కాంటాక్ట్లు">My Contacts</span></button>
+                <button class="tab-btn" data-tab="checkin"><i class="fas fa-car"></i> <span data-en="Travel Check-in" data-te="ప్రయాణ చెక్-ఇన్">Travel Check-in</span></button>
+                <button class="tab-btn" data-tab="anonymous"><i class="fas fa-user-secret"></i> <span data-en="Anonymous Report" data-te="అనామక నివేదిక">Anonymous Report</span></button>
+            </div>
+
+            <!-- Tab 1: Report Incident -->
+            <div class="tab-content active" id="tab-report">
+                <div class="form-card">
+                    <h3><i class="fas fa-flag" style="color: var(--secondary);"></i> <span data-en="Report an Incident" data-te="సంఘటన నివేదించండి">Report an Incident</span></h3>
+                    <form id="incidentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="incidentType"><span data-en="Incident Type" data-te="సంఘటన రకం">Incident Type</span></label>
+                                <select id="incidentType" required>
+                                    <option value=""><span data-en="Select type..." data-te="రకం ఎంచుకోండి...">Select type...</span></option>
+                                    <option value="Harassment" data-en="Harassment" data-te="వేధింపులు">Harassment</option>
+                                    <option value="Stalking" data-en="Stalking" data-te="వెంటాడటం">Stalking</option>
+                                    <option value="Theft" data-en="Theft" data-te="దొంగతనం">Theft</option>
+                                    <option value="Domestic Violence" data-en="Domestic Violence" data-te="గృహ హింస">Domestic Violence</option>
+                                    <option value="Cyber Abuse" data-en="Cyber Abuse" data-te="సైబర్ దుర్వినియోగం">Cyber Abuse</option>
+                                    <option value="Other" data-en="Other" data-te="ఇతర">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="incidentLocation"><span data-en="Location" data-te="ప్రదేశం">Location</span></label>
+                                <input type="text" id="incidentLocation" placeholder="Where did this happen?" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="incidentDescription"><span data-en="Description" data-te="వివరణ">Description</span></label>
+                            <textarea id="incidentDescription" placeholder="Describe what happened..." required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="incidentDate"><span data-en="Date & Time" data-te="తేదీ & సమయం">Date & Time</span></label>
+                                <input type="datetime-local" id="incidentDate" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="incidentSeverity"><span data-en="Severity" data-te="తీవ్రత">Severity</span></label>
+                                <select id="incidentSeverity" required>
+                                    <option value="Low" data-en="Low" data-te="తక్కువ">Low</option>
+                                    <option value="Medium" selected data-en="Medium" data-te="మధ్యస్థం">Medium</option>
+                                    <option value="High" data-en="High" data-te="ఎక్కువ">High</option>
+                                    <option value="Critical" data-en="Critical" data-te="క్లిష్టమైన">Critical</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="anonymousReport" />
+                                <label for="anonymousReport"><span data-en="Report anonymously (identity will be hidden)" data-te="అనామకంగా నివేదించండి (గుర్తింపు దాచబడుతుంది)">Report anonymously (identity will be hidden)</span></label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> <span data-en="Submit Report" data-te="నివేదిక సమర్పించండి">Submit Report</span></button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab 2: Safety Reviews -->
+            <div class="tab-content" id="tab-reviews">
+                <div class="form-card">
+                    <h3><i class="fas fa-star" style="color: #FF9800;"></i> <span data-en="Add a Safety Review" data-te="భద్రతా సమీక్ష జోడించండి">Add a Safety Review</span></h3>
+                    <form id="reviewForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reviewPlace"><span data-en="Place Name" data-te="ప్రదేశం పేరు">Place Name</span></label>
+                                <input type="text" id="reviewPlace" placeholder="e.g., City Mall, College Campus" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="reviewRating"><span data-en="Safety Rating" data-te="భద్రతా రేటింగ్">Safety Rating</span></label>
+                                <select id="reviewRating" required>
+                                    <option value="5">⭐⭐⭐⭐⭐ - <span data-en="Very Safe" data-te="చాలా సురక్షితం">Very Safe</span></option>
+                                    <option value="4">⭐⭐⭐⭐ - <span data-en="Safe" data-te="సురక్షితం">Safe</span></option>
+                                    <option value="3">⭐⭐⭐ - <span data-en="Moderate" data-te="మధ్యస్థం">Moderate</span></option>
+                                    <option value="2">⭐⭐ - <span data-en="Unsafe" data-te="అసురక్షితం">Unsafe</span></option>
+                                    <option value="1">⭐ - <span data-en="Very Unsafe" data-te="చాలా అసురక్షితం">Very Unsafe</span></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reviewComment"><span data-en="Your Experience" data-te="మీ అనుభవం">Your Experience</span></label>
+                            <textarea id="reviewComment" placeholder="Share your safety experience at this place..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-plus-circle"></i> <span data-en="Add Review" data-te="సమీక్ష జోడించండి">Add Review</span></button>
+                    </form>
+                </div>
+
+                <h3 style="margin: 24px 0 16px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-comments"></i>
+                    <span data-en="Community Safety Reviews" data-te="కమ్యూనిటీ భద్రతా సమీక్షలు">Community Safety Reviews</span>
+                </h3>
+                <div class="review-grid" id="safetyReviews"></div>
+            </div>
+
+            <!-- Tab 3: My Incidents -->
+            <div class="tab-content" id="tab-incidents">
+                <h3 style="margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-list"></i>
+                    <span data-en="My Reported Incidents" data-te="నా నివేదించిన సంఘటనలు">My Reported Incidents</span>
+                </h3>
+                <div id="myIncidents" class="incident-list"></div>
+            </div>
+
+            <!-- Tab 4: My Contacts -->
+            <div class="tab-content" id="tab-contacts">
+                <div class="trusted-contacts">
+                    <h3><i class="fas fa-address-book" style="color: var(--primary);"></i> <span data-en="📞 Trusted Emergency Contacts" data-te="📞 నమ్మకమైన అత్యవసర కాంటాక్ట్లు">📞 Trusted Emergency Contacts</span></h3>
+                    <div class="contact-input-group">
+                        <input type="text" id="contactNameInput" placeholder="Name" />
+                        <input type="tel" id="contactPhoneInput" placeholder="Phone Number" />
+                        <input type="email" id="contactEmailInput" placeholder="Email (optional)" />
+                        <button class="alert-btn alert-btn-primary" onclick="addTrustedContact()">
+                            <i class="fas fa-plus"></i> <span data-en="Add Contact" data-te="కాంటాక్ట్ జోడించు">Add Contact</span>
+                        </button>
+                    </div>
+                    <div class="contact-list" id="trustedContactsList">
+                        <!-- Contacts will be added here -->
+                    </div>
+                </div>
+
+                <h3 style="margin: 24px 0 16px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-address-book"></i>
+                    <span data-en="My Emergency Contacts" data-te="నా అత్యవసర కాంటాక్ట్లు">My Emergency Contacts</span>
+                </h3>
+                <div id="myContacts" class="emergency-grid"></div>
+            </div>
+
+            <!-- Tab 5: Travel Check-in -->
+            <div class="tab-content" id="tab-checkin">
+                <div class="travel-checkin">
+                    <h3>
+                        <i class="fas fa-car" style="color: var(--primary);"></i>
+                        <span data-en="🚗 Travel Check-in - Safety Tracker" data-te="🚗 ప్రయాణ చెక్-ఇన్ - భద్రత ట్రాకర్">🚗 Travel Check-in - Safety Tracker</span>
+                    </h3>
+                    <div class="form-group">
+                        <label data-en="Destination" data-te="గమ్యస్థానం">Destination</label>
+                        <input type="text" id="destinationInput" placeholder="Enter destination..." />
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Estimated Arrival Time" data-te="అంచనా వేసిన రాక సమయం">Estimated Arrival Time</label>
+                        <input type="datetime-local" id="arrivalTimeInput" />
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Select Contacts (from your trusted contacts)" data-te="కాంటాక్ట్లను ఎంచుకోండి (మీ నమ్మకమైన కాంటాక్ట్ల నుండి)">Select Contacts (from your trusted contacts)</label>
+                        <div id="contactCheckboxes" class="contact-checkboxes">
+                            <!-- Contacts will be loaded here as checkboxes -->
+                        </div>
+                        <input type="text" id="manualContactsInput" placeholder="Or add manual: Name:Phone, Name:Phone" style="margin-top: 8px;" />
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn-primary" onclick="startTravelCheckin()" data-en="Start Journey" data-te="ప్రయాణం ప్రారంభించండి">Start Journey</button>
+                        <button class="btn-secondary" onclick="markSafe()" style="background: #4CAF50; color: white;" data-en="✅ I'm Safe" data-te="✅ నేను సురక్షితంగా ఉన్నాను">✅ I'm Safe</button>
+                    </div>
+                    <div id="checkinStatus" class="checkin-status waiting" style="margin-top: 12px;" data-en="No active journey" data-te="ప్రస్తుతం ప్రయాణం లేదు">No active journey</div>
+                    <div id="checkinTimer" class="checkin-timer" style="display: none;">⏱️ 00:00</div>
+                </div>
+
+                <!-- Alert Actions -->
+                <div class="trusted-contacts">
+                    <h3>
+                        <i class="fas fa-bell" style="color: var(--primary);"></i>
+                        <span data-en="🚨 Quick Alerts" data-te="🚨 త్వరిత హెచ్చరికలు">🚀 Quick Alerts</span>
+                    </h3>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 12px;" data-en="Send instant alerts to your trusted contacts with your location" data-te="మీ లొకేషన్తో మీ నమ్మకమైన కాంటాక్ట్లకు తక్షణ హెచ్చరికలను పంపండి">Send instant alerts to your trusted contacts with your location</p>
+                    <div class="alert-actions">
+                        <button class="alert-btn alert-btn-danger" onclick="sendAlert('emergency')">
+                            <i class="fas fa-exclamation-triangle"></i> <span data-en="🚨 Emergency Alert" data-te="🚨 అత్యవసర హెచ్చరిక">🚨 Emergency Alert</span>
+                        </button>
+                        <button class="alert-btn alert-btn-warning" onclick="sendAlert('warning')">
+                            <i class="fas fa-exclamation-circle"></i> <span data-en="⚠️ Warning Alert" data-te="⚠️ హెచ్చరిక">⚠️ Warning Alert</span>
+                        </button>
+                        <button class="alert-btn alert-btn-success" onclick="sendAlert('safe')">
+                            <i class="fas fa-check-circle"></i> <span data-en="✅ I'm Safe" data-te="✅ నేను సురక్షితంగా ఉన్నాను">✅ I'm Safe</span>
+                        </button>
+                        <button class="alert-btn alert-btn-primary" onclick="sendAlert('checkin')">
+                            <i class="fas fa-location-dot"></i> <span data-en="📍 Share Location" data-te="📍 లొకేషన్ షేర్ చేయండి">📍 Share Location</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 6: Anonymous Report -->
+            <div class="tab-content" id="tab-anonymous">
+                <div class="anon-report-container">
+                    <h3><i class="fas fa-user-secret" style="color: var(--primary);"></i> <span data-en="🕵️ Anonymous Incident Reporting" data-te="🕵️ అనామక సంఘటన నివేదిక">🕵️ Anonymous Incident Reporting</span></h3>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 12px;" data-en="Report harassment or suspicious activities without revealing your identity. Your privacy is protected." data-te="మీ గుర్తింపు బహిర్గతం చేయకుండా వేధింపులు లేదా అనుమానాస్పద కార్యకలాపాలను నివేదించండి. మీ గోప్యత రక్షించబడుతుంది.">Report harassment or suspicious activities without revealing your identity. Your privacy is protected.</p>
+                    <div class="form-group">
+                        <label data-en="Incident Type" data-te="సంఘటన రకం">Incident Type</label>
+                        <select id="anonIncidentType">
+                            <option value="Harassment" data-en="Harassment" data-te="వేధింపులు">Harassment</option>
+                            <option value="Stalking" data-en="Stalking" data-te="వెంటాడటం">Stalking</option>
+                            <option value="Theft" data-en="Theft" data-te="దొంగతనం">Theft</option>
+                            <option value="Cyber Abuse" data-en="Cyber Abuse" data-te="సైబర్ దుర్వినియోగం">Cyber Abuse</option>
+                            <option value="Domestic Violence" data-en="Domestic Violence" data-te="గృహ హింస">Domestic Violence</option>
+                            <option value="Other" data-en="Other" data-te="ఇతర">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Location" data-te="ప్రదేశం">Location</label>
+                        <input type="text" id="anonLocation" placeholder="Enter location..." />
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Description" data-te="వివరణ">Description</label>
+                        <textarea id="anonDescription" placeholder="Describe what happened..."></textarea>
+                    </div>
+                    <div class="file-upload">
+                        <label for="anonFileUpload" data-en="📎 Upload Evidence (Photos)" data-te="📎 ఆధారాలు అప్లోడ్ చేయండి (ఫోటోలు)">📎 Upload Evidence (Photos)</label>
+                        <input type="file" id="anonFileUpload" accept="image/*" multiple />
+                        <span id="fileNames" style="font-size: 13px; color: var(--text-muted);"></span>
+                    </div>
+                    <button class="btn-primary" onclick="submitAnonReport()" data-en="Submit Anonymous Report" data-te="అనామక నివేదిక సమర్పించండి">Submit Anonymous Report</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+    <script>
+        // ============================================
+        // FIREBASE CONFIG
+        // ============================================
+                       // ============================================
+        // FIREBASE CONFIG
+        // ============================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyA_ipIK6attux-E9ZfSYRWQKHV73ik9Hhg",
+            authDomain: "womens-6129e.firebaseapp.com",
+            projectId: "womens-6129e",
+            storageBucket: "womens-6129e.firebasestorage.app",
+            messagingSenderId: "310983427664",
+            appId: "1:310983427664:web:ae47cebf3fcaca0f89b355"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // ============================================
+        // EMAILJS CONFIGURATION - USE YOUR TEMPLATE ID
+        // ============================================
+        const EMAILJS_CONFIG = {
+            PUBLIC_KEY: 'pGARru8PVVCmA6jLT',
+            SERVICE_ID: 'service_ihfa0ub',  // ← Your service ID from EmailJS
+            TEMPLATE_ID: 'template_63bibqd'  // ← Your template ID from EmailJS!
+        };
+
+        emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+
+        // ============================================
+        // WHATSAPP FUNCTION
+        // ============================================
+        function sendWhatsAppMessage(phoneNumber, message) {
+            let number = phoneNumber.replace(/[^0-9+]/g, '');
+            if (!number.startsWith('+')) {
+                number = '+91' + number;
+            }
+            const whatsappUrl = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            return true;
+        }
+
+        // ============================================
+        // GLOBAL VARIABLES
+        // ============================================
+        let currentUser = null;
+        let currentLanguage = 'en';
+        let trustedContacts = [];
+        let selectedContacts = [];
+        let checkinTimer = null;
+        let checkinCountdown = 0;
+        let isTravelActive = false;
+        let checkinDocId = null;
+
+        // ============================================
+        // LANGUAGE FUNCTIONS
+        // ============================================
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-toggle button').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang));
+            });
+            document.querySelectorAll('[data-en][data-te]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`) || el.textContent;
+            });
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // ============================================
+        // SEND EMAIL TO ALL CONTACTS - THIS WORKS!
+        // ============================================
+
+        async function sendEmailToAllContacts(contacts, subject, message, location) {
+            const locationUrl = location ?
+                `https://www.google.com/maps?q=${location.lat},${location.lng}` :
+                'Location not available';
+
+            const timestamp = new Date().toLocaleString('en-US', {
+                dateStyle: 'full',
+                timeStyle: 'medium'
+            });
+
+            let successCount = 0;
+            let failCount = 0;
+            const failedContacts = [];
+
+            // Filter contacts with valid email
+            const validContacts = contacts.filter(c => 
+                c.email && c.email !== 'N/A' && c.email.includes('@') && c.email.length > 3
+            );
+
+            if (validContacts.length === 0) {
+                console.warn('No valid email contacts found');
+                return { successCount: 0, failCount: 0, failedContacts: [] };
+            }
+
+            // Send to EACH contact individually
+            for (const contact of validContacts) {
+                try {
+                    const templateParams = {
+                        to_name: contact.name || 'Contact',
+                        to_email: contact.email,  // ← THIS SENDS TO THE CONTACT!
+                        from_name: currentUser?.displayName || 'SafeHer User',
+                        user_email: currentUser?.email || 'safeher@user.com',
+                        user_phone: currentUser?.phone || 'Not provided',
+                        message: message,
+                        time: timestamp,
+                        location: locationUrl,
+                        // Extra params if your template needs them
+                        name: contact.name || 'Contact',
+                        email: contact.email,
+                        title: subject || 'SafeHer+ Alert'
+                    };
+
+                    console.log(`📧 Sending email to: ${contact.name} (${contact.email})`);
+                    
+                    const result = await emailjs.send(
+                        EMAILJS_CONFIG.SERVICE_ID,
+                        EMAILJS_CONFIG.TEMPLATE_ID,
+                        templateParams
+                    );
+                    
+                    if (result.status === 200) {
+                        successCount++;
+                        console.log(`✅ Email sent to ${contact.name} (${contact.email})`);
+                    } else {
+                        failCount++;
+                        failedContacts.push(contact.name);
+                        console.error(`❌ Failed to send email to ${contact.name}:`, result.text);
+                    }
+                } catch (error) {
+                    failCount++;
+                    failedContacts.push(contact.name);
+                    console.error(`❌ Error sending email to ${contact.name}:`, error);
+                }
+                
+                // Small delay between emails to avoid rate limiting
+                await new Promise(resolve => setTimeout(resolve, 500));
+            }
+
+            return { successCount, failCount, failedContacts };
+        }
+
+        // ============================================
+        // SEND WHATSAPP TO ALL CONTACTS
+        // ============================================
+
+        function sendWhatsAppToAllContacts(contacts, message) {
+            const validContacts = contacts.filter(c => c.phone && c.phone.length > 5);
+            let sentCount = 0;
+            
+            validContacts.forEach((contact, index) => {
+                setTimeout(() => {
+                    sendWhatsAppMessage(contact.phone, message);
+                    sentCount++;
+                    console.log(`✅ WhatsApp sent to ${contact.name}`);
+                }, index * 2000);
+            });
+            
+            return sentCount;
+        }
+
+        // ============================================
+        // TRUSTED CONTACTS FUNCTIONS
+        // ============================================
+
+        function addTrustedContact() {
+            const name = document.getElementById('contactNameInput').value.trim();
+            const phone = document.getElementById('contactPhoneInput').value.trim();
+            const email = document.getElementById('contactEmailInput').value.trim();
+
+            if (!name || !phone) {
+                showNotification('Please enter name and phone number', 'warning');
+                return;
+            }
+
+            const contact = { id: Date.now(), name, phone, email: email || 'N/A' };
+            trustedContacts.push(contact);
+            renderTrustedContacts();
+            loadContactCheckboxes();
+
+            document.getElementById('contactNameInput').value = '';
+            document.getElementById('contactPhoneInput').value = '';
+            document.getElementById('contactEmailInput').value = '';
+
+            if (currentUser) {
+                db.collection('trustedContacts').doc(currentUser.uid).set({
+                    contacts: trustedContacts,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            }
+
+            showNotification('Contact added successfully!', 'success');
+        }
+
+        function removeTrustedContact(id) {
+            trustedContacts = trustedContacts.filter(c => c.id !== id);
+            renderTrustedContacts();
+            loadContactCheckboxes();
+
+            if (currentUser) {
+                db.collection('trustedContacts').doc(currentUser.uid).set({
+                    contacts: trustedContacts,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            }
+        }
+
+        function renderTrustedContacts() {
+            const container = document.getElementById('trustedContactsList');
+            if (trustedContacts.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding:20px; color: var(--text-muted); width:100%;">
+                        <i class="fas fa-address-book" style="font-size: 32px; opacity: 0.5;"></i>
+                        <p style="margin-top: 8px;">${currentLanguage === 'te' ? 'ఇంకా కాంటాక్ట్లు లేవు' : 'No contacts added yet'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = trustedContacts.map(contact => `
+                <div class="contact-chip">
+                    <i class="fas fa-user-circle" style="color: var(--primary);"></i>
+                    <span><strong>${contact.name}</strong> (${contact.phone})</span>
+                    ${contact.email && contact.email !== 'N/A' ? `<span style="font-size: 11px; color: var(--text-muted);">📧 ${contact.email}</span>` : ''}
+                    <span class="remove-contact" onclick="removeTrustedContact(${contact.id})">
+                        <i class="fas fa-times-circle"></i>
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function loadContactCheckboxes() {
+            const container = document.getElementById('contactCheckboxes');
+            if (!container) return;
+
+            if (trustedContacts.length === 0) {
+                container.innerHTML = `
+                    <p style="color: var(--text-muted); font-size: 14px;">No contacts added yet. Add contacts in the "My Contacts" tab.</p>
+                `;
+                return;
+            }
+
+            container.innerHTML = trustedContacts.map(contact => `
+                <label class="contact-checkbox-item">
+                    <input type="checkbox" class="contact-checkbox" value="${contact.id}" 
+                           data-name="${contact.name}" data-phone="${contact.phone}" data-email="${contact.email || ''}" />
+                    <span class="contact-name">${contact.name}</span>
+                    <span class="contact-phone">(${contact.phone})</span>
+                </label>
+            `).join('');
+        }
+
+        function getSelectedContacts() {
+            const checkboxes = document.querySelectorAll('.contact-checkbox:checked');
+            const selected = [];
+            checkboxes.forEach(cb => {
+                selected.push({
+                    id: parseInt(cb.value),
+                    name: cb.dataset.name,
+                    phone: cb.dataset.phone,
+                    email: cb.dataset.email || ''
+                });
+            });
+            return selected;
+        }
+
+        // ============================================
+        // SOS FUNCTION - Sends to ALL Contacts
+        // ============================================
+
+        function triggerSOS() {
+            if (!currentUser) {
+                showNotification('Please login first', 'error');
+                return;
+            }
+
+            if (trustedContacts.length === 0) {
+                showNotification('Please add trusted contacts first', 'warning');
+                return;
+            }
+
+            if (confirm('⚠️ SOS Alert! Your emergency contacts will be notified via WhatsApp and Email. Continue?')) {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            const location = {
+                                lat: position.coords.latitude,
+                                lng: position.coords.longitude
+                            };
+                            sendSOSWithAllContacts(location);
+                        },
+                        () => {
+                            sendSOSWithAllContacts(null);
+                        }
+                    );
+                } else {
+                    sendSOSWithAllContacts(null);
+                }
+            }
+        }
+
+        async function sendSOSWithAllContacts(location) {
+            const locationText = location ?
+                `📍 Location: https://www.google.com/maps?q=${location.lat},${location.lng}` :
+                '📍 Location: Could not retrieve location';
+
+            const timestamp = new Date().toLocaleString('en-US', {
+                dateStyle: 'full',
+                timeStyle: 'medium'
+            });
+
+            const message = `🚨 SOS EMERGENCY ALERT!\n\n` +
+                `⚠️ ${currentUser.displayName || 'User'} needs immediate help!\n` +
+                `⏰ Time: ${timestamp}\n` +
+                `${locationText}\n\n` +
+                `Please contact immediately!`;
+
+            // Save to Firebase
+            const alertData = {
+                userId: currentUser.uid,
+                userEmail: currentUser.email,
+                displayName: currentUser.displayName || 'User',
+                location: location,
+                locationText: locationText,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                type: 'SOS',
+                status: 'active',
+                contacts: trustedContacts,
+                message: message
+            };
+
+            try {
+                await db.collection('sosAlerts').add(alertData);
+
+                // Send WhatsApp to all contacts with phone numbers
+                const whatsappSent = sendWhatsAppToAllContacts(trustedContacts, message);
+
+                // Send Emails to ALL contacts with email addresses
+                const emailResult = await sendEmailToAllContacts(
+                    trustedContacts, 
+                    '🚨 SOS Emergency Alert!', 
+                    message, 
+                    location
+                );
+
+                // Show notification summary
+                setTimeout(() => {
+                    let notificationMsg = '';
+                    if (whatsappSent > 0) notificationMsg += `📱 WhatsApp sent to ${whatsappSent} contacts. `;
+                    if (emailResult.successCount > 0) notificationMsg += `📧 Emails sent to ${emailResult.successCount} contacts. `;
+                    if (emailResult.failCount > 0) notificationMsg += `⚠️ ${emailResult.failCount} emails failed. `;
+                    
+                    if (!whatsappSent && emailResult.successCount === 0) {
+                        notificationMsg = '⚠️ No valid contact information found.';
+                    }
+
+                    showNotification(notificationMsg || 'SOS Alert sent!', 'success');
+                }, 3000);
+
+                // Offer to call emergency services
+                setTimeout(() => {
+                    if (confirm('Would you like to call emergency services (100)?')) {
+                        window.location.href = 'tel:100';
+                    }
+                }, 5000);
+
+            } catch (error) {
+                showNotification('Error sending SOS: ' + error.message, 'error');
+            }
+        }
+
+        function callNumber(number) {
+            if (number && number.length > 0) {
+                window.location.href = `tel:${number}`;
+            } else {
+                showNotification('Invalid phone number', 'error');
+            }
+        }
+
+        // ============================================
+        // TRAVEL CHECK-IN FUNCTIONS
+        // ============================================
+
+        function startTravelCheckin() {
+            const destination = document.getElementById('destinationInput').value;
+            const arrivalTime = document.getElementById('arrivalTimeInput').value;
+            const manualInput = document.getElementById('manualContactsInput').value;
+
+            if (!destination || !arrivalTime) {
+                showNotification('Please fill destination and arrival time', 'warning');
+                return;
+            }
+
+            selectedContacts = getSelectedContacts();
+
+            if (manualInput) {
+                const manualContacts = manualInput.split(',').map(c => {
+                    const parts = c.trim().split(':');
+                    return { name: parts[0]?.trim() || 'Contact', phone: parts[1]?.trim() || '' };
+                }).filter(c => c.phone);
+                selectedContacts = [...selectedContacts, ...manualContacts];
+            }
+
+            if (selectedContacts.length === 0 && trustedContacts.length > 0) {
+                selectedContacts = trustedContacts.map(c => ({
+                    id: c.id,
+                    name: c.name,
+                    phone: c.phone,
+                    email: c.email || ''
+                }));
+            }
+
+            if (selectedContacts.length === 0) {
+                showNotification('Please select or add at least one contact', 'warning');
+                return;
+            }
+
+            isTravelActive = true;
+
+            const arrivalDate = new Date(arrivalTime);
+            const now = new Date();
+            const diffSeconds = Math.floor((arrivalDate - now) / 1000);
+
+            if (diffSeconds <= 0) {
+                showNotification('Arrival time must be in the future', 'error');
+                return;
+            }
+
+            checkinCountdown = diffSeconds;
+
+            const travelData = {
+                userId: currentUser.uid,
+                destination: destination,
+                arrivalTime: arrivalTime,
+                contacts: selectedContacts,
+                status: 'active',
+                startTime: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            db.collection('travelCheckins').add(travelData)
+                .then((docRef) => {
+                    checkinDocId = docRef.id;
+                    startCheckinTimer(diffSeconds);
+                    showNotification('✅ Journey started! Check-in timer is active.', 'success');
+                    document.getElementById('checkinStatus').className = 'checkin-status waiting';
+                    updateCheckinStatus('⏳ Journey in progress... Waiting for check-in', 'waiting');
+                    document.getElementById('checkinTimer').style.display = 'block';
+
+                    const msg = `🚗 Journey Started!\n\n${currentUser.displayName || 'User'} is traveling to ${destination}.\nExpected arrival: ${arrivalTime}\n\nWill check-in upon arrival.`;
+                    selectedContacts.forEach(contact => {
+                        if (contact.phone) {
+                            setTimeout(() => {
+                                sendWhatsAppMessage(contact.phone, msg);
+                            }, 500);
+                        }
+                    });
+                })
+                .catch((error) => {
+                    showNotification('Error starting journey: ' + error.message, 'error');
+                });
+        }
+
+        function startCheckinTimer(seconds) {
+            if (checkinTimer) clearInterval(checkinTimer);
+
+            checkinTimer = setInterval(() => {
+                checkinCountdown--;
+                const minutes = Math.floor(checkinCountdown / 60);
+                const secs = checkinCountdown % 60;
+                document.getElementById('checkinTimer').textContent = `⏱️ ${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+                if (checkinCountdown === 300) {
+                    showNotification('⏰ 5 minutes remaining! Please check-in.', 'warning');
+                    sendReminderToContacts();
+                }
+
+                if (checkinCountdown === 60) {
+                    showNotification('⏰ 1 minute remaining! Please check-in NOW!', 'warning');
+                }
+
+                if (checkinCountdown <= 0) {
+                    clearInterval(checkinTimer);
+                    handleMissedCheckin();
+                }
+            }, 1000);
+        }
+
+        function sendReminderToContacts() {
+            const msg = `⏰ Reminder: ${currentUser.displayName || 'User'} is traveling and needs to check-in! Please contact them.`;
+            db.collection('travelCheckins').doc(checkinDocId).get().then((doc) => {
+                if (doc.exists) {
+                    const data = doc.data();
+                    const contacts = data.contacts || [];
+                    contacts.forEach(contact => {
+                        if (contact.phone) {
+                            sendWhatsAppMessage(contact.phone, msg);
+                        }
+                    });
+                }
+            });
+        }
+
+        function markSafe() {
+            if (!isTravelActive) {
+                showNotification('No active journey. Start a journey first.', 'warning');
+                return;
+            }
+
+            clearInterval(checkinTimer);
+            isTravelActive = false;
+            document.getElementById('checkinTimer').style.display = 'none';
+            document.getElementById('checkinStatus').className = 'checkin-status safe';
+            updateCheckinStatus('✅ You\'ve marked yourself safe!', 'safe');
+            showNotification('✅ You\'re safe! Your contacts have been notified.', 'success');
+
+            db.collection('travelCheckins').doc(checkinDocId).get().then((doc) => {
+                if (doc.exists) {
+                    const data = doc.data();
+                    const contacts = data.contacts || [];
+                    const msg = `✅ ${currentUser.displayName || 'User'} has safely reached their destination!`;
+                    
+                    contacts.forEach(contact => {
+                        if (contact.phone) {
+                            sendWhatsAppMessage(contact.phone, msg);
+                        }
+                    });
+                    
+                    sendEmailToAllContacts(contacts, '✅ Safe Arrival', msg, null);
+                }
+            });
+
+            if (checkinDocId) {
+                db.collection('travelCheckins').doc(checkinDocId).update({
+                    status: 'safe',
+                    checkedInAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            }
+        }
+
+        function handleMissedCheckin() {
+            isTravelActive = false;
+            document.getElementById('checkinStatus').className = 'checkin-status missed';
+            updateCheckinStatus('⚠️ MISSED CHECK-IN! Emergency contacts notified.', 'missed');
+            document.getElementById('checkinTimer').style.display = 'none';
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const location = {
+                            lat: position.coords.latitude,
+                            lng: position.coords.longitude
+                        };
+                        sendMissedCheckinAlert(location);
+                    },
+                    () => {
+                        sendMissedCheckinAlert(null);
+                    }
+                );
+            } else {
+                sendMissedCheckinAlert(null);
+            }
+        }
+
+        function sendMissedCheckinAlert(location) {
+            const locationText = location ?
+                `📍 Last known location: https://www.google.com/maps?q=${location.lat},${location.lng}` :
+                '📍 Location: Could not retrieve';
+
+            const timestamp = new Date().toLocaleString('en-US', {
+                dateStyle: 'full',
+                timeStyle: 'medium'
+            });
+
+            const message = `⚠️ CHECK-IN MISSED!\n\n` +
+                `${currentUser.displayName || 'User'} has missed their scheduled check-in.\n` +
+                `⏰ Time: ${timestamp}\n` +
+                `${locationText}\n\n` +
+                `Please contact them immediately!`;
+
+            db.collection('travelCheckins').doc(checkinDocId).get().then((doc) => {
+                if (doc.exists) {
+                    const data = doc.data();
+                    const contacts = data.contacts || [];
+                    
+                    contacts.forEach(contact => {
+                        if (contact.phone) {
+                            sendWhatsAppMessage(contact.phone, message);
+                        }
+                    });
+                    
+                    sendEmailToAllContacts(contacts, '⚠️ MISSED CHECK-IN!', message, location);
+                }
+            });
+
+            if (checkinDocId) {
+                db.collection('travelCheckins').doc(checkinDocId).update({
+                    status: 'missed',
+                    missedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    lastLocation: location || null
+                });
+            }
+
+            if (location) {
+                sendSOSWithAllContacts(location);
+            }
+
+            showNotification('⚠️ CHECK-IN MISSED! Emergency contacts have been notified.', 'error');
+        }
+
+        function updateCheckinStatus(message, type) {
+            const statusEl = document.getElementById('checkinStatus');
+            statusEl.textContent = message;
+            statusEl.className = `checkin-status ${type}`;
+        }
+
+        // ============================================
+        // ALERT FUNCTIONS - Sends to ALL Contacts
+        // ============================================
+
+        function sendAlert(type) {
+            if (!currentUser) {
+                showNotification('Please login first', 'error');
+                return;
+            }
+
+            if (trustedContacts.length === 0) {
+                showNotification('Please add trusted contacts first', 'warning');
+                return;
+            }
+
+            const alertMessages = {
+                'emergency': '🚨 EMERGENCY ALERT! Immediate help needed!',
+                'warning': '⚠️ Warning: Please be careful',
+                'safe': '✅ I\'m safe! Don\'t worry.',
+                'checkin': '📍 My location is here'
+            };
+
+            if (type === 'checkin' || type === 'emergency') {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            const location = {
+                                lat: position.coords.latitude,
+                                lng: position.coords.longitude
+                            };
+                            sendAlertWithLocationAllContacts(type, alertMessages[type], location);
+                        },
+                        () => {
+                            sendAlertWithLocationAllContacts(type, alertMessages[type], null);
+                        }
+                    );
+                } else {
+                    sendAlertWithLocationAllContacts(type, alertMessages[type], null);
+                }
+            } else {
+                sendAlertWithLocationAllContacts(type, alertMessages[type], null);
+            }
+        }
+
+        async function sendAlertWithLocationAllContacts(type, message, location) {
+            let locationText = '';
+            if (location) {
+                locationText = `📍 Location: https://www.google.com/maps?q=${location.lat},${location.lng}`;
+            } else if (type === 'checkin' || type === 'emergency') {
+                locationText = '📍 Location: Could not retrieve location';
+            }
+
+            const fullMessage = `${message}\n${locationText}\n\n⏰ ${new Date().toLocaleString()}`;
+
+            const alertData = {
+                userId: currentUser.uid,
+                userEmail: currentUser.email,
+                displayName: currentUser.displayName || 'User',
+                type: type,
+                message: fullMessage,
+                location: location,
+                locationText: locationText,
+                contacts: trustedContacts,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                status: 'sent'
+            };
+
+            try {
+                await db.collection('communityAlerts').add(alertData);
+
+                const whatsappSent = sendWhatsAppToAllContacts(trustedContacts, fullMessage);
+                const emailResult = await sendEmailToAllContacts(
+                    trustedContacts,
+                    `📢 ${type.toUpperCase()} Alert`,
+                    fullMessage,
+                    location
+                );
+
+                setTimeout(() => {
+                    let notificationMsg = '';
+                    if (whatsappSent > 0) notificationMsg += `📱 WhatsApp sent to ${whatsappSent} contacts. `;
+                    if (emailResult.successCount > 0) notificationMsg += `📧 Emails sent to ${emailResult.successCount} contacts. `;
+                    if (emailResult.failCount > 0) notificationMsg += `⚠️ ${emailResult.failCount} emails failed. `;
+                    
+                    if (!whatsappSent && emailResult.successCount === 0) {
+                        notificationMsg = '⚠️ No valid contact information found.';
+                    }
+
+                    showNotification(notificationMsg || `${type.toUpperCase()} Alert sent!`, 'success');
+                }, 3000);
+
+            } catch (error) {
+                showNotification('Error sending alert: ' + error.message, 'error');
+            }
+        }
+
+        // ============================================
+        // ANONYMOUS REPORT FUNCTION
+        // ============================================
+
+        function submitAnonReport() {
+            const type = document.getElementById('anonIncidentType').value;
+            const location = document.getElementById('anonLocation').value;
+            const description = document.getElementById('anonDescription').value;
+            const files = document.getElementById('anonFileUpload').files;
+
+            if (!description) {
+                showNotification('Please enter a description', 'warning');
+                return;
+            }
+
+            const anonId = 'anon_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
+
+            const reportData = {
+                anonymousId: anonId,
+                type: type,
+                location: location || 'Unknown',
+                description: description,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                hasImages: files.length > 0,
+                status: 'reported'
+            };
+
+            db.collection('anonymousReports').add(reportData)
+                .then((docRef) => {
+                    if (files.length > 0) {
+                        const storageRef = firebase.storage().ref();
+                        const uploadPromises = [];
+                        for (let i = 0; i < files.length; i++) {
+                            const fileRef = storageRef.child(`anonymous_reports/${docRef.id}/${files[i].name}`);
+                            uploadPromises.push(fileRef.put(files[i]));
+                        }
+                        return Promise.all(uploadPromises);
+                    }
+                    return Promise.resolve();
+                })
+                .then(() => {
+                    showNotification('✅ Anonymous report submitted successfully! Your identity is protected.', 'success');
+                    document.getElementById('anonDescription').value = '';
+                    document.getElementById('anonLocation').value = '';
+                    document.getElementById('anonFileUpload').value = '';
+                    document.getElementById('fileNames').textContent = '';
+                })
+                .catch((error) => {
+                    showNotification('Error submitting report: ' + error.message, 'error');
+                });
+        }
+
+        document.getElementById('anonFileUpload').addEventListener('change', function(e) {
+            const files = e.target.files;
+            const names = Array.from(files).map(f => f.name).join(', ');
+            document.getElementById('fileNames').textContent = names || '';
+        });
+
+        // ============================================
+        // REPORT FUNCTIONS
+        // ============================================
+
+        function reportIncident(data) {
+            db.collection('incidents').add({
+                ...data,
+                userId: currentUser.uid,
+                userEmail: currentUser.email,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                status: 'Pending'
+            }).then(() => {
+                showNotification('Incident reported successfully!', 'success');
+                document.getElementById('incidentForm').reset();
+                loadMyIncidents();
+            }).catch((error) => {
+                showNotification(error.message, 'error');
+            });
+        }
+
+        function loadMyIncidents() {
+            db.collection('incidents')
+                .where('userId', '==', currentUser.uid)
+                .orderBy('timestamp', 'desc')
+                .get()
+                .then((snapshot) => {
+                    const container = document.getElementById('myIncidents');
+                    if (snapshot.empty) {
+                        container.innerHTML =
+                            `<div style="text-align:center; padding:40px; color: var(--text-muted);"><i class="fas fa-inbox" style="font-size: 48px; margin-bottom: 12px; opacity: 0.5;"></i><p>No incidents reported yet.</p></div>`;
+                        return;
+                    }
+                    container.innerHTML = '';
+                    snapshot.forEach((doc) => {
+                        const incident = doc.data();
+                        const item = document.createElement('div');
+                        item.className = 'incident-item';
+                        item.innerHTML = `
+                            <div class="info">
+                                <h4>${incident.type || 'Incident'}</h4>
+                                <p><i class="fas fa-map-marker-alt"></i> ${incident.location || 'Unknown'}</p>
+                                <p><i class="fas fa-calendar"></i> ${incident.date || 'N/A'}</p>
+                            </div>
+                            <span class="status ${incident.status.toLowerCase()}">${incident.status || 'Pending'}</span>
+                        `;
+                        container.appendChild(item);
+                    });
+                });
+        }
+
+        function addSafetyReview(data) {
+            db.collection('safetyReviews').add({
+                ...data,
+                userId: currentUser.uid,
+                userEmail: currentUser.email,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+                showNotification('Review added successfully!', 'success');
+                document.getElementById('reviewForm').reset();
+                loadSafetyReviews();
+            }).catch((error) => {
+                showNotification(error.message, 'error');
+            });
+        }
+
+        function loadSafetyReviews() {
+            db.collection('safetyReviews')
+                .orderBy('timestamp', 'desc')
+                .get()
+                .then((snapshot) => {
+                    const container = document.getElementById('safetyReviews');
+                    if (snapshot.empty) {
+                        container.innerHTML =
+                            `<div style="text-align:center; padding:40px; color: var(--text-muted); grid-column: 1/-1;"><i class="fas fa-comments" style="font-size: 48px; margin-bottom: 12px; opacity: 0.5;"></i><p>No reviews yet. Be the first to share!</p></div>`;
+                        return;
+                    }
+                    container.innerHTML = '';
+                    snapshot.forEach((doc) => {
+                        const review = doc.data();
+                        const stars = '⭐'.repeat(review.rating || 3);
+                        const badgeClass = review.rating >= 4 ? 'badge-safe' : review.rating >= 3 ?
+                            'badge-moderate' : 'badge-unsafe';
+                        const badgeText = review.rating >= 4 ? 'Safe' : review.rating >= 3 ? 'Moderate' :
+                            'Unsafe';
+                        container.innerHTML += `
+                            <div class="review-card">
+                                <div class="place">📍 ${review.place || 'Unknown'}</div>
+                                <div class="stars">${stars}</div>
+                                <div class="meta"><span class="${badgeClass}">${badgeText}</span><span>by ${review.displayName || 'Anonymous'}</span></div>
+                                <div class="comment">${review.comment || ''}</div>
+                            </div>
+                        `;
+                    });
+                });
+        }
+
+        function loadEmergencyContacts() {
+            db.collection('emergencyContacts')
+                .where('userId', '==', currentUser.uid)
+                .get()
+                .then((snapshot) => {
+                    const container = document.getElementById('myContacts');
+                    let contactsHtml = '';
+                    snapshot.forEach((doc) => {
+                        const contact = doc.data();
+                        if (!trustedContacts.find(c => c.phone === contact.phone)) {
+                            trustedContacts.push({
+                                name: contact.name,
+                                phone: contact.phone,
+                                email: contact.email || ''
+                            });
+                        }
+                        contactsHtml += `
+                            <div class="emergency-card">
+                                <div class="icon"><i class="fas fa-user-circle"></i></div>
+                                <h4>${contact.name || 'Contact'}</h4>
+                                <p>${contact.relation || 'Emergency'}</p>
+                                <div class="phone">${contact.phone || 'N/A'}</div>
+                                <button class="call-btn" onclick="callNumber('${contact.phone}')"><i class="fas fa-phone"></i> Call</button>
+                            </div>
+                        `;
+                    });
+                    container.innerHTML = contactsHtml ||
+                        `<div style="text-align:center; padding:40px; color: var(--text-muted); grid-column: 1/-1;"><i class="fas fa-address-book" style="font-size: 48px; margin-bottom: 12px; opacity: 0.5;"></i><p>No emergency contacts added yet.</p></div>`;
+
+                    renderTrustedContacts();
+                    loadContactCheckboxes();
+                });
+        }
+
+        // ============================================
+        // UI HELPER FUNCTIONS
+        // ============================================
+
+        function showNotification(message, type = 'success') {
+            const colors = {
+                success: '#4CAF50',
+                error: '#F44336',
+                warning: '#FF9800',
+                info: '#2196F3'
+            };
+
+            const existing = document.querySelectorAll('.custom-notification');
+            existing.forEach(el => el.remove());
+
+            const notification = document.createElement('div');
+            notification.className = 'custom-notification';
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                border-left: 4px solid ${colors[type] || colors.success};
+                z-index: 9999;
+                font-family: 'Poppins', sans-serif;
+                animation: slideIn 0.5s ease;
+                max-width: 350px;
+            `;
+            notification.innerHTML = `
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}" 
+                       style="color:${colors[type] || colors.success}; font-size:20px;"></i>
+                    <span style="color:#1E293B; font-weight:500;">${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease forwards';
+                setTimeout(() => {
+                    notification.remove();
+                }, 500);
+            }, 5000);
+        }
+
+        function logoutUser() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            }).catch((error) => {
+                showNotification(error.message, 'error');
+            });
+        }
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(`tab-${this.dataset.tab}`).classList.add('active');
+            });
+        });
+
+        // Form submissions
+        document.getElementById('incidentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            reportIncident({
+                type: document.getElementById('incidentType').value,
+                location: document.getElementById('incidentLocation').value,
+                description: document.getElementById('incidentDescription').value,
+                date: document.getElementById('incidentDate').value,
+                severity: document.getElementById('incidentSeverity').value,
+                anonymous: document.getElementById('anonymousReport').checked,
+                displayName: currentUser?.displayName || 'User'
+            });
+        });
+
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            addSafetyReview({
+                place: document.getElementById('reviewPlace').value,
+                rating: parseInt(document.getElementById('reviewRating').value),
+                comment: document.getElementById('reviewComment').value,
+                displayName: currentUser?.displayName || 'Anonymous'
+            });
+        });
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ============================================
+        // AUTH STATE LISTENER
+        // ============================================
+
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                document.getElementById('userBadgeName').textContent = user.displayName || user.email.split('@')[0];
+
+                const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+                setLanguage(savedLang);
+
+                db.collection('trustedContacts').doc(user.uid).get()
+                    .then((doc) => {
+                        if (doc.exists) {
+                            trustedContacts = doc.data().contacts || [];
+                            renderTrustedContacts();
+                            loadContactCheckboxes();
+                        }
+                    });
+
+                loadMyIncidents();
+                loadSafetyReviews();
+                loadEmergencyContacts();
+                console.log('✅ User logged in:', user.email);
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        console.log('✅ Safety page initialized successfully!');
+    </script>
+        <!-- ========================================== -->
+    <!-- SIDEBAR TOGGLE FOR MOBILE -->
+    <!-- ========================================== -->
+    <script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('mainSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) sidebar.classList.toggle('open');
+        if (overlay) overlay.classList.toggle('active');
+    }
+
+    function closeSidebar() {
+        const sidebar = document.getElementById('mainSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) sidebar.classList.remove('open');
+        if (overlay) overlay.classList.remove('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const overlay = document.getElementById('sidebarOverlay');
+        if (overlay) {
+            overlay.addEventListener('click', closeSidebar);
+        }
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) closeSidebar();
+        });
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) closeSidebar();
+            });
+        });
+    });
+    </script>
+</body>
+</html>

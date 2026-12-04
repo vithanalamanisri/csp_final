@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeHer+ · ప్రొఫైల్</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        /* ============================================
+           GLOBAL DARK MODE STYLES - Applied to all pages
+           ============================================ */
+        body.dark-mode {
+            --bg: #0f0e1a;
+            --card-bg: #1a1735;
+            --text: #e8e6f0;
+            --text-muted: #a8a6b8;
+            --border: #2d2a4a;
+            --shadow: 0 4px 16px rgba(0,0,0,0.6);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.8);
+            --primary-bg: rgba(233, 30, 99, 0.15);
+        }
+
+        body.dark-mode .sidebar {
+            background: #1a1735;
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .sidebar-brand {
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .sidebar-nav a {
+            color: #a8a6b8;
+        }
+
+        body.dark-mode .sidebar-nav a:hover,
+        body.dark-mode .sidebar-nav a.active {
+            color: #E91E63;
+            background: rgba(233, 30, 99, 0.15);
+        }
+
+        body.dark-mode .topbar {
+            background: #1a1735;
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .topbar h1 {
+            color: #e8e6f0;
+        }
+
+        body.dark-mode .user-badge {
+            color: #e8e6f0;
+        }
+
+        body.dark-mode .btn-logout {
+            background: linear-gradient(135deg, #E91E63, #C2185B);
+        }
+
+        body.dark-mode .profile-header {
+            background: #1a1735;
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .profile-info h2 {
+            color: #e8e6f0;
+        }
+
+        body.dark-mode .profile-info .email {
+            color: #a8a6b8;
+        }
+
+        body.dark-mode .profile-info .bio {
+            color: #c8c6d8;
+        }
+
+        body.dark-mode .profile-info .member-since {
+            color: #a8a6b8;
+        }
+
+        body.dark-mode .profile-stat .number {
+            color: #E91E63;
+        }
+
+        body.dark-mode .profile-stat .label {
+            color: #a8a6b8;
+        }
+
+        body.dark-mode .settings-card {
+            background: #1a1735;
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .settings-card h4 {
+            color: #e8e6f0;
+        }
+
+        body.dark-mode .settings-card .form-group label {
+            color: #c8c6d8;
+        }
+
+        body.dark-mode .settings-card .form-group input,
+        body.dark-mode .settings-card .form-group textarea {
+            background: #0f0e1a;
+            color: #e8e6f0;
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .settings-card .form-group input:focus,
+        body.dark-mode .settings-card .form-group textarea:focus {
+            border-color: #E91E63;
+        }
+
+        body.dark-mode .toggle-label {
+            color: #e8e6f0;
+        }
+
+        body.dark-mode .toggle-description {
+            color: #a8a6b8;
+        }
+
+        body.dark-mode .toggle-switch {
+            background: #444;
+        }
+
+        body.dark-mode .toggle-switch.active {
+            background: #E91E63;
+        }
+
+        body.dark-mode .achievement-card {
+            background: #1a1735;
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .achievement-card h5 {
+            color: #e8e6f0;
+        }
+
+        body.dark-mode .achievement-card p {
+            color: #a8a6b8;
+        }
+
+        body.dark-mode .badge-locked {
+            background: #2d2a4a;
+            color: #a8a6b8;
+        }
+
+        body.dark-mode .profile-tab {
+            color: #a8a6b8;
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .profile-tab:hover {
+            color: #E91E63;
+            border-color: #E91E63;
+            background: rgba(233, 30, 99, 0.1);
+        }
+
+        body.dark-mode .profile-tab.active {
+            background: linear-gradient(135deg, #E91E63, #C2185B);
+            color: white;
+            border-color: #E91E63;
+        }
+
+        body.dark-mode .danger-zone {
+            border-color: #5c1a1a;
+            background: rgba(198, 40, 40, 0.1);
+        }
+
+        body.dark-mode .danger-zone h4 {
+            color: #ef5350;
+        }
+
+        body.dark-mode .btn-secondary {
+            background: #2d2a4a;
+            color: #e8e6f0;
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .btn-secondary:hover {
+            border-color: #E91E63;
+            color: #E91E63;
+            background: rgba(233, 30, 99, 0.1);
+        }
+
+        body.dark-mode .custom-notification {
+            background: #1a1735;
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .custom-notification span {
+            color: #e8e6f0;
+        }
+
+        body.dark-mode .verification-status.verified {
+            background: rgba(46, 125, 50, 0.2);
+            color: #66bb6a;
+        }
+
+        body.dark-mode .verification-status.unverified {
+            background: rgba(230, 81, 0, 0.2);
+            color: #ffa726;
+        }
+
+        body.dark-mode .toggle-group {
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .lang-toggle button {
+            color: #a8a6b8;
+            border-color: #2d2a4a;
+        }
+
+        body.dark-mode .lang-toggle button:hover {
+            color: #E91E63;
+            border-color: #E91E63;
+        }
+
+        body.dark-mode .lang-toggle button.active {
+            background: linear-gradient(135deg, #E91E63, #C2185B);
+            color: white;
+            border-color: #E91E63;
+        }
+
+        /* ============================================
+           PROFILE PAGE SPECIFIC STYLES
+           ============================================ */
+        .profile-header {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 32px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 32px;
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: 700;
+            flex-shrink: 0;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(233, 30, 99, 0.3);
+        }
+
+        .profile-avatar .avatar-upload {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 36px;
+            height: 36px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-muted);
+        }
+
+        .profile-avatar .avatar-upload:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-info h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .profile-info .email {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .profile-info .bio {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 400px;
+        }
+
+        .profile-info .member-since {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .profile-stat .number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .profile-stat .label {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .lang-toggle button {
+            padding: 6px 16px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+
+        .lang-toggle button.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .lang-toggle button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .lang-toggle button.active:hover {
+            color: white;
+        }
+
+        .profile-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .profile-tab {
+            padding: 10px 24px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            white-space: nowrap;
+        }
+
+        .profile-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .profile-tab.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .settings-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+        }
+
+        .settings-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .settings-card .form-group {
+            margin-bottom: 16px;
+        }
+
+        .settings-card .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .settings-card .form-group input,
+        .settings-card .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            transition: var(--transition);
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .settings-card .form-group input:focus,
+        .settings-card .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.1);
+        }
+
+        .settings-card .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .settings-card .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .btn-primary-small {
+            padding: 10px 24px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        .btn-secondary {
+            padding: 10px 24px;
+            background: var(--bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toggle-group:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 48px;
+            height: 26px;
+            background: #ccc;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch.active {
+            background: var(--primary);
+        }
+
+        .toggle-switch .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .toggle-switch.active .toggle-slider {
+            left: 25px;
+        }
+
+        .toggle-label {
+            font-size: 14px;
+            color: var(--text);
+            font-weight: 500;
+            min-width: 120px;
+        }
+
+        .toggle-description {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-left: auto;
+        }
+
+        /* Achievements Grid - Many achievements */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+        }
+
+        .achievement-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 20px 16px;
+            text-align: center;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .achievement-card .icon {
+            font-size: 44px;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .achievement-card .icon.locked {
+            filter: grayscale(1);
+            opacity: 0.4;
+        }
+
+        .achievement-card .icon.unlocked {
+            animation: pulseIcon 2s infinite;
+        }
+
+        @keyframes pulseIcon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .achievement-card .icon .lock-overlay {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 16px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            padding: 2px;
+        }
+
+        .achievement-card h5 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin: 4px 0;
+        }
+
+        .achievement-card p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 4px 0 8px;
+            line-height: 1.4;
+        }
+
+        .achievement-card .badge {
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 40px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-unlocked {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .badge-locked {
+            background: #F5F5F5;
+            color: #9E9E9E;
+        }
+
+        .achievement-card .progress-ring {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 4px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .achievement-card .progress-ring .ring-fill {
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-top-color: var(--primary);
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .achievement-card .progress-ring .ring-fill.partial {
+            border-top-color: #FF9800;
+            border-right-color: #FF9800;
+        }
+
+        .danger-zone {
+            border: 2px solid #FFEBEE;
+            background: #FFF5F7;
+        }
+
+        .danger-zone h4 {
+            color: #C62828;
+        }
+
+        .btn-danger {
+            padding: 10px 24px;
+            background: #F44336;
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-danger:hover {
+            background: #C62828;
+            transform: scale(1.02);
+        }
+
+        .verification-status {
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .verification-status.verified {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .verification-status.unverified {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        /* Achievement Categories */
+        .achievement-category {
+            margin-bottom: 24px;
+        }
+
+        .achievement-category h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .achievement-category .count {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 24px;
+            }
+
+            .profile-stats {
+                justify-content: center;
+            }
+
+            .profile-info .bio {
+                max-width: 100%;
+            }
+
+            .settings-card .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-tabs {
+                flex-wrap: nowrap;
+                gap: 4px;
+            }
+
+            .profile-tab {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .toggle-description {
+                display: none;
+            }
+
+            .achievements-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+            }
+
+            .profile-stats {
+                gap: 16px;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <!-- Sidebar -->
+        <aside class="sidebar" id="mainSidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>SafeHer+</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">
+                    <i class="fas fa-th-large"></i>
+                    <span data-en="Dashboard" data-te="డాష్బోర్డ్">Dashboard</span>
+                </a>
+                <a href="safety.html">
+                    <i class="fas fa-shield-virus"></i>
+                    <span data-en="Safety" data-te="భద్రత">Safety</span>
+                </a>
+                <a href="learning.html">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span data-en="Learning" data-te="నేర్చుకోవడం">Learning</span>
+                </a>
+                <a href="community.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Community" data-te="కమ్యూనిటీ">Community</span>
+                </a>
+                <a href="rights.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Rights" data-te="హక్కులు">Rights</span>
+                </a>
+                <a href="digital_identity.html">
+                    <i class="fas fa-fingerprint"></i>
+                    <span data-en="Digital Identity" data-te="డిజిటల్ గుర్తింపు">Digital Identity</span>
+                </a>
+                <a href="financial_freedom.html">
+                    <i class="fas fa-coins"></i>
+                    <span data-en="Financial Freedom" data-te="ఆర్థిక స్వేచ్ఛ">Financial Freedom</span>
+                </a>
+                <a href="empower.html">
+                    <i class="fas fa-lightbulb"></i>
+                    <span data-en="Empowerment" data-te="బలోపేతం">Empowerment</span>
+                </a>
+                <a href="profile.html" class="active">
+                    <i class="fas fa-user-circle"></i>
+                    <span data-en="Profile" data-te="ప్రొఫైల్">Profile</span>
+                </a>
+                <a href="analytics.html">
+                    <i class="fas fa-chart-line"></i>
+                    <span data-en="Analytics" data-te="అనలిటిక్స్">Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logoutUser()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span data-en="Logout" data-te="లాగవుట్">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <h1>
+                    <span data-en="Profile · Manage Your Account" data-te="ప్రొఫైల్ · మీ ఖాతాను నిర్వహించండి">Profile · Manage Your Account</span>
+                </h1>
+                <div class="topbar-right">
+                    <div class="lang-toggle">
+                        <button class="active" onclick="setLanguage('en')">English</button>
+                        <button onclick="setLanguage('te')">తెలుగు</button>
+                    </div>
+                    <div class="user-badge">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userBadgeName">User</span>
+                    </div>
+                    <button class="btn-logout" onclick="logoutUser()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">
+                    <span id="avatarInitial">U</span>
+                    <div class="avatar-upload" onclick="document.getElementById('avatarUpload').click()">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <input type="file" id="avatarUpload" accept="image/*" style="display:none;" />
+                </div>
+                <div class="profile-info">
+                    <h2 id="profileName">User Name</h2>
+                    <div class="email" id="profileEmail">user@email.com</div>
+                    <div class="bio" id="profileBio" data-en="No bio yet. Click edit to add one." data-te="ఇంకా బయో లేదు. జోడించడానికి ఎడిట్ క్లిక్ చేయండి.">No bio yet. Click edit to add one.</div>
+                    <div class="member-since" id="memberSince" data-en="Member since: Loading..." data-te="సభ్యుడు నుండి: లోడ్ అవుతోంది...">Member since: Loading...</div>
+                </div>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="number" id="statPosts">0</div>
+                        <div class="label" data-en="Posts" data-te="పోస్ట్లు">Posts</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="number" id="statAchievements">0</div>
+                        <div class="label" data-en="Achievements" data-te="అచీవ్మెంట్లు">Achievements</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="number" id="statPoints">0</div>
+                        <div class="label" data-en="Points" data-te="పాయింట్లు">Points</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Tabs -->
+            <div class="profile-tabs">
+                <button class="profile-tab active" data-tab="settings">
+                    <i class="fas fa-cog"></i> <span data-en="Settings" data-te="సెట్టింగ్స్">Settings</span>
+                </button>
+                <button class="profile-tab" data-tab="achievements">
+                    <i class="fas fa-trophy"></i> <span data-en="Achievements" data-te="అచీవ్మెంట్లు">Achievements</span>
+                </button>
+                <button class="profile-tab" data-tab="security">
+                    <i class="fas fa-shield-alt"></i> <span data-en="Security" data-te="భద్రత">Security</span>
+                </button>
+                <button class="profile-tab" data-tab="danger">
+                    <i class="fas fa-exclamation-triangle"></i> <span data-en="Account" data-te="ఖాతా">Account</span>
+                </button>
+            </div>
+
+            <!-- Tab: Settings -->
+            <div class="tab-content active" id="tab-settings">
+                <div class="settings-card">
+                    <h4><i class="fas fa-user-edit"></i> <span data-en="Edit Profile" data-te="ప్రొఫైల్ సవరించండి">Edit Profile</span></h4>
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label for="editName"><span data-en="Display Name" data-te="పేరు">Display Name</span></label>
+                            <input type="text" id="editName" placeholder="Your full name" />
+                        </div>
+                        <div class="form-group">
+                            <label for="editBio"><span data-en="Bio" data-te="బయో">Bio</span></label>
+                            <textarea id="editBio" placeholder="Tell us about yourself..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editPhone"><span data-en="Phone Number" data-te="ఫోన్ నంబర్">Phone Number</span></label>
+                                <input type="tel" id="editPhone" placeholder="+91 98765 43210" />
+                            </div>
+                            <div class="form-group">
+                                <label for="editLocation"><span data-en="Location" data-te="ప్రదేశం">Location</span></label>
+                                <input type="text" id="editLocation" placeholder="City, Country" />
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary-small">
+                            <i class="fas fa-save"></i> <span data-en="Save Profile" data-te="ప్రొఫైల్ సేవ్ చేయండి">Save Profile</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h4><i class="fas fa-bell"></i> <span data-en="Notification Preferences" data-te="నోటిఫికేషన్ ప్రాధాన్యతలు">Notification Preferences</span></h4>
+                    <div class="toggle-group">
+                        <div class="toggle-switch active" onclick="toggleSwitch(this, 'email_notifications')">
+                            <div class="toggle-slider"></div>
+                        </div>
+                        <span class="toggle-label" data-en="Email Notifications" data-te="ఇమెయిల్ నోటిఫికేషన్లు">Email Notifications</span>
+                        <span class="toggle-description" data-en="Receive safety alerts and updates" data-te="భద్రతా హెచ్చరికలు మరియు నవీకరణలను పొందండి">Receive safety alerts and updates</span>
+                    </div>
+                    <div class="toggle-group">
+                        <div class="toggle-switch active" onclick="toggleSwitch(this, 'community_updates')">
+                            <div class="toggle-slider"></div>
+                        </div>
+                        <span class="toggle-label" data-en="Community Updates" data-te="కమ్యూనిటీ నవీకరణలు">Community Updates</span>
+                        <span class="toggle-description" data-en="Get notified about new posts" data-te="కొత్త పోస్ట్ల గురించి తెలుసుకోండి">Get notified about new posts</span>
+                    </div>
+                    <div class="toggle-group">
+                        <div class="toggle-switch" onclick="toggleSwitch(this, 'push_notifications')">
+                            <div class="toggle-slider"></div>
+                        </div>
+                        <span class="toggle-label" data-en="Push Notifications" data-te="పుష్ నోటిఫికేషన్లు">Push Notifications</span>
+                        <span class="toggle-description" data-en="Receive real-time alerts" data-te="రియల్-టైమ్ హెచ్చరికలను పొందండి">Receive real-time alerts</span>
+                    </div>
+                    <div class="toggle-group">
+                        <div class="toggle-switch" onclick="toggleSwitch(this, 'sos_alerts')">
+                            <div class="toggle-slider"></div>
+                        </div>
+                        <span class="toggle-label" data-en="SOS Alerts" data-te="SOS హెచ్చరికలు">SOS Alerts</span>
+                        <span class="toggle-description" data-en="Emergency alert notifications" data-te="అత్యవసర హెచ్చరిక నోటిఫికేషన్లు">Emergency alert notifications</span>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h4><i class="fas fa-palette"></i> <span data-en="Appearance" data-te="రూపం">Appearance</span></h4>
+                    <div class="toggle-group">
+                        <div class="toggle-switch" onclick="toggleDarkMode(this)">
+                            <div class="toggle-slider"></div>
+                        </div>
+                        <span class="toggle-label" data-en="Dark Mode" data-te="డార్క్ మోడ్">Dark Mode</span>
+                        <span class="toggle-description" data-en="Switch to dark theme (Global - All Pages)" data-te="డార్క్ థీమ్కి మారండి (ప్రపంచవ్యాప్తంగా - అన్ని పేజీలు)">Switch to dark theme (Global - All Pages)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Achievements -->
+            <div class="tab-content" id="tab-achievements">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 16px;">
+                    <h3 style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-trophy" style="color: #FF9800;"></i>
+                        <span data-en="Your Achievements" data-te="మీ అచీవ్మెంట్లు">Your Achievements</span>
+                    </h3>
+                    <span style="font-size: 14px; color: var(--text-muted);" id="achievementProgress">0 / 20 Unlocked</span>
+                </div>
+
+                <!-- Achievement Categories -->
+                <div class="achievement-category">
+                    <h4>🌟 <span data-en="Learning & Education" data-te="నేర్చుకోవడం & విద్య">Learning & Education</span> <span class="count" id="learningCount">(0/5)</span></h4>
+                    <div class="achievements-grid" id="learningAchievements"></div>
+                </div>
+
+                <div class="achievement-category">
+                    <h4>🤝 <span data-en="Community & Social" data-te="కమ్యూనిటీ & సామాజిక">Community & Social</span> <span class="count" id="communityCount">(0/5)</span></h4>
+                    <div class="achievements-grid" id="communityAchievements"></div>
+                </div>
+
+                <div class="achievement-category">
+                    <h4>🛡️ <span data-en="Safety & Security" data-te="భద్రత & సురక్షిత">Safety & Security</span> <span class="count" id="safetyCount">(0/5)</span></h4>
+                    <div class="achievements-grid" id="safetyAchievements"></div>
+                </div>
+
+                <div class="achievement-category">
+                    <h4>🏆 <span data-en="Special & Milestones" data-te="ప్రత్యేక & మైలురాళ్ళు">Special & Milestones</span> <span class="count" id="specialCount">(0/5)</span></h4>
+                    <div class="achievements-grid" id="specialAchievements"></div>
+                </div>
+            </div>
+
+            <!-- Tab: Security -->
+            <div class="tab-content" id="tab-security">
+                <div class="settings-card">
+                    <h4><i class="fas fa-key"></i> <span data-en="Change Password" data-te="పాస్వర్డ్ మార్చండి">Change Password</span></h4>
+                    <form id="passwordForm">
+                        <div class="form-group">
+                            <label for="currentPassword"><span data-en="Current Password" data-te="ప్రస్తుత పాస్వర్డ్">Current Password</span></label>
+                            <input type="password" id="currentPassword" placeholder="Enter current password" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword"><span data-en="New Password" data-te="కొత్త పాస్వర్డ్">New Password</span></label>
+                            <input type="password" id="newPassword" placeholder="Enter new password (min 6 chars)" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmNewPassword"><span data-en="Confirm New Password" data-te="కొత్త పాస్వర్డ్ను నిర్ధారించండి">Confirm New Password</span></label>
+                            <input type="password" id="confirmNewPassword" placeholder="Confirm new password" required />
+                        </div>
+                        <button type="submit" class="btn-primary-small">
+                            <i class="fas fa-key"></i> <span data-en="Update Password" data-te="పాస్వర్డ్ నవీకరించండి">Update Password</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h4><i class="fas fa-envelope"></i> <span data-en="Email Verification" data-te="ఇమెయిల్ ధృవీకరణ">Email Verification</span></h4>
+                    <div id="emailVerificationStatus" class="verification-status unverified">
+                        <span data-en="Loading verification status..." data-te="ధృవీకరణ స్థితి లోడ్ అవుతోంది...">Loading verification status...</span>
+                    </div>
+                    <button class="btn-primary-small" onclick="sendVerificationEmail()">
+                        <i class="fas fa-paper-plane"></i> <span data-en="Send Verification Email" data-te="ధృవీకరణ ఇమెయిల్ పంపండి">Send Verification Email</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab: Danger -->
+            <div class="tab-content" id="tab-danger">
+                <div class="settings-card danger-zone">
+                    <h4><i class="fas fa-exclamation-triangle"></i> <span data-en="Danger Zone" data-te="ప్రమాదకర జోన్">Danger Zone</span></h4>
+                    <p style="color: #C62828; margin-bottom: 16px; font-size: 14px;">
+                        <span data-en="These actions are irreversible. Please be careful." data-te="ఈ చర్యలు తిరిగి మార్చలేనివి. దయచేసి జాగ్రత్తగా ఉండండి.">These actions are irreversible. Please be careful.</span>
+                    </p>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button class="btn-danger" onclick="deleteAccount()">
+                            <i class="fas fa-trash"></i> <span data-en="Delete Account" data-te="ఖాతా తొలగించండి">Delete Account</span>
+                        </button>
+                        <button class="btn-secondary" onclick="logoutUser()">
+                            <i class="fas fa-sign-out-alt"></i> <span data-en="Logout" data-te="లాగవుట్">Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+    <script>
+        // ============================================
+        // FIREBASE CONFIG
+        // ============================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyA_ipIK6attux-E9ZfSYRWQKHV73ik9Hhg",
+            authDomain: "womens-6129e.firebaseapp.com",
+            projectId: "womens-6129e",
+            storageBucket: "womens-6129e.firebasestorage.app",
+            messagingSenderId: "310983427664",
+            appId: "1:310983427664:web:ae47cebf3fcaca0f89b355"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const storage = firebase.storage();
+
+        // ============================================
+        // GLOBAL VARIABLES
+        // ============================================
+        let currentUser = null;
+        let currentLanguage = 'en';
+        let userData = {};
+        let userAchievements = {};
+        let notificationSettings = {
+            email_notifications: true,
+            community_updates: true,
+            push_notifications: false,
+            sos_alerts: true
+        };
+
+        // ============================================
+        // ALL ACHIEVEMENTS (20 Achievements)
+        // ============================================
+        const allAchievements = [
+            // Learning & Education (5)
+            { id: 'first_lesson', icon: '📖', name: 'First Lesson', nameTe: 'మొదటి పాఠం', description: 'Completed your first safety lesson', descriptionTe: 'మీ మొదటి భద్రతా పాఠం పూర్తి చేసారు', category: 'learning' },
+            { id: 'safety_learner', icon: '📚', name: 'Safety Learner', nameTe: 'భద్రతా అభ్యాసకుడు', description: 'Completed 3 safety lessons', descriptionTe: '3 భద్రతా పాఠాలు పూర్తి చేసారు', category: 'learning' },
+            { id: 'quiz_taker', icon: '🧠', name: 'Quiz Taker', nameTe: 'క్విజ్ టేకర్', description: 'Attempted the safety quiz', descriptionTe: 'భద్రతా క్విజ్ కు ప్రయత్నించారు', category: 'learning' },
+            { id: 'quiz_master', icon: '🏅', name: 'Quiz Master', nameTe: 'క్విజ్ మాస్టర్', description: 'Passed the safety quiz with 80%+', descriptionTe: '80%+ తో భద్రతా క్విజ్ పాస్ చేసారు', category: 'learning' },
+            { id: 'rights_advocate', icon: '⚖️', name: 'Rights Advocate', nameTe: 'హక్కుల న్యాయవాది', description: 'Completed legal rights lessons', descriptionTe: 'చట్టపరమైన హక్కుల పాఠాలు పూర్తి చేసారు', category: 'learning' },
+
+            // Community & Social (5)
+            { id: 'first_post', icon: '📝', name: 'First Post', nameTe: 'మొదటి పోస్ట్', description: 'Made your first community post', descriptionTe: 'మీ మొదటి కమ్యూనిటీ పోస్ట్ చేసారు', category: 'community' },
+            { id: 'community_voice', icon: '🗣️', name: 'Community Voice', nameTe: 'కమ్యూనిటీ వాయిస్', description: 'Commented on 5 posts', descriptionTe: '5 పోస్ట్లపై వ్యాఖ్యానించారు', category: 'community' },
+            { id: 'community_hero', icon: '🤝', name: 'Community Hero', nameTe: 'కమ్యూనిటీ హీరో', description: 'Helped 5 people in the community', descriptionTe: 'కమ్యూనిటీలో 5 మందికి సహాయం చేసారు', category: 'community' },
+            { id: 'helpful_member', icon: '💪', name: 'Helpful Member', nameTe: 'సహాయక సభ్యుడు', description: 'Received 10+ likes on your posts', descriptionTe: 'మీ పోస్ట్లపై 10+ లైక్లు పొందారు', category: 'community' },
+            { id: 'community_leader', icon: '👑', name: 'Community Leader', nameTe: 'కమ్యూనిటీ లీడర్', description: 'Created 10+ posts', descriptionTe: '10+ పోస్ట్లు సృష్టించారు', category: 'community' },
+
+            // Safety & Security (5)
+            { id: 'emergency_ready', icon: '🚨', name: 'Emergency Ready', nameTe: 'అత్యవసర సిద్ధం', description: 'Added 3+ emergency contacts', descriptionTe: '3+ అత్యవసర కాంటాక్ట్లు జోడించారు', category: 'safety' },
+            { id: 'safety_checkin', icon: '📍', name: 'Safety Check-in', nameTe: 'భద్రతా చెక్-ఇన్', description: 'Completed 5 travel check-ins', descriptionTe: '5 ప్రయాణ చెక్-ఇన్లు పూర్తి చేసారు', category: 'safety' },
+            { id: 'safety_champion', icon: '🏆', name: 'Safety Champion', nameTe: 'భద్రతా ఛాంపియన్', description: 'Maintained 80%+ safety score', descriptionTe: '80%+ భద్రతా స్కోర్ నిర్వహించారు', category: 'safety' },
+            { id: 'safe_traveler', icon: '🛡️', name: 'Safe Traveler', nameTe: 'సురక్షిత ప్రయాణికుడు', description: 'Used travel check-in 10+ times', descriptionTe: '10+ సార్లు ప్రయాణ చెక్-ఇన్ ఉపయోగించారు', category: 'safety' },
+            { id: 'security_aware', icon: '🔐', name: 'Security Aware', nameTe: 'భద్రతా అవగాహన', description: 'Changed password and verified email', descriptionTe: 'పాస్వర్డ్ మార్చారు మరియు ఇమెయిల్ ధృవీకరించారు', category: 'safety' },
+
+            // Special & Milestones (5)
+            { id: 'streak_warrior', icon: '⚡', name: 'Streak Warrior', nameTe: 'స్ట్రీక్ వారియర్', description: '7-day learning streak', descriptionTe: '7-రోజుల అభ్యాస స్ట్రీక్', category: 'special' },
+            { id: 'dedicated_learner', icon: '🎯', name: 'Dedicated Learner', nameTe: 'అంకిత అభ్యాసకుడు', description: '30-day learning streak', descriptionTe: '30-రోజుల అభ్యాస స్ట్రీక్', category: 'special' },
+            { id: 'early_bird', icon: '🌅', name: 'Early Bird', nameTe: 'తొలి పక్షి', description: 'Logged in 7 days in a row', descriptionTe: 'వరుసగా 7 రోజులు లాగిన్ అయ్యారు', category: 'special' },
+            { id: 'super_user', icon: '⭐', name: 'Super User', nameTe: 'సూపర్ యూజర్', description: 'Completed all safety lessons', descriptionTe: 'అన్ని భద్రతా పాఠాలు పూర్తి చేసారు', category: 'special' },
+            { id: 'safeher_legend', icon: '💎', name: 'SafeHer Legend', nameTe: 'సేఫ్హర్ లెజెండ్', description: 'Unlock all 20 achievements', descriptionTe: 'అన్ని 20 అచీవ్మెంట్లు అన్లాక్ చేయండి', category: 'special' }
+        ];
+
+        // ============================================
+        // LANGUAGE FUNCTIONS
+        // ============================================
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-toggle button').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang));
+            });
+            
+            document.querySelectorAll('[data-en][data-te]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`) || el.textContent;
+            });
+            
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // ============================================
+        // DARK MODE FUNCTIONS - GLOBAL (Applies to ALL pages)
+        // ============================================
+
+        function toggleDarkMode(element) {
+            element.classList.toggle('active');
+            const isDark = element.classList.contains('active');
+            document.body.classList.toggle('dark-mode', isDark);
+            localStorage.setItem('darkMode', isDark ? 'true' : 'false');
+            
+            if (currentUser) {
+                db.collection('userSettings').doc(currentUser.uid).set({
+                    darkMode: isDark,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+            }
+            
+            const label = element.closest('.toggle-group').querySelector('.toggle-label');
+            if (label) {
+                const message = isDark ? 
+                    (currentLanguage === 'te' ? 'డార్క్ మోడ్ ఎనేబుల్ చేయబడింది - అన్ని పేజీలకు' : 'Dark mode enabled - All pages') : 
+                    (currentLanguage === 'te' ? 'డార్క్ మోడ్ డిసేబుల్ చేయబడింది' : 'Dark mode disabled');
+                showNotification(message, 'info');
+            }
+        }
+
+        function applyDarkModePreference() {
+            const darkMode = localStorage.getItem('darkMode') === 'true';
+            if (darkMode) {
+                document.body.classList.add('dark-mode');
+                const darkToggle = document.querySelector('.toggle-switch[onclick*="toggleDarkMode"]');
+                if (darkToggle) darkToggle.classList.add('active');
+            }
+        }
+
+        // ============================================
+        // TOGGLE SWITCH FUNCTIONS
+        // ============================================
+
+        function updateToggleStates() {
+            document.querySelectorAll('.toggle-switch[data-key]').forEach(toggle => {
+                const key = toggle.dataset.key;
+                if (key && notificationSettings[key] !== undefined) {
+                    if (notificationSettings[key]) {
+                        toggle.classList.add('active');
+                    } else {
+                        toggle.classList.remove('active');
+                    }
+                }
+            });
+        }
+
+        function toggleSwitch(element, key) {
+            element.classList.toggle('active');
+            const isActive = element.classList.contains('active');
+            
+            if (key) {
+                notificationSettings[key] = isActive;
+                if (currentUser) {
+                    db.collection('userSettings').doc(currentUser.uid).set({
+                        notifications: notificationSettings,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                }
+            }
+            
+            const label = element.closest('.toggle-group').querySelector('.toggle-label');
+            if (label) {
+                const message = isActive ? 
+                    (currentLanguage === 'te' ? 'ఎనేబుల్ చేయబడింది' : 'enabled') : 
+                    (currentLanguage === 'te' ? 'డిసేబుల్ చేయబడింది' : 'disabled');
+                showNotification(`${label.textContent} ${message}`, 'info');
+            }
+        }
+
+        // ============================================
+        // ACHIEVEMENT FUNCTIONS - 20 Achievements with Lock/Unlock
+        // ============================================
+
+        async function unlockAchievement(achievementId) {
+            if (!currentUser) return;
+            try {
+                const existing = await db.collection('achievements')
+                    .where('userId', '==', currentUser.uid)
+                    .where('achievementId', '==', achievementId)
+                    .get();
+
+                if (existing.empty) {
+                    await db.collection('achievements').add({
+                        userId: currentUser.uid,
+                        achievementId: achievementId,
+                        unlockedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    console.log(`🏆 Achievement unlocked: ${achievementId}`);
+                    await loadAchievements();
+                    showNotification(`🏆 Achievement Unlocked!`, 'success');
+                }
+            } catch (error) {
+                console.error('Error unlocking achievement:', error);
+            }
+        }
+
+        async function loadAchievements() {
+            try {
+                const achievementsQuery = await db.collection('achievements')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                
+                userAchievements = {};
+                achievementsQuery.forEach((doc) => {
+                    userAchievements[doc.data().achievementId] = true;
+                });
+
+                // Check and unlock achievements based on user data
+                await checkAndUnlockAchievements();
+
+                // Render achievements by category
+                renderAchievementCategory('learning', 'learningAchievements', 'learningCount');
+                renderAchievementCategory('community', 'communityAchievements', 'communityCount');
+                renderAchievementCategory('safety', 'safetyAchievements', 'safetyCount');
+                renderAchievementCategory('special', 'specialAchievements', 'specialCount');
+
+                // Update total progress
+                const totalUnlocked = Object.keys(userAchievements).length;
+                document.getElementById('statAchievements').textContent = totalUnlocked;
+                document.getElementById('achievementProgress').textContent = `${totalUnlocked} / ${allAchievements.length} Unlocked`;
+
+            } catch (error) {
+                console.error('Error loading achievements:', error);
+            }
+        }
+
+        function renderAchievementCategory(category, containerId, countId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const categoryAchievements = allAchievements.filter(a => a.category === category);
+            const unlocked = categoryAchievements.filter(a => userAchievements[a.id]).length;
+            
+            document.getElementById(countId).textContent = `(${unlocked}/${categoryAchievements.length})`;
+
+            const lang = currentLanguage;
+            container.innerHTML = categoryAchievements.map(ach => {
+                const unlocked = userAchievements[ach.id];
+                const name = lang === 'te' ? ach.nameTe : ach.name;
+                const description = lang === 'te' ? ach.descriptionTe : ach.description;
+                return `
+                    <div class="achievement-card">
+                        <div class="icon ${unlocked ? 'unlocked' : 'locked'}">${ach.icon}</div>
+                        <h5>${name}</h5>
+                        <p>${description}</p>
+                        <span class="badge ${unlocked ? 'badge-unlocked' : 'badge-locked'}">
+                            ${unlocked ? (lang === 'te' ? '✅ అన్లాక్ చేయబడింది' : '✅ Unlocked') : (lang === 'te' ? '🔒 లాక్ చేయబడింది' : '🔒 Locked')}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function checkAndUnlockAchievements() {
+            if (!currentUser) return;
+
+            try {
+                // Get user stats
+                const postsQuery = await db.collection('forumPosts')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                const postCount = postsQuery.size;
+
+                // Get comments/replies count
+                const repliesQuery = await db.collection('forumReplies')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                const replyCount = repliesQuery.size;
+
+                // Get learning progress
+                const progressDoc = await db.collection('learningProgress').doc(currentUser.uid).get();
+                const progress = progressDoc.exists ? progressDoc.data() : {};
+                const lessonsCompleted = progress.lessonsCompleted || 0;
+                const quizzesPassed = progress.quizzesPassed || 0;
+                const quizAttempted = progress.quizAttempted || false;
+                const totalPoints = progress.totalPoints || 0;
+
+                // Get streak
+                const streakDoc = await db.collection('streaks').doc(currentUser.uid).get();
+                const streakDays = streakDoc.exists ? streakDoc.data().days || 0 : 0;
+
+                // Get emergency contacts
+                const contactsQuery = await db.collection('emergencyContacts')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                const contactCount = contactsQuery.size;
+
+                // Get travel check-ins
+                const checkinsQuery = await db.collection('travelCheckins')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                const checkinCount = checkinsQuery.size;
+
+                // Get safety score
+                const userDoc = await db.collection('users').doc(currentUser.uid).get();
+                const safetyScore = userDoc.exists ? userDoc.data().safetyScore || 0 : 0;
+
+                // Get login days
+                const loginDoc = await db.collection('loginTracker').doc(currentUser.uid).get();
+                const loginDays = loginDoc.exists ? loginDoc.data().days || 0 : 0;
+
+                // Check and unlock each achievement
+                // Learning category
+                if (lessonsCompleted >= 1) await unlockAchievement('first_lesson');
+                if (lessonsCompleted >= 3) await unlockAchievement('safety_learner');
+                if (quizAttempted) await unlockAchievement('quiz_taker');
+                if (quizzesPassed >= 1) await unlockAchievement('quiz_master');
+                if (lessonsCompleted >= 5) await unlockAchievement('rights_advocate');
+
+                // Community category
+                if (postCount >= 1) await unlockAchievement('first_post');
+                if (replyCount >= 5) await unlockAchievement('community_voice');
+                if (postCount >= 5 && replyCount >= 5) await unlockAchievement('community_hero');
+                if (totalPoints >= 100) await unlockAchievement('helpful_member');
+                if (postCount >= 10) await unlockAchievement('community_leader');
+
+                // Safety category
+                if (contactCount >= 3) await unlockAchievement('emergency_ready');
+                if (checkinCount >= 5) await unlockAchievement('safety_checkin');
+                if (safetyScore >= 80) await unlockAchievement('safety_champion');
+                if (checkinCount >= 10) await unlockAchievement('safe_traveler');
+                if (currentUser.emailVerified && true) await unlockAchievement('security_aware');
+
+                // Special category
+                if (streakDays >= 7) await unlockAchievement('streak_warrior');
+                if (streakDays >= 30) await unlockAchievement('dedicated_learner');
+                if (loginDays >= 7) await unlockAchievement('early_bird');
+                if (lessonsCompleted >= 8) await unlockAchievement('super_user');
+
+                // SafeHer Legend - all achievements
+                const totalUnlocked = Object.keys(userAchievements).length;
+                if (totalUnlocked >= 19) {
+                    await unlockAchievement('safeher_legend');
+                }
+
+            } catch (error) {
+                console.error('Error checking achievements:', error);
+            }
+        }
+
+        // ============================================
+        // PROFILE FUNCTIONS
+        // ============================================
+
+        async function loadProfile() {
+            if (!currentUser) {
+                document.getElementById('profileName').textContent = 'Please login';
+                return;
+            }
+
+            try {
+                const userName = currentUser.displayName || currentUser.email.split('@')[0];
+                document.getElementById('profileName').textContent = userName;
+                document.getElementById('profileEmail').textContent = currentUser.email;
+                document.getElementById('avatarInitial').textContent = userName.charAt(0).toUpperCase();
+                document.getElementById('userBadgeName').textContent = userName;
+
+                const userDoc = await db.collection('users').doc(currentUser.uid).get();
+                if (userDoc.exists) {
+                    userData = userDoc.data();
+                    document.getElementById('profileBio').textContent = userData.bio || (currentLanguage === 'te' ? 'ఇంకా బయో లేదు.' : 'No bio yet.');
+                    document.getElementById('editName').value = userData.displayName || '';
+                    document.getElementById('editBio').value = userData.bio || '';
+                    document.getElementById('editPhone').value = userData.phone || '';
+                    document.getElementById('editLocation').value = userData.location || '';
+                    
+                    if (userData.createdAt) {
+                        const date = userData.createdAt.toDate ? userData.createdAt.toDate() : new Date(userData.createdAt);
+                        const memberText = currentLanguage === 'te' ? 'సభ్యుడు నుండి: ' : 'Member since: ';
+                        document.getElementById('memberSince').textContent = memberText + date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+                    }
+                }
+
+                const profileDoc = await db.collection('userProfiles').doc(currentUser.uid).get();
+                if (profileDoc.exists) {
+                    const profile = profileDoc.data();
+                    document.getElementById('editName').value = profile.name || currentUser.displayName || '';
+                    document.getElementById('editBio').value = profile.bio || '';
+                    document.getElementById('editPhone').value = profile.phone || '';
+                    document.getElementById('editLocation').value = profile.location || '';
+                }
+
+                const settingsDoc = await db.collection('userSettings').doc(currentUser.uid).get();
+                if (settingsDoc.exists) {
+                    const settings = settingsDoc.data();
+                    if (settings.notifications) {
+                        notificationSettings = settings.notifications;
+                    }
+                    if (settings.darkMode !== undefined) {
+                        localStorage.setItem('darkMode', settings.darkMode ? 'true' : 'false');
+                    }
+                    updateToggleStates();
+                }
+
+                applyDarkModePreference();
+
+                const postsQuery = await db.collection('forumPosts')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                document.getElementById('statPosts').textContent = postsQuery.size;
+
+                await loadAchievements();
+
+                const statusDiv = document.getElementById('emailVerificationStatus');
+                if (currentUser.emailVerified) {
+                    statusDiv.className = 'verification-status verified';
+                    statusDiv.innerHTML = '✅ ' + (currentLanguage === 'te' ? 'ఇమెయిల్ ధృవీకరించబడింది!' : 'Email verified!');
+                } else {
+                    statusDiv.className = 'verification-status unverified';
+                    statusDiv.innerHTML = '⚠️ ' + (currentLanguage === 'te' ? 'ఇమెయిల్ ధృవీకరించబడలేదు. ధృవీకరించడానికి క్రింద క్లిక్ చేయండి.' : 'Email not verified. Click below to verify.');
+                }
+
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                showNotification(currentLanguage === 'te' ? 'ప్రొఫైల్ లోడ్ చేయడంలో లోపం' : 'Error loading profile', 'error');
+            }
+        }
+
+        async function saveProfile(data) {
+            try {
+                if (data.name && data.name !== currentUser.displayName) {
+                    await currentUser.updateProfile({ displayName: data.name });
+                }
+
+                await db.collection('userProfiles').doc(currentUser.uid).set({
+                    name: data.name,
+                    bio: data.bio,
+                    phone: data.phone,
+                    location: data.location,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+
+                await db.collection('users').doc(currentUser.uid).set({
+                    displayName: data.name,
+                    bio: data.bio,
+                    phone: data.phone,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+
+                showNotification(currentLanguage === 'te' ? 'ప్రొఫైల్ విజయవంతంగా నవీకరించబడింది!' : 'Profile updated successfully!', 'success');
+                loadProfile();
+            } catch (error) {
+                console.error('Error saving profile:', error);
+                showNotification(currentLanguage === 'te' ? 'ప్రొఫైల్ సేవ్ చేయడంలో లోపం: ' + error.message : 'Error saving profile: ' + error.message, 'error');
+            }
+        }
+
+        // ============================================
+        // SECURITY FUNCTIONS
+        // ============================================
+
+        async function changePassword(currentPassword, newPassword) {
+            try {
+                const credential = firebase.auth.EmailAuthProvider.credential(currentUser.email, currentPassword);
+                await currentUser.reauthenticateWithCredential(credential);
+                await currentUser.updatePassword(newPassword);
+                showNotification(currentLanguage === 'te' ? 'పాస్వర్డ్ విజయవంతంగా నవీకరించబడింది!' : 'Password updated successfully!', 'success');
+                document.getElementById('passwordForm').reset();
+                await unlockAchievement('security_aware');
+                return true;
+            } catch (error) {
+                console.error('Error changing password:', error);
+                if (error.code === 'auth/wrong-password') {
+                    showNotification(currentLanguage === 'te' ? 'ప్రస్తుత పాస్వర్డ్ తప్పు' : 'Current password is incorrect', 'error');
+                } else {
+                    showNotification(currentLanguage === 'te' ? 'పాస్వర్డ్ నవీకరించడంలో లోపం: ' + error.message : 'Error updating password: ' + error.message, 'error');
+                }
+                return false;
+            }
+        }
+
+        async function sendVerificationEmail() {
+            try {
+                await currentUser.sendEmailVerification();
+                showNotification(currentLanguage === 'te' ? 'ధృవీకరణ ఇమెయిల్ పంపబడింది! మీ ఇన్బాక్స్ తనిఖీ చేయండి.' : 'Verification email sent! Check your inbox.', 'success');
+            } catch (error) {
+                console.error('Error sending verification email:', error);
+                showNotification(currentLanguage === 'te' ? 'ధృవీకరణ ఇమెయిల్ పంపడంలో లోపం' : 'Error sending verification email', 'error');
+            }
+        }
+
+        async function deleteAccount() {
+            if (!confirm(currentLanguage === 'te' ? '⚠️ మీరు ఖచ్చితంగా మీ ఖాతాను తొలగించాలనుకుంటున్నారా? ఈ చర్య తిరిగి మార్చలేనిది!' : '⚠️ Are you sure you want to delete your account? This action is irreversible!')) return;
+            if (!confirm(currentLanguage === 'te' ? 'ఇది మీ మొత్తం డేటాను తొలగిస్తుంది. మీరు ఖచ్చితంగా ఉన్నారా?' : 'This will delete all your data. Are you absolutely sure?')) return;
+
+            try {
+                await db.collection('users').doc(currentUser.uid).delete();
+                await db.collection('userProfiles').doc(currentUser.uid).delete();
+                await db.collection('userSettings').doc(currentUser.uid).delete();
+                
+                const postsQuery = await db.collection('forumPosts')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                postsQuery.forEach(async (doc) => {
+                    await doc.ref.delete();
+                });
+
+                const repliesQuery = await db.collection('forumReplies')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                repliesQuery.forEach(async (doc) => {
+                    await doc.ref.delete();
+                });
+
+                await currentUser.delete();
+                
+                showNotification(currentLanguage === 'te' ? 'ఖాతా విజయవంతంగా తొలగించబడింది' : 'Account deleted successfully', 'success');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            } catch (error) {
+                console.error('Error deleting account:', error);
+                if (error.code === 'auth/requires-recent-login') {
+                    showNotification(currentLanguage === 'te' ? 'మీ ఖాతాను తొలగించే ముందు దయచేసి తిరిగి ప్రామాణీకరించండి.' : 'Please re-authenticate before deleting your account.', 'error');
+                } else {
+                    showNotification(currentLanguage === 'te' ? 'ఖాతా తొలగించడంలో లోపం: ' + error.message : 'Error deleting account: ' + error.message, 'error');
+                }
+            }
+        }
+
+        // ============================================
+        // UI HELPER FUNCTIONS
+        // ============================================
+
+        function showNotification(message, type = 'success') {
+            const colors = {
+                success: '#4CAF50',
+                error: '#F44336',
+                warning: '#FF9800',
+                info: '#2196F3'
+            };
+
+            const existing = document.querySelectorAll('.custom-notification');
+            existing.forEach(el => el.remove());
+
+            const notification = document.createElement('div');
+            notification.className = 'custom-notification';
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                border-left: 4px solid ${colors[type] || colors.success};
+                z-index: 9999;
+                font-family: 'Poppins', sans-serif;
+                animation: slideIn 0.5s ease;
+                max-width: 350px;
+            `;
+            notification.innerHTML = `
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}" 
+                       style="color:${colors[type] || colors.success}; font-size:20px;"></i>
+                    <span style="color:#1E293B; font-weight:500;">${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease forwards';
+                setTimeout(() => {
+                    notification.remove();
+                }, 500);
+            }, 4000);
+        }
+
+        function logoutUser() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            }).catch((error) => {
+                showNotification(error.message, 'error');
+            });
+        }
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+
+        document.querySelectorAll('.profile-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(`tab-${this.dataset.tab}`).classList.add('active');
+            });
+        });
+
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                name: document.getElementById('editName').value,
+                bio: document.getElementById('editBio').value,
+                phone: document.getElementById('editPhone').value,
+                location: document.getElementById('editLocation').value
+            };
+            saveProfile(data);
+        });
+
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmNewPassword').value;
+            
+            if (newPassword.length < 6) {
+                showNotification(currentLanguage === 'te' ? 'పాస్వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి' : 'Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showNotification(currentLanguage === 'te' ? 'పాస్వర్డ్లు సరిపోలడం లేదు' : 'Passwords do not match', 'error');
+                return;
+            }
+            
+            changePassword(currentPassword, newPassword);
+        });
+
+        document.getElementById('avatarUpload').addEventListener('change', async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            try {
+                const storageRef = storage.ref(`avatars/${currentUser.uid}`);
+                await storageRef.put(file);
+                const url = await storageRef.getDownloadURL();
+                
+                await currentUser.updateProfile({ photoURL: url });
+                await db.collection('userProfiles').doc(currentUser.uid).set({
+                    profileImage: url,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+                
+                showNotification(currentLanguage === 'te' ? 'అవతార్ నవీకరించబడింది!' : 'Avatar updated!', 'success');
+                loadProfile();
+            } catch (error) {
+                console.error('Error uploading avatar:', error);
+                showNotification(currentLanguage === 'te' ? 'అవతార్ అప్లోడ్ చేయడంలో లోపం' : 'Error uploading avatar', 'error');
+            }
+        });
+
+        // ============================================
+        // AUTH STATE LISTENER
+        // ============================================
+
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                const userName = user.displayName || user.email.split('@')[0];
+                document.getElementById('userBadgeName').textContent = userName;
+
+                const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+                setLanguage(savedLang);
+
+                loadProfile();
+                console.log('✅ User logged in:', user.email);
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        console.log('✅ Profile page initialized successfully!');
+    </script>
+        <!-- ========================================== -->
+    <!-- SIDEBAR TOGGLE FOR MOBILE -->
+    <!-- ========================================== -->
+    <script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('mainSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) sidebar.classList.toggle('open');
+        if (overlay) overlay.classList.toggle('active');
+    }
+
+    function closeSidebar() {
+        const sidebar = document.getElementById('mainSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) sidebar.classList.remove('open');
+        if (overlay) overlay.classList.remove('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const overlay = document.getElementById('sidebarOverlay');
+        if (overlay) {
+            overlay.addEventListener('click', closeSidebar);
+        }
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) closeSidebar();
+        });
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) closeSidebar();
+            });
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2776 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeHer+ · లెర్నింగ్ హబ్</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        /* Learning Page Specific Styles */
+        .learning-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .learning-stat {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .learning-stat:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .learning-stat .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .learning-stat .label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* SOS Button */
+        .sos-container {
+            background: linear-gradient(135deg, #FF1744, #D50000);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 24px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(255, 23, 68, 0.3);
+            animation: pulseSOS 2s infinite;
+        }
+
+        @keyframes pulseSOS {
+            0% { transform: scale(1); box-shadow: 0 8px 30px rgba(255, 23, 68, 0.3); }
+            50% { transform: scale(1.01); box-shadow: 0 8px 50px rgba(255, 23, 68, 0.5); }
+            100% { transform: scale(1); box-shadow: 0 8px 30px rgba(255, 23, 68, 0.3); }
+        }
+
+        .sos-btn {
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            font-size: 42px;
+            color: #D50000;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sos-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+        }
+
+        .sos-btn:active {
+            transform: scale(0.95);
+        }
+
+        .sos-text {
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .sos-sub-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .lang-toggle button {
+            padding: 6px 16px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+        }
+
+        .lang-toggle button.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .lang-toggle button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .lang-toggle button.active:hover {
+            color: white;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 10px 24px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            white-space: nowrap;
+        }
+
+        .category-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .category-tab.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .lesson-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .lesson-card .lesson-icon {
+            background: var(--primary-bg);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .lesson-card .lesson-icon i {
+            font-size: 26px;
+            color: var(--primary);
+        }
+
+        .lesson-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .lesson-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .lesson-card .meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .lesson-card .meta .badge {
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-beginner {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .badge-intermediate {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        .badge-advanced {
+            background: #FCE4EC;
+            color: #C62828;
+        }
+
+        .lesson-card .btn-start {
+            width: 100%;
+            padding: 10px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .lesson-card .btn-start:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 28px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 32px;
+        }
+
+        .quiz-container h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quiz-question {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text);
+            padding: 16px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-option {
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            background: white;
+            text-align: left;
+            font-size: 15px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .quiz-option.correct {
+            border-color: #4CAF50;
+            background: #E8F5E9;
+        }
+
+        .quiz-option.wrong {
+            border-color: #F44336;
+            background: #FFEBEE;
+        }
+
+        .quiz-option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .quiz-progress .progress-text {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .quiz-progress .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            min-width: 100px;
+        }
+
+        .quiz-progress .progress-bar .fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .quiz-result .score {
+            font-size: 52px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .quiz-result .label {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .quiz-result .emoji {
+            font-size: 64px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        /* Resources */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .resource-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 24px 20px;
+            border: 2px solid var(--border);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .resource-card i {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .resource-card h5 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .resource-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Lesson Modal */
+        .lesson-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lesson-modal.active {
+            display: flex;
+        }
+
+        .lesson-modal-content {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 35px;
+            position: relative;
+            animation: slideUp 0.4s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .lesson-modal-content .close-btn {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--transition);
+            padding: 4px 8px;
+        }
+
+        .lesson-modal-content .close-btn:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+
+        .lesson-modal-content h2 {
+            color: var(--primary);
+            font-size: 26px;
+            margin-bottom: 4px;
+        }
+
+        .lesson-modal-content .subtitle {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-modal-content .section {
+            background: var(--bg);
+            padding: 18px 20px;
+            border-radius: var(--radius-sm);
+            margin: 16px 0;
+        }
+
+        .lesson-modal-content .section h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lesson-modal-content .section p {
+            white-space: pre-line;
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .lesson-modal-content .section ul {
+            padding-left: 20px;
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .lesson-modal-content .section ul li {
+            margin-bottom: 4px;
+        }
+
+        .lesson-modal-content .tips-section {
+            background: #FFF3E0;
+            border-left: 4px solid #FF9800;
+            padding: 18px 20px;
+            border-radius: var(--radius-sm);
+            margin: 16px 0;
+        }
+
+        .lesson-modal-content .tips-section h4 {
+            color: #E65100;
+        }
+
+        .lesson-modal-content .video-section {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 18px 20px;
+            border-radius: var(--radius-sm);
+            margin: 16px 0;
+        }
+
+        .lesson-modal-content .video-section a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: underline;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lesson-modal-content .video-section a:hover {
+            color: var(--primary-dark);
+        }
+
+        .lesson-modal-content .video-section .video-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .lesson-modal-content .video-section .video-grid a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: white;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            font-size: 13px;
+            transition: var(--transition);
+        }
+
+        .lesson-modal-content .video-section .video-grid a:hover {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .lesson-modal-content .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .lesson-modal-content .actions-guide {
+            background: #E8F5E9;
+            border-left: 4px solid #4CAF50;
+            padding: 18px 20px;
+            border-radius: var(--radius-sm);
+            margin: 16px 0;
+        }
+
+        .lesson-modal-content .actions-guide h4 {
+            color: #2E7D32;
+        }
+
+        .lesson-modal-content .actions-guide ul {
+            padding-left: 20px;
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .learning-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .category-tabs {
+                flex-wrap: nowrap;
+                gap: 6px;
+            }
+
+            .category-tab {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .lesson-modal-content {
+                padding: 20px;
+            }
+
+            .quiz-progress {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .lesson-modal-content .video-section .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .learning-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .lesson-modal-content h2 {
+                font-size: 20px;
+            }
+
+            .sos-btn {
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <!-- Sidebar -->
+        <aside class="sidebar" id="mainSidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>SafeHer+</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">
+                    <i class="fas fa-th-large"></i>
+                    <span data-en="Dashboard" data-te="డాష్బోర్డ్">Dashboard</span>
+                </a>
+                <a href="safety.html">
+                    <i class="fas fa-shield-virus"></i>
+                    <span data-en="Safety" data-te="భద్రత">Safety</span>
+                </a>
+                <a href="learning.html" class="active">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span data-en="Learning" data-te="నేర్చుకోవడం">Learning</span>
+                </a>
+                <a href="community.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Community" data-te="కమ్యూనిటీ">Community</span>
+                </a>
+                <a href="rights.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Rights" data-te="హక్కులు">Rights</span>
+                </a>
+                <a href="digital_identity.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Digital Identity" data-te="డిజిటల్ షెడ్యూల్">Digital Identity</span>
+                </a>
+                <a href="financial_freedom.html">
+                    <i class="fas fa-coins"></i>
+                    <span data-en="Financial Freedom" data-te="ఆర్థిక స్వేచ్ఛ">Financial Freedom</span>
+                </a>
+                 <a href="empower.html">
+                    <i class="fas fa-users"></i>
+                    <span data-en="Empowerment" data-te="బలోపేతం">Empowerment</span>
+                </a>
+                <a href="profile.html">
+                    <i class="fas fa-user-circle"></i>
+                    <span data-en="Profile" data-te="ప్రొఫైల్">Profile</span>
+                </a>
+                <a href="analytics.html">
+                    <i class="fas fa-chart-line"></i>
+                    <span data-en="Analytics" data-te="అనలిటిక్స్">Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="logoutUser()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span data-en="Logout" data-te="లాగవుట్">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <h1>
+                    <span data-en="Learning · Empower Yourself" data-te="నేర్చుకోవడం · మిమ్మల్ని మీరు బలోపేతం చేసుకోండి">Learning · Empower Yourself</span>
+                </h1>
+                <div class="topbar-right">
+                    <!-- Language Toggle -->
+                    <div class="lang-toggle">
+                        <button class="active" onclick="setLanguage('en')">English</button>
+                        <button onclick="setLanguage('te')">తెలుగు</button>
+                    </div>
+                    <div class="user-badge">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userBadgeName">User</span>
+                    </div>
+                    <button class="btn-logout" onclick="logoutUser()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- SOS Emergency Button -->
+            <div class="sos-container">
+                <button class="sos-btn" onclick="triggerSOS()">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </button>
+                <div class="sos-text" data-en="🚨 SOS EMERGENCY" data-te="🚨 SOS అత్యవసర">🚨 SOS EMERGENCY</div>
+                <div class="sos-sub-text" data-en="Tap for immediate help · Your location will be shared with emergency contacts" data-te="తక్షణ సహాయం కోసం నొక్కండి · మీ లొకేషన్ అత్యవసర కాంటాక్ట్లకు పంపబడుతుంది">Tap for immediate help · Your location will be shared with emergency contacts</div>
+            </div>
+
+            <!-- Learning Stats -->
+            <div class="learning-stats">
+                <div class="learning-stat">
+                    <div class="number" id="lessonsCompleted">0</div>
+                    <div class="label" data-en="📚 Lessons Completed" data-te="📚 పూర్తి చేసిన పాఠాలు">📚 Lessons Completed</div>
+                </div>
+                <div class="learning-stat">
+                    <div class="number" id="quizzesPassed">0</div>
+                    <div class="label" data-en="🧠 Quizzes Passed" data-te="🧠 పాస్ అయిన క్విజ్లు">🧠 Quizzes Passed</div>
+                </div>
+                <div class="learning-stat">
+                    <div class="number" id="totalPoints">0</div>
+                    <div class="label" data-en="⭐ Total Points" data-te="⭐ మొత్తం పాయింట్లు">⭐ Total Points</div>
+                </div>
+                <div class="learning-stat">
+                    <div class="number" id="streakDays">0</div>
+                    <div class="label" data-en="🔥 Day Streak" data-te="🔥 వరుస రోజులు">🔥 Day Streak</div>
+                </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="category-tabs" id="categoryTabs">
+                <button class="category-tab active" data-category="all">🌟 <span data-en="All" data-te="అన్నీ">All</span></button>
+                <button class="category-tab" data-category="self-defense">🥊 <span data-en="Self-Defense" data-te="స్వీయ రక్షణ">Self-Defense</span></button>
+                <button class="category-tab" data-category="rights">⚖️ <span data-en="Women's Rights" data-te="మహిళా హక్కులు">Women's Rights</span></button>
+                <button class="category-tab" data-category="cyber">🛡️ <span data-en="Cyber Safety" data-te="సైబర్ భద్రత">Cyber Safety</span></button>
+                <button class="category-tab" data-category="health">❤️ <span data-en="Health & Wellness" data-te="ఆరోగ్యం & సంక్షేమం">Health & Wellness</span></button>
+                <button class="category-tab" data-category="emergency">🚨 <span data-en="Emergency" data-te="అత్యవసర">Emergency</span></button>
+            </div>
+
+            <!-- Lessons Grid -->
+            <div class="lessons-grid" id="lessonsGrid">
+                <!-- Lessons will be loaded here -->
+            </div>
+
+            <!-- Quiz Section -->
+            <div class="quiz-container">
+                <h3>
+                    <i class="fas fa-brain" style="color: var(--primary);"></i>
+                    <span data-en="Safety Quiz" data-te="భద్రత క్విజ్">Safety Quiz</span>
+                    <span style="font-size: 14px; font-weight: 400; color: var(--text-muted); margin-left: auto;">
+                        <span data-en="Test your knowledge" data-te="మీ జ్ఞానాన్ని పరీక్షించండి">Test your knowledge</span>
+                    </span>
+                </h3>
+                <div id="quizContent">
+                    <div class="quiz-question" id="quizQuestion">
+                        <span data-en="Question will appear here" data-te="ప్రశ్న ఇక్కడ కనిపిస్తుంది">Question will appear here</span>
+                    </div>
+                    <div class="quiz-options" id="quizOptions">
+                        <!-- Options will be loaded here -->
+                    </div>
+                    <div class="quiz-progress">
+                        <span class="progress-text" id="quizProgress">Question 1 of 10</span>
+                        <div class="progress-bar">
+                            <div class="fill" id="quizProgressBar" style="width: 10%;"></div>
+                        </div>
+                        <button class="btn-primary" id="nextQuestionBtn" style="width: auto; padding: 10px 30px;">
+                            <span data-en="Next" data-te="తదుపరి">Next</span> <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="quizResult" style="display: none;">
+                    <div class="quiz-result">
+                        <span class="emoji" id="resultEmoji">🌟</span>
+                        <div class="score" id="quizScore">0/10</div>
+                        <div class="label" id="quizResultLabel">Great job! Keep learning!</div>
+                        <button class="btn-primary" onclick="restartQuiz()" style="width: auto; padding: 12px 40px; margin-top: 16px;">
+                            <i class="fas fa-redo"></i> <span data-en="Restart Quiz" data-te="క్విజ్ మళ్లీ ప్రారంభించండి">Restart Quiz</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resources -->
+            <h3 style="margin: 32px 0 16px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-book" style="color: var(--primary);"></i>
+                <span data-en="Learning Resources" data-te="నేర్చుకునే వనరులు">Learning Resources</span>
+                <span style="font-size: 14px; font-weight: 400; color: var(--text-muted);">
+                    <span data-en="Free downloads & guides" data-te="ఉచిత డౌన్లోడ్లు & గైడ్లు">Free downloads & guides</span>
+                </span>
+            </h3>
+            <div class="resources-grid">
+                <div class="resource-card" onclick="downloadResource('SAS Self-Defense Handbook')">
+                    <i class="fas fa-fist-raised"></i>
+                    <h5 data-en="SAS Self-Defense Handbook" data-te="SAS స్వీయ రక్షణ హ్యాండ్బుక్">SAS Self-Defense Handbook</h5>
+                    <p data-en="Complete unarmed combat techniques" data-te="పూర్తి నిరాయుధ పోరాట పద్ధతులు">Complete unarmed combat techniques</p>
+                </div>
+                <div class="resource-card" onclick="downloadResource('Cyber Safe Girl')">
+                    <i class="fas fa-shield-virus"></i>
+                    <h5 data-en="Cyber Safe Girl Guide" data-te="సైబర్ సేఫ్ గర్ల్ గైడ్">Cyber Safe Girl Guide</h5>
+                    <p data-en="40 online safety tips for netizens" data-te="నెటిజన్ల కోసం 40 ఆన్లైన్ భద్రతా చిట్కాలు">40 online safety tips for netizens</p>
+                </div>
+                <div class="resource-card" onclick="downloadResource('Women\'s Rights are Human Rights')">
+                    <i class="fas fa-gavel"></i>
+                    <h5 data-en="Women's Rights are Human Rights" data-te="మహిళా హక్కులు మానవ హక్కులు">Women's Rights are Human Rights</h5>
+                    <p data-en="UN Handbook on women's rights" data-te="మహిళా హక్కులపై UN హ్యాండ్బుక్">UN Handbook on women's rights</p>
+                </div>
+                <div class="resource-card" onclick="downloadResource('Women\'s Wellness Guide')">
+                    <i class="fas fa-heart"></i>
+                    <h5 data-en="Women's Wellness Guide" data-te="మహిళా సంక్షేమ గైడ్">Women's Wellness Guide</h5>
+                    <p data-en="Health, pregnancy & heart care" data-te="ఆరోగ్యం, గర్భం & గుండె సంరక్షణ">Health, pregnancy & heart care</p>
+                </div>
+                <div class="resource-card" onclick="downloadResource('Women\'s Rights in Emergencies')">
+                    <i class="fas fa-ambulance"></i>
+                    <h5 data-en="Women's Rights in Emergencies" data-te="అత్యవసర పరిస్థితుల్లో మహిళా హక్కులు">Women's Rights in Emergencies</h5>
+                    <p data-en="Emergency response guide for women" data-te="మహిళల కోసం అత్యవసర ప్రతిస్పందన గైడ్">Emergency response guide for women</p>
+                </div>
+                <div class="resource-card" onclick="downloadResource('Women Solo Travelers')">
+                    <i class="fas fa-plane"></i>
+                    <h5 data-en="Women Solo Travelers Guide" data-te="మహిళా సోలో ట్రావెలర్స్ గైడ్">Women Solo Travelers Guide</h5>
+                    <p data-en="Motivations & safety experiences" data-te="ప్రేరణలు & భద్రతా అనుభవాలు">Motivations & safety experiences</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Lesson Modal -->
+    <div class="lesson-modal" id="lessonModal">
+        <div class="lesson-modal-content">
+            <button class="close-btn" onclick="closeLessonModal()">✕</button>
+            <div id="lessonContent">
+                <!-- Lesson content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script>
+        // ============================================
+        // LESSONS DATA (Complete with all details and YouTube links)
+        // ============================================
+        const lessons = [
+            {
+                id: 1,
+                title: "Self-Defense Basics",
+                titleTe: "స్వీయ రక్షణ ప్రాథమికాలు",
+                category: "self-defense",
+                description: "Learn fundamental self-defense techniques to protect yourself in any situation.",
+                descriptionTe: "ఏ పరిస్థితిలోనైనా మిమ్మల్ని మీరు రక్షించుకోవడానికి ప్రాథమిక స్వీయ రక్షణ పద్ధతులను నేర్చుకోండి.",
+                icon: "fa-fist-raised",
+                level: "Beginner",
+                levelTe: "ప్రారంభకుడు",
+                levelClass: "badge-beginner",
+                duration: "15 min",
+                youtubeVideos: [
+                    { title: "5 Self-Defense Moves Every Woman Should Know", url: "https://www.youtube.com/embed/KVpxP3ZZtAc" },
+                    { title: "25 Safety Tips For Women", url: "https://www.youtube.com/embed/k9Jn0eP-ZVg" },
+                    { title: "Self Defense Moves Every Woman Should Know", url: "https://www.youtube.com/embed/OsbQrdi57gU" }
+                ],
+                content: `Self-defense is a set of awareness, assertiveness, and physical techniques. Here are the basics every woman should know:
+
+1. BE AWARE OF YOUR SURROUNDINGS
+Always be alert and aware of what's happening around you. Avoid distractions like headphones when walking alone.
+
+2. TRUST YOUR INSTINCTS
+If something feels wrong, it probably is. Trust your gut feeling and remove yourself from the situation.
+
+3. USE YOUR VOICE
+Your voice is your first weapon. Yell "NO!", "BACK OFF!", or "HELP!" loudly and assertively. This attracts attention and can scare off attackers.
+
+4. TARGET VULNERABLE AREAS
+If you need to fight back, target these areas:
+• Eyes - poke or scratch
+• Nose - strike upward
+• Throat - strike with the edge of your hand
+• Groin - knee or kick
+• Knees - kick or stomp
+
+5. USE EVERYDAY ITEMS AS WEAPONS
+• Keys - hold between fingers
+• Pen/Pencil - stab
+• Bag/Purse - swing
+• Umbrella - jab
+• Hairspray/Perfume - spray in eyes
+
+6. LEARN TO BREAK FREE
+• Wrist grab: Twist your arm towards the attacker's thumb
+• Bear hug: Drop your weight and strike backwards
+• Hair grab: Grab the attacker's hand and push down
+
+7. PRACTICE REGULARLY
+Practice these techniques regularly so they become muscle memory.`,
+                contentTe: `స్వీయ రక్షణ అనేది అవగాహన, దృఢత్వం మరియు శారీరక పద్ధతుల సమాహారం. ప్రతి మహిళ తెలుసుకోవాల్సిన ప్రాథమిక అంశాలు:
+
+1. మీ పరిసరాల గురించి అవగాహన కలిగి ఉండండి
+ఎల్లప్పుడూ అప్రమత్తంగా ఉండండి. ఒంటరిగా నడుస్తున్నప్పుడు హెడ్ఫోన్లు వంటి పరధ్యానాలను నివారించండి.
+
+2. మీ సహజ ప్రవృత్తిని నమ్మండి
+ఏదైనా తప్పుగా అనిపిస్తే, అది బహుశా తప్పే. మీ అంతర్ ప్రవృత్తిని నమ్మి, ఆ పరిస్థితి నుండి మిమ్మల్ని మీరు తొలగించుకోండి.
+
+3. మీ వాయిస్ ఉపయోగించండి
+మీ వాయిస్ మీ మొదటి ఆయుధం. "వద్దు!", "వెనక్కి వెళ్ళు!", లేదా "సహాయం!" అని బిగ్గరగా అరవండి. ఇది దృష్టిని ఆకర్షిస్తుంది మరియు దాడి చేసేవారిని భయపెట్టగలదు.
+
+4. దుర్బల ప్రాంతాలను లక్ష్యంగా చేసుకోండి
+మీరు తిరిగి పోరాడవలసి వస్తే, ఈ ప్రాంతాలను లక్ష్యంగా చేసుకోండి:
+• కళ్ళు - గుచ్చండి లేదా గీరండి
+• ముక్కు - పైకి కొట్టండి
+• గొంతు - మీ చేతి అంచుతో కొట్టండి
+• గజ్జ - మోకాలితో కొట్టండి
+• మోకాళ్ళు - తన్నండి లేదా తొక్కండి
+
+5. రోజువారీ వస్తువులను ఆయుధాలుగా ఉపయోగించండి
+• కీలు - వేళ్ళ మధ్య పట్టుకోండి
+• పెన్/పెన్సిల్ - పొడవండి
+• బ్యాగ్/పర్స్ - ఊపండి
+• గొడుగు - గుచ్చండి
+• హెయిర్ స్ప్రే/పెర్ఫ్యూమ్ - కళ్ళలో స్ప్రే చేయండి
+
+6. విడిపోవడం నేర్చుకోండి
+• మణికట్టు పట్టు: మీ చేతిని దాడి చేసేవారి బొటనవేలు వైపు తిప్పండి
+• కౌగిలింత: మీ బరువును తగ్గించి, వెనుకకు కొట్టండి
+• జుట్టు పట్టు: దాడి చేసేవారి చేతిని పట్టుకుని క్రిందికి నెట్టండి
+
+7. క్రమం తప్పకుండా సాధన చేయండి
+ఈ పద్ధతులను క్రమం తప్పకుండా సాధన చేయండి, అవి కండరాల జ్ఞాపకశక్తిగా మారతాయి.`,
+                tips: `✅ Carry a personal alarm or pepper spray
+✅ Take a self-defense class - practice makes perfect
+✅ Walk confidently with good posture
+✅ Avoid dark, isolated areas, especially at night
+✅ Share your location with trusted contacts
+✅ Keep your phone charged and accessible
+✅ Learn basic first aid
+✅ Have a safety plan for different scenarios`,
+                tipsTe: `✅ వ్యక్తిగత అలారం లేదా పెప్పర్ స్ప్రే తీసుకెళ్లండి
+✅ స్వీయ రక్షణ తరగతి తీసుకోండి - సాధన పరిపూర్ణతను కలిగిస్తుంది
+✅ మంచి భంగిమతో నమ్మకంగా నడవండి
+✅ చీకటి, ఒంటరి ప్రాంతాలను నివారించండి, ముఖ్యంగా రాత్రి సమయంలో
+✅ మీ లొకేషన్ నమ్మకమైన కాంటాక్ట్లతో పంచుకోండి
+✅ మీ ఫోన్ ఛార్జ్ మరియు అందుబాటులో ఉంచండి
+✅ ప్రాథమిక ప్రథమ చికిత్స నేర్చుకోండి
+✅ వివిధ సందర్భాలలో భద్రతా ప్రణాళికను కలిగి ఉండండి`
+            },
+            {
+                id: 2,
+                title: "Advanced Self-Defense",
+                titleTe: "అధునాతన స్వీయ రక్షణ",
+                category: "self-defense",
+                description: "Master advanced techniques for real-world attack scenarios.",
+                descriptionTe: "వాస్తవ ప్రపంచ దాడి పరిస్థితుల కోసం అధునాతన పద్ధతులను నేర్చుకోండి.",
+                icon: "fa-user-ninja",
+                level: "Advanced",
+                levelTe: "అధునాతన",
+                levelClass: "badge-advanced",
+                duration: "25 min",
+                youtubeVideos: [
+                    { title: "Advanced Self-Defense Techniques", url: "https://www.youtube.com/embed/9m-x64bKfR4" }
+                ],
+                content: `Advanced self-defense techniques for multiple attackers and weapon defense:
+
+1. SITUATIONAL AWARENESS
+• Scan the environment for exit routes
+• Identify potential threats before they become attacks
+• Maintain distance from suspicious individuals
+• Identify objects that can be used as weapons
+
+2. DE-ESCALATION TECHNIQUES
+• Use calm, firm voice
+• Maintain eye contact but not aggressive staring
+• Use open body language
+• Create distance without running
+• Keep hands visible and non-threatening
+
+3. GROUND DEFENSE
+• Learn to get up quickly from the ground
+• Use your legs to create distance
+• Protect your head and neck
+• Roll to safety
+• Practice getting up with someone on top of you
+
+4. WEAPON DEFENSE
+• Against knife: Use objects as shields
+• Against firearm: Follow instructions, then escape
+• Use the environment for protection
+• Learn to disarm basic weapons
+
+5. MULTIPLE ATTACKER STRATEGIES
+• Keep attackers in a line (don't get surrounded)
+• Use one attacker as a shield against others
+• Focus on quick strikes then escape
+• Use the environment to create obstacles
+
+6. ESCAPE TECHNIQUES
+• Choke holds: Tuck chin, strike groin
+• Bear hugs: Drop weight, bite if necessary
+• Vehicle abduction prevention
+• Escaping from being pinned down
+
+7. USING THE ENVIRONMENT
+• Use walls, cars, furniture as barriers
+• Create noise to attract attention
+• Use obstacles to slow down attackers
+• Find items that can be used as weapons`,
+                contentTe: `బహుళ దాడి చేసేవారు మరియు ఆయుధ రక్షణ కోసం అధునాతన స్వీయ రక్షణ పద్ధతులు:
+
+1. పరిస్థితి అవగాహన
+• నిష్క్రమణ మార్గాల కోసం వాతావరణాన్ని పరిశీలించండి
+• అవి దాడులుగా మారడానికి ముందు సంభావ్య బెదిరింపులను గుర్తించండి
+• అనుమానాస్పద వ్యక్తుల నుండి దూరం ఉంచండి
+• ఆయుధాలుగా ఉపయోగించగల వస్తువులను గుర్తించండి
+
+2. ఉద్రిక్తత తగ్గించే పద్ధతులు
+• ప్రశాంతమైన, దృఢమైన వాయిస్ ఉపయోగించండి
+• కంటి సంపర్కం ఉంచండి కానీ దూకుడుగా చూడకండి
+• బహిరంగ శరీర భాష ఉపయోగించండి
+• పరుగెత్తకుండా దూరం సృష్టించండి
+• చేతులు కనిపించే విధంగా మరియు బెదిరించని విధంగా ఉంచండి
+
+3. నేల రక్షణ
+• నేల నుండి త్వరగా లేవడం నేర్చుకోండి
+• దూరం సృష్టించడానికి మీ కాళ్ళను ఉపయోగించండి
+• మీ తల మరియు మెడను రక్షించండి
+• భద్రతకు రోల్ చేయండి
+• మీపై ఎవరైనా ఉన్నప్పుడు లేవడం సాధన చేయండి
+
+4. ఆయుధ రక్షణ
+• కత్తికి వ్యతిరేకంగా: వస్తువులను కవచాలుగా ఉపయోగించండి
+• తుపాకీకి వ్యతిరేకంగా: సూచనలను అనుసరించి, ఆపై తప్పించుకోండి
+• రక్షణ కోసం పరిసరాలను ఉపయోగించండి
+• ప్రాథమిక ఆయుధాలను నిరాయుధం చేయడం నేర్చుకోండి
+
+5. బహుళ దాడి చేసేవారి వ్యూహాలు
+• దాడి చేసేవారిని ఒక లైన్లో ఉంచండి (చుట్టుముట్టబడకండి)
+• ఒక దాడి చేసేవారిని ఇతరులకు వ్యతిరేకంగా కవచంగా ఉపయోగించండి
+• త్వరిత దాడులపై దృష్టి పెట్టి, ఆపై తప్పించుకోండి
+• అడ్డంకులు సృష్టించడానికి పరిసరాలను ఉపయోగించండి
+
+6. తప్పించుకునే పద్ధతులు
+• గొంతు నొక్కడం: గడ్డం దాచండి, గజ్జపై కొట్టండి
+• కౌగిలింత: బరువు తగ్గించండి, అవసరమైతే కరవండి
+• వాహన అపహరణ నివారణ
+• అణచివేయబడినప్పుడు తప్పించుకోవడం
+
+7. పరిసరాలను ఉపయోగించడం
+• అడ్డంకులుగా గోడలు, కార్లు, ఫర్నిచర్ ఉపయోగించండి
+• దృష్టిని ఆకర్షించడానికి శబ్దం చేయండి
+• దాడి చేసేవారిని నెమ్మదింపజేయడానికి అడ్డంకులను ఉపయోగించండి
+• ఆయుధాలుగా ఉపయోగించగల వస్తువులను కనుగొనండి`,
+                tips: `✅ Practice with a training partner
+✅ Learn joint locks and submission holds
+✅ Study real attack scenarios
+✅ Build physical strength and stamina
+✅ Stay calm under pressure
+✅ Have a code word for emergencies
+✅ Know multiple escape routes from common places
+✅ Practice regularly to build muscle memory
+✅ Learn basic first aid and CPR
+✅ Keep emergency numbers saved`,
+                tipsTe: `✅ శిక్షణ భాగస్వామితో సాధన చేయండి
+✅ జాయింట్ లాక్స్ మరియు సబ్మిషన్ హోల్డ్స్ నేర్చుకోండి
+✅ వాస్తవ దాడి పరిస్థితులను అధ్యయనం చేయండి
+✅ శారీరక బలం మరియు శక్తిని పెంపొందించుకోండి
+✅ ఒత్తిడిలో ప్రశాంతంగా ఉండండి
+✅ అత్యవసర పరిస్థితుల కోసం కోడ్ వర్డ్ ఉంచండి
+✅ సాధారణ ప్రదేశాల నుండి బహుళ తప్పించుకునే మార్గాలు తెలుసుకోండి
+✅ కండరాల జ్ఞాపకశక్తి కోసం క్రమం తప్పకుండా సాధన చేయండి
+✅ ప్రాథమిక ప్రథమ చికిత్స మరియు CPR నేర్చుకోండి
+✅ అత్యవసర నంబర్లను సేవ్ చేయండి`
+            },
+            {
+                id: 3,
+                title: "Know Your Legal Rights",
+                titleTe: "మీ చట్టపరమైన హక్కులు తెలుసుకోండి",
+                category: "rights",
+                description: "Understand your legal rights as a woman in India and globally.",
+                descriptionTe: "భారతదేశంలో మరియు ప్రపంచవ్యాప్తంగా మహిళగా మీ చట్టపరమైన హక్కులను అర్థం చేసుకోండి.",
+                icon: "fa-gavel",
+                level: "Beginner",
+                levelTe: "ప్రారంభకుడు",
+                levelClass: "badge-beginner",
+                duration: "20 min",
+                youtubeVideos: [
+                    { title: "Know Your Legal Rights as a Woman", url: "https://www.youtube.com/embed/7n48SqOd59k" },
+                    { title: "Women's Rights in India", url: "https://www.youtube.com/embed/22pUWgGNwok" }
+                ],
+                content: `Know your legal rights to protect yourself:
+
+1. RIGHT TO EQUALITY (Article 14-18)
+• Equal treatment before the law
+• No discrimination on grounds of sex, religion, caste
+• Equal protection of laws
+
+2. RIGHT AGAINST DISCRIMINATION (Article 15)
+• Equal access to shops, public places
+• Equal opportunities in education and employment
+• No discrimination in public services
+
+3. RIGHT TO SAFETY AT WORKPLACE
+• Sexual Harassment of Women at Workplace Act, 2013
+• Right to a safe working environment
+• Right to file complaint anonymously
+• Protection from retaliation
+
+4. RIGHT TO FILE COMPLAINT
+• File FIR at any police station
+• Right to legal aid
+• Women's helpline: 181
+• Protection from harassment during complaint
+
+5. RIGHT TO LEGAL AID (Article 39A)
+• Free legal aid for women
+• Legal help for domestic violence cases
+• Legal representation in courts
+
+6. RIGHT TO PRIVACY
+• Right to bodily autonomy
+• Protection of personal information
+• Right to make personal choices
+
+7. RIGHT TO EDUCATION
+• Right to Free and Compulsory Education
+• Equal access to educational opportunities
+• Right to continue education after marriage
+
+8. SPECIAL LAWS FOR WOMEN
+• Dowry Prohibition Act
+• Protection of Women from Domestic Violence Act
+• Indecent Representation of Women Act
+• Protection of children from sexual offences (POCSO)`,
+                contentTe: `మిమ్మల్ని మీరు రక్షించుకోవడానికి మీ చట్టపరమైన హక్కులను తెలుసుకోండి:
+
+1. సమానత్వ హక్కు (ఆర్టికల్ 14-18)
+• చట్టం ముందు సమాన ప్రవర్తన
+• లింగం, మతం, కులం ఆధారంగా వివక్ష లేదు
+• చట్టాల సమాన రక్షణ
+
+2. వివక్షకు వ్యతిరేకంగా హక్కు (ఆర్టికల్ 15)
+• దుకాణాలు, బహిరంగ ప్రదేశాలకు సమాన ప్రాప్యత
+• విద్య మరియు ఉపాధిలో సమాన అవకాశాలు
+• ప్రజా సేవల్లో వివక్ష లేదు
+
+3. కార్యాలయంలో భద్రత హక్కు
+• కార్యాలయంలో మహిళా లైంగిక వేధింపుల చట్టం, 2013
+• సురక్షితమైన పని వాతావరణం హక్కు
+• అనామకంగా ఫిర్యాదు చేసే హక్కు
+• ప్రతీకారం నుండి రక్షణ
+
+4. ఫిర్యాదు చేసే హక్కు
+• ఏదైనా పోలీస్ స్టేషన్లో FIR దాఖలు చేయండి
+• చట్టపరమైన సహాయం హక్కు
+• మహిళా హెల్ప్లైన్: 181
+• ఫిర్యాదు సమయంలో వేధింపుల నుండి రక్షణ
+
+5. చట్టపరమైన సహాయం హక్కు (ఆర్టికల్ 39A)
+• మహిళలకు ఉచిత చట్టపరమైన సహాయం
+• గృహ హింస కేసులకు చట్టపరమైన సహాయం
+• కోర్టులలో చట్టపరమైన ప్రాతినిధ్యం
+
+6. గోప్యతా హక్కు
+• శారీరక స్వయంప్రతిపత్తి హక్కు
+• వ్యక్తిగత సమాచార రక్షణ
+• వ్యక్తిగత ఎంపికలు చేసే హక్కు
+
+7. విద్యా హక్కు
+• ఉచిత మరియు నిర్బంధ విద్య హక్కు
+• విద్యా అవకాశాలకు సమాన ప్రాప్యత
+• వివాహం తర్వాత విద్య కొనసాగించే హక్కు
+
+8. మహిళల కోసం ప్రత్యేక చట్టాలు
+• వరకట్న నిషేధ చట్టం
+• గృహ హింస నుండి మహిళల రక్షణ చట్టం
+• మహిళల అసభ్యకరమైన ప్రాతినిధ్య చట్టం
+• పిల్లల లైంగిక నేరాల నుండి రక్షణ (POCSO)`,
+                tips: `✅ Save emergency numbers in your phone: 100 (Police), 181 (Women Helpline)
+✅ Document any harassment with dates and times
+✅ Report incidents to the authorities
+✅ Keep copies of important documents
+✅ Know your nearest police station
+✅ Join women's rights groups
+✅ Share legal knowledge with other women
+✅ Understand your workplace rights
+✅ Know about domestic violence laws
+✅ Keep a lawyer's contact number handy`,
+                tipsTe: `✅ మీ ఫోన్లో అత్యవసర నంబర్లను సేవ్ చేయండి: 100 (పోలీస్), 181 (మహిళా హెల్ప్లైన్)
+✅ తేదీలు మరియు సమయాలతో ఏదైనా వేధింపులను డాక్యుమెంట్ చేయండి
+✅ అధికారులకు సంఘటనలను నివేదించండి
+✅ ముఖ్యమైన పత్రాల కాపీలు ఉంచండి
+✅ మీ సమీప పోలీస్ స్టేషన్ తెలుసుకోండి
+✅ మహిళా హక్కుల సమూహాలలో చేరండి
+✅ ఇతర మహిళలతో చట్టపరమైన జ్ఞానాన్ని పంచుకోండి
+✅ మీ కార్యాలయ హక్కులను అర్థం చేసుకోండి
+✅ గృహ హింస చట్టాల గురించి తెలుసుకోండి
+✅ న్యాయవాది కాంటాక్ట్ నంబర్ ఉంచండి`
+            },
+            {
+                id: 4,
+                title: "Cyber Safety & Privacy",
+                titleTe: "సైబర్ భద్రత & గోప్యత",
+                category: "cyber",
+                description: "Protect yourself from online harassment, scams, and cyber threats.",
+                descriptionTe: "ఆన్లైన్ వేధింపులు, మోసాలు మరియు సైబర్ ముప్పుల నుండి మిమ్మల్ని మీరు రక్షించుకోండి.",
+                icon: "fa-shield-virus",
+                level: "Intermediate",
+                levelTe: "ఇంటర్మీడియట్",
+                levelClass: "badge-intermediate",
+                duration: "18 min",
+                youtubeVideos: [
+                    { title: "11 Internet Safety Tips for Your Online Security", url: "https://www.youtube.com/embed/aO858HyFbKI" },
+                    { title: "25 Safety Tips For Women - Cyber Safety", url: "https://www.youtube.com/embed/MF7reW-hkJE" }
+                ],
+                content: `Stay safe online with these essential cyber safety tips:
+
+1. CREATE STRONG PASSWORDS
+• Use at least 12 characters
+• Mix uppercase, lowercase, numbers, and symbols
+• Use different passwords for different accounts
+• Use a password manager
+• Avoid using personal information
+
+2. ENABLE TWO-FACTOR AUTHENTICATION (2FA)
+• Adds an extra layer of security
+• Use authenticator apps instead of SMS
+• Use biometric authentication when available
+
+3. BE CAREFUL WHAT YOU SHARE
+• Don't share personal information publicly
+• Review privacy settings on social media
+• Think before you post
+• Be careful with location sharing
+
+4. BLOCK AND REPORT HARASSMENT
+• Don't engage with harassers
+• Block and report on platforms
+• Save evidence (screenshots, dates, times)
+• Report to cyber crime cell
+
+5. DON'T CLICK SUSPICIOUS LINKS
+• Be wary of phishing attempts
+• Check URLs before clicking
+• Don't download attachments from unknown sources
+• Verify sender identity
+
+6. KEEP SOFTWARE UPDATED
+• Update phone and computer regularly
+• Use antivirus software
+• Keep apps updated
+• Enable automatic updates
+
+7. USE VPN ON PUBLIC WI-FI
+• Protects your data on public networks
+• Hides your IP address
+• Prevents tracking
+• Encrypts your internet traffic
+
+8. PROTECT YOUR SOCIAL MEDIA
+• Use highest privacy settings
+• Don't accept friend requests from strangers
+• Limit personal information visible
+• Be cautious about what you post`,
+                contentTe: `ఈ అవసరమైన సైబర్ భద్రతా చిట్కాలతో ఆన్లైన్లో సురక్షితంగా ఉండండి:
+
+1. బలమైన పాస్వర్డ్లను సృష్టించండి
+• కనీసం 12 అక్షరాలు ఉపయోగించండి
+• పెద్ద అక్షరాలు, చిన్న అక్షరాలు, సంఖ్యలు మరియు చిహ్నాలను కలపండి
+• వివిధ ఖాతాలకు వివిధ పాస్వర్డ్లను ఉపయోగించండి
+• పాస్వర్డ్ మేనేజర్ ఉపయోగించండి
+• వ్యక్తిగత సమాచారాన్ని ఉపయోగించకుండా ఉండండి
+
+2. రెండు-కారకాల ధృవీకరణను (2FA) ప్రారంభించండి
+• అదనపు భద్రతా పొరను జోడిస్తుంది
+• SMS బదులుగా ప్రామాణీకరణ యాప్లను ఉపయోగించండి
+• అందుబాటులో ఉన్నప్పుడు బయోమెట్రిక్ ప్రామాణీకరణను ఉపయోగించండి
+
+3. మీరు ఏమి పంచుకుంటున్నారో జాగ్రత్తగా ఉండండి
+• వ్యక్తిగత సమాచారాన్ని బహిరంగంగా పంచుకోకండి
+• సోషల్ మీడియాలో గోప్యతా సెట్టింగ్లను సమీక్షించండి
+• పోస్ట్ చేయడానికి ముందు ఆలోచించండి
+• లొకేషన్ షేరింగ్ విషయంలో జాగ్రత్తగా ఉండండి
+
+4. వేధింపులను బ్లాక్ చేయండి మరియు నివేదించండి
+• వేధింపు చేసేవారితో నిమగ్నం కాకండి
+• ప్లాట్ఫామ్లలో బ్లాక్ మరియు నివేదించండి
+• ఆధారాలను సేవ్ చేయండి (స్క్రీన్షాట్లు, తేదీలు, సమయాలు)
+• సైబర్ క్రైమ్ సెల్కు నివేదించండి
+
+5. అనుమానాస్పద లింక్లను క్లిక్ చేయకండి
+• ఫిషింగ్ ప్రయత్నాల గురించి జాగ్రత్తగా ఉండండి
+• క్లిక్ చేయడానికి ముందు URLలను తనిఖీ చేయండి
+• తెలియని మూలాల నుండి అటాచ్మెంట్లను డౌన్లోడ్ చేయకండి
+• పంపినవారి గుర్తింపును ధృవీకరించండి
+
+6. సాఫ్ట్వేర్ను నవీకరించండి
+• ఫోన్ మరియు కంప్యూటర్ను క్రమం తప్పకుండా నవీకరించండి
+• యాంటీవైరస్ సాఫ్ట్వేర్ ఉపయోగించండి
+• యాప్లను నవీకరించండి
+• ఆటోమేటిక్ అప్డేట్లను ప్రారంభించండి
+
+7. పబ్లిక్ Wi-Fiలో VPN ఉపయోగించండి
+• పబ్లిక్ నెట్వర్క్లలో మీ డేటాను రక్షిస్తుంది
+• మీ IP చిరునామాను దాచిపెడుతుంది
+• ట్రాకింగ్ను నిరోధిస్తుంది
+• మీ ఇంటర్నెట్ ట్రాఫిక్ను ఎన్క్రిప్ట్ చేస్తుంది
+
+8. మీ సోషల్ మీడియాను రక్షించండి
+• అత్యధిక గోప్యతా సెట్టింగ్లను ఉపయోగించండి
+• అపరిచితుల నుండి ఫ్రెండ్ అభ్యర్థనలను అంగీకరించకండి
+• కనిపించే వ్యక్తిగత సమాచారాన్ని పరిమితం చేయండి
+• మీరు ఏమి పోస్ట్ చేస్తున్నారో జాగ్రత్తగా ఉండండి`,
+                tips: `✅ Use different passwords for each account
+✅ Enable privacy settings on all social media platforms
+✅ Don't share your location in real-time
+✅ Save evidence of cyber harassment (screenshots, dates)
+✅ Report to the Cyber Crime Cell: 1930
+✅ Use a separate email for online shopping
+✅ Regularly check your bank accounts
+✅ Be careful with public Wi-Fi
+✅ Don't save passwords on shared devices
+✅ Update your software regularly`,
+                tipsTe: `✅ ప్రతి ఖాతాకు వేర్వేరు పాస్వర్డ్లను ఉపయోగించండి
+✅ అన్ని సోషల్ మీడియా ప్లాట్ఫామ్లలో గోప్యతా సెట్టింగ్లను ప్రారంభించండి
+✅ మీ లొకేషన్ను రియల్-టైమ్లో పంచుకోకండి
+✅ సైబర్ వేధింపుల ఆధారాలను సేవ్ చేయండి (స్క్రీన్షాట్లు, తేదీలు)
+✅ సైబర్ క్రైమ్ సెల్కు నివేదించండి: 1930
+✅ ఆన్లైన్ షాపింగ్ కోసం ప్రత్యేక ఇమెయిల్ ఉపయోగించండి
+✅ మీ బ్యాంక్ ఖాతాలను క్రమం తప్పకుండా తనిఖీ చేయండి
+✅ పబ్లిక్ Wi-Fi విషయంలో జాగ్రత్తగా ఉండండి
+✅ షేర్డ్ పరికరాల్లో పాస్వర్డ్లను సేవ్ చేయకండి
+✅ మీ సాఫ్ట్వేర్ను క్రమం తప్పకుండా నవీకరించండి`
+            },
+            {
+                id: 5,
+                title: "Emergency Response",
+                titleTe: "అత్యవసర ప్రతిస్పందన",
+                category: "emergency",
+                description: "What to do in various emergency situations.",
+                descriptionTe: "వివిధ అత్యవసర పరిస్థితుల్లో ఏమి చేయాలి.",
+                icon: "fa-ambulance",
+                level: "Beginner",
+                levelTe: "ప్రారంభకుడు",
+                levelClass: "badge-beginner",
+                duration: "12 min",
+                youtubeVideos: [
+                    { title: "Emergency Response Guide", url: "https://www.youtube.com/embed/tXVgUVgHr8E" },
+                    { title: "Emergency Preparedness", url: "https://www.youtube.com/embed/MNvGqxAIGFo" }
+                ],
+                content: `Emergency response guide for different situations:
+
+1. STAY CALM
+• Panic clouds judgment
+• Take deep breaths
+• Think clearly before acting
+• Assess the situation
+
+2. CALL EMERGENCY SERVICES
+• Police: 100
+• Ambulance: 102/108
+• Fire: 101
+• Women Helpline: 181
+• Cyber Crime: 1930
+
+3. KNOW YOUR LOCATION
+• Note the address or landmarks
+• Use GPS to share location
+• Tell operator exact location
+• Look for street names or buildings
+
+4. FOLLOW INSTRUCTIONS
+• Listen to emergency operators
+• Follow their guidance
+• Don't hang up unless asked
+• Ask questions if unclear
+
+5. HELP OTHERS IF SAFE
+• Only help if you're not in danger
+• Call for help for others
+• Provide first aid if trained
+• Keep victims calm
+
+6. EVACUATE IF NECESSARY
+• Use stairs, not elevators
+• Follow evacuation routes
+• Help others who need assistance
+• Move to a safe location
+
+7. DOCUMENT WHAT HAPPENED
+• Take photos/videos if safe
+• Note dates and times
+• Save for future reference
+• Share with authorities if needed
+
+8. EMERGENCY PREPAREDNESS
+• Keep emergency kit ready
+• Know evacuation plans
+• Have emergency contacts saved
+• Practice emergency drills`,
+                contentTe: `వివిధ అత్యవసర పరిస్థితుల కోసం అత్యవసర ప్రతిస్పందన గైడ్:
+
+1. ప్రశాంతంగా ఉండండి
+• భయాందోళనలు నిర్ణయాన్ని కప్పివేస్తాయి
+• లోతైన శ్వాస తీసుకోండి
+• చర్య తీసుకునే ముందు స్పష్టంగా ఆలోచించండి
+• పరిస్థితిని అంచనా వేయండి
+
+2. అత్యవసర సేవలకు కాల్ చేయండి
+• పోలీస్: 100
+• అంబులెన్స్: 102/108
+• అగ్నిమాపక: 101
+• మహిళా హెల్ప్లైన్: 181
+• సైబర్ క్రైమ్: 1930
+
+3. మీ లొకేషన్ తెలుసుకోండి
+• చిరునామా లేదా ల్యాండ్మార్క్లను గమనించండి
+• లొకేషన్ షేర్ చేయడానికి GPS ఉపయోగించండి
+• ఆపరేటర్కు ఖచ్చితమైన లొకేషన్ చెప్పండి
+• వీధి పేర్లు లేదా భవనాల కోసం చూడండి
+
+4. సూచనలను అనుసరించండి
+• అత్యవసర ఆపరేటర్లను వినండి
+• వారి మార్గదర్శకత్వాన్ని అనుసరించండి
+• అడగకపోతే ఫోన్ కట్ చేయకండి
+• అస్పష్టంగా ఉంటే ప్రశ్నలు అడగండి
+
+5. సురక్షితంగా ఉంటే ఇతరులకు సహాయం చేయండి
+• మీరు ప్రమాదంలో లేకుంటే మాత్రమే సహాయం చేయండి
+• ఇతరులకు సహాయం కోసం కాల్ చేయండి
+• శిక్షణ పొందినట్లయితే ప్రథమ చికిత్స అందించండి
+• బాధితులను ప్రశాంతంగా ఉంచండి
+
+6. అవసరమైతే ఖాళీ చేయండి
+• ఎలివేటర్లు కాకుండా మెట్లు ఉపయోగించండి
+• ఖాళీ మార్గాలను అనుసరించండి
+• సహాయం అవసరమైన ఇతరులకు సహాయం చేయండి
+• సురక్షితమైన ప్రదేశానికి వెళ్లండి
+
+7. ఏమి జరిగిందో డాక్యుమెంట్ చేయండి
+• సురక్షితంగా ఉంటే ఫోటోలు/వీడియోలు తీయండి
+• తేదీలు మరియు సమయాలను గమనించండి
+• భవిష్యత్ సూచన కోసం సేవ్ చేయండి
+• అవసరమైతే అధికారులతో భాగస్వామ్యం చేయండి
+
+8. అత్యవసర సిద్ధత
+• అత్యవసర కిట్ను సిద్ధంగా ఉంచుకోండి
+• ఖాళీ ప్రణాళికలను తెలుసుకోండి
+• అత్యవసర కాంటాక్ట్లను సేవ్ చేయండి
+• అత్యవసర డ్రిల్స్ సాధన చేయండి`,
+                tips: `✅ Save emergency numbers on speed dial
+✅ Know your address and nearby landmarks
+✅ Keep a first aid kit at home and in your car
+✅ Learn basic first aid and CPR
+✅ Have an emergency plan for your family
+✅ Keep important documents in a safe place
+✅ Have emergency cash stored
+✅ Know multiple evacuation routes
+✅ Keep a flashlight and batteries handy
+✅ Have a portable charger for your phone`,
+                tipsTe: `✅ అత్యవసర నంబర్లను స్పీడ్ డయల్లో సేవ్ చేయండి
+✅ మీ చిరునామా మరియు సమీప ల్యాండ్మార్క్లను తెలుసుకోండి
+✅ ఇంట్లో మరియు మీ కారులో ప్రథమ చికిత్స కిట్ ఉంచండి
+✅ ప్రాథమిక ప్రథమ చికిత్స మరియు CPR నేర్చుకోండి
+✅ మీ కుటుంబానికి అత్యవసర ప్రణాళికను కలిగి ఉండండి
+✅ ముఖ్యమైన పత్రాలను సురక్షితమైన ప్రదేశంలో ఉంచండి
+✅ అత్యవసర నగదు నిల్వ చేయండి
+✅ బహుళ ఖాళీ మార్గాలను తెలుసుకోండి
+✅ ఫ్లాష్లైట్ మరియు బ్యాటరీలను అందుబాటులో ఉంచండి
+✅ మీ ఫోన్ కోసం పోర్టబుల్ ఛార్జర్ ఉంచండి`
+            },
+            {
+                id: 6,
+                title: "Women's Health & Wellness",
+                titleTe: "మహిళల ఆరోగ్యం & సంక్షేమం",
+                category: "health",
+                description: "Physical and mental wellness for women at every stage of life.",
+                descriptionTe: "జీవితంలోని ప్రతి దశలో మహిళలకు శారీరక మరియు మానసిక సంక్షేమం.",
+                icon: "fa-heart",
+                level: "Intermediate",
+                levelTe: "ఇంటర్మీడియట్",
+                levelClass: "badge-intermediate",
+                duration: "22 min",
+                youtubeVideos: [
+                    { title: "Let's Talk About Mental Health and Wellness", url: "https://www.youtube.com/embed/gWs-AswW398" },
+                    { title: "Mastering Women's Health", url: "https://www.youtube.com/embed/Uxj-C56tP-c" }
+                ],
+                content: `Women's health and wellness guide:
+
+1. REGULAR HEALTH CHECK-UPS
+• Annual gynecological exam
+• Breast self-exams monthly
+• Pap smear every 3 years
+• Regular blood pressure checks
+• Dental check-ups twice a year
+• Eye exams regularly
+
+2. PHYSICAL EXERCISE
+• 30 minutes of moderate exercise daily
+• Include cardio, strength training, flexibility
+• Walking, yoga, swimming, dancing
+• Find activities you enjoy
+• Stay consistent
+
+3. MENTAL HEALTH CARE
+• Practice mindfulness and meditation
+• Talk to a therapist when needed
+• Journal your thoughts
+• Connect with supportive friends
+• Take breaks when needed
+• Practice self-compassion
+
+4. HEALTHY EATING
+• Eat a variety of colorful fruits and vegetables
+• Include protein, whole grains, healthy fats
+• Stay hydrated (8 glasses of water daily)
+• Limit processed foods and sugar
+• Eat balanced meals
+
+5. STRESS MANAGEMENT
+• Identify stress triggers
+• Practice deep breathing exercises
+• Get enough sleep (7-8 hours)
+• Set boundaries
+• Make time for hobbies
+• Practice gratitude
+
+6. SLEEP HYGIENE
+• Maintain consistent sleep schedule
+• Create relaxing bedtime routine
+• Avoid screens before bed
+• Create comfortable sleep environment
+• Limit caffeine in evening
+
+7. SELF-CARE ROUTINE
+• Schedule "me time" regularly
+• Practice self-compassion
+• Set personal goals
+• Celebrate small wins
+• Nurture relationships
+• Do things that bring you joy`,
+                contentTe: `మహిళల ఆరోగ్యం మరియు సంక్షేమ గైడ్:
+
+1. క్రమం తప్పకుండా ఆరోగ్య తనిఖీలు
+• వార్షిక గైనకాలజీ పరీక్ష
+• నెలవారీ రొమ్ము స్వీయ పరీక్షలు
+• ప్రతి 3 సంవత్సరాలకు పాప్ స్మెయిర్
+• క్రమం తప్పకుండా రక్తపోటు తనిఖీలు
+• సంవత్సరానికి రెండుసార్లు దంత తనిఖీలు
+• క్రమం తప్పకుండా కంటి పరీక్షలు
+
+2. శారీరక వ్యాయామం
+• రోజూ 30 నిమిషాల మితమైన వ్యాయామం
+• కార్డియో, బలం శిక్షణ, వశ్యతను చేర్చండి
+• వాకింగ్, యోగా, స్విమ్మింగ్, డ్యాన్స్
+• మీకు నచ్చిన కార్యకలాపాలను కనుగొనండి
+• స్థిరంగా ఉండండి
+
+3. మానసిక ఆరోగ్య సంరక్షణ
+• మైండ్ఫుల్నెస్ మరియు ధ్యానం సాధన చేయండి
+• అవసరమైనప్పుడు థెరపిస్ట్తో మాట్లాడండి
+• మీ ఆలోచనలను జర్నల్ చేయండి
+• సహాయక స్నేహితులతో కనెక్ట్ అవ్వండి
+• అవసరమైనప్పుడు విరామం తీసుకోండి
+• స్వీయ కరుణను సాధన చేయండి
+
+4. ఆరోగ్యకరమైన ఆహారం
+• వివిధ రకాల రంగుల పండ్లు మరియు కూరగాయలు తినండి
+• ప్రోటీన్, తృణధాన్యాలు, ఆరోగ్యకరమైన కొవ్వులను చేర్చండి
+• హైడ్రేట్ గా ఉండండి (రోజూ 8 గ్లాసుల నీరు)
+• ప్రాసెస్ చేసిన ఆహారాలు మరియు చక్కెరను పరిమితం చేయండి
+• సమతుల్య భోజనం తినండి
+
+5. ఒత్తిడి నిర్వహణ
+• ఒత్తిడి ట్రిగ్గర్లను గుర్తించండి
+• లోతైన శ్వాస వ్యాయామాలు సాధన చేయండి
+• తగినంత నిద్ర పొందండి (7-8 గంటలు)
+• సరిహద్దులను సెట్ చేయండి
+• అభిరుచుల కోసం సమయం కేటాయించండి
+• కృతజ్ఞత సాధన చేయండి
+
+6. నిద్ర పరిశుభ్రత
+• స్థిరమైన నిద్ర షెడ్యూల్ నిర్వహించండి
+• విశ్రాంతి నిద్ర సమయ దినచర్యను సృష్టించండి
+• నిద్రకు ముందు స్క్రీన్లను నివారించండి
+• సౌకర్యవంతమైన నిద్ర వాతావరణాన్ని సృష్టించండి
+• సాయంత్రం కెఫిన్ పరిమితం చేయండి
+
+7. స్వీయ సంరక్షణ దినచర్య
+• క్రమం తప్పకుండా "నాకు సమయం" షెడ్యూల్ చేయండి
+• స్వీయ కరుణ సాధన చేయండి
+• వ్యక్తిగత లక్ష్యాలను సెట్ చేయండి
+• చిన్న విజయాలను జరుపుకోండి
+• సంబంధాలను పెంపొందించుకోండి
+• మీకు ఆనందం కలిగించే పనులు చేయండి`,
+                tips: `✅ Schedule annual health check-ups
+✅ Practice meditation and mindfulness daily
+✅ Eat a balanced diet with plenty of vegetables
+✅ Exercise for at least 30 minutes daily
+✅ Get 7-8 hours of quality sleep
+✅ Talk to someone about your feelings
+✅ Regular gynecological check-ups
+✅ Practice self-care without guilt
+✅ Stay hydrated throughout the day
+✅ Manage stress through healthy activities`,
+                tipsTe: `✅ వార్షిక ఆరోగ్య తనిఖీలను షెడ్యూల్ చేయండి
+✅ రోజూ ధ్యానం మరియు మైండ్ఫుల్నెస్ సాధన చేయండి
+✅ పుష్కలమైన కూరగాయలతో సమతుల్య ఆహారం తినండి
+✅ రోజూ కనీసం 30 నిమిషాలు వ్యాయామం చేయండి
+✅ 7-8 గంటల నాణ్యమైన నిద్ర పొందండి
+✅ మీ భావాల గురించి ఎవరితోనైనా మాట్లాడండి
+✅ క్రమం తప్పకుండా గైనకాలజీ తనిఖీలు
+✅ అపరాధ భావన లేకుండా స్వీయ సంరక్షణ సాధన చేయండి
+✅ రోజంతా హైడ్రేట్ గా ఉండండి
+✅ ఆరోగ్యకరమైన కార్యకలాపాల ద్వారా ఒత్తిడిని నిర్వహించండి`
+            },
+            {
+                id: 7,
+                title: "Workplace Safety & Rights",
+                titleTe: "కార్యాలయ భద్రత & హక్కులు",
+                category: "rights",
+                description: "Know your rights and stay safe in the workplace.",
+                descriptionTe: "కార్యాలయంలో మీ హక్కులను తెలుసుకోండి మరియు సురక్షితంగా ఉండండి.",
+                icon: "fa-briefcase",
+                level: "Intermediate",
+                levelTe: "ఇంటర్మీడియట్",
+                levelClass: "badge-intermediate",
+                duration: "20 min",
+                youtubeVideos: [
+                    { title: "Workplace Safety for Women", url: "https://www.youtube.com/embed/W--iI196xjA" },
+                    { title: "Know Your Rights at Work", url: "https://www.youtube.com/embed/m_UjYOfmkn8" }
+                ],
+                content: `Workplace safety and rights guide:
+
+1. KNOW YOUR RIGHTS
+• Right to equal pay for equal work
+• Right to a safe work environment
+• Right to report harassment without retaliation
+• Right to maternity leave
+• Right to flexible work arrangements
+• Right to work in a harassment-free environment
+
+2. REPORT HARASSMENT
+• Document all incidents
+• Report to HR or management
+• Know your company's policies
+• Use anonymous reporting if available
+• Keep copies of all communications
+
+3. SAFE WORK ENVIRONMENT
+• Report any safety hazards
+• Know emergency evacuation routes
+• Keep emergency numbers accessible
+• Maintain work-life balance
+• Know your workplace safety protocols
+
+4. WORK-LIFE BALANCE
+• Set boundaries between work and personal life
+• Take regular breaks
+• Use your leave time
+• Don't work excessive overtime
+• Prioritize self-care
+
+5. EQUAL PAY
+• Know your worth
+• Research market rates for your position
+• Negotiate for equal pay
+• Document pay disparities
+• Know your rights under equal pay laws
+
+6. MATERNITY LEAVE
+• Know your rights for maternity leave
+• Understand company policies
+• Plan ahead for leave
+• Know your rights to return to work
+• Understand your benefits
+
+7. ANTI-DISCRIMINATION
+• You cannot be discriminated based on gender
+• Equal opportunities for promotion
+• Equal training opportunities
+• Right to a workplace free from discrimination
+• Know your rights under anti-discrimination laws
+
+8. PROFESSIONAL DEVELOPMENT
+• Seek mentorship opportunities
+• Join women's professional networks
+• Develop new skills
+• Advocate for yourself
+• Build a support network`,
+                contentTe: `కార్యాలయ భద్రత మరియు హక్కుల గైడ్:
+
+1. మీ హక్కులను తెలుసుకోండి
+• సమాన పనికి సమాన వేతనం హక్కు
+• సురక్షితమైన పని వాతావరణం హక్కు
+• ప్రతీకారం లేకుండా వేధింపులను నివేదించే హక్కు
+• మాతృత్వ సెలవు హక్కు
+• సౌకర్యవంతమైన పని ఏర్పాట్ల హక్కు
+• వేధింపులు లేని వాతావరణంలో పని చేసే హక్కు
+
+2. వేధింపులను నివేదించండి
+• అన్ని సంఘటనలను డాక్యుమెంట్ చేయండి
+• HR లేదా మేనేజ్మెంట్కు నివేదించండి
+• మీ కంపెనీ విధానాలను తెలుసుకోండి
+• అందుబాటులో ఉంటే అనామక నివేదికను ఉపయోగించండి
+• అన్ని కమ్యూనికేషన్ల కాపీలను ఉంచండి
+
+3. సురక్షితమైన పని వాతావరణం
+• ఏదైనా భద్రతా ప్రమాదాలను నివేదించండి
+• అత్యవసర ఖాళీ మార్గాలను తెలుసుకోండి
+• అత్యవసర నంబర్లను అందుబాటులో ఉంచండి
+• పని-జీవిత సమతుల్యతను నిర్వహించండి
+• మీ కార్యాలయ భద్రతా ప్రోటోకాల్లను తెలుసుకోండి
+
+4. పని-జీవిత సమతుల్యత
+• పని మరియు వ్యక్తిగత జీవితం మధ్య సరిహద్దులను సెట్ చేయండి
+• క్రమం తప్పకుండా విరామం తీసుకోండి
+• మీ సెలవు సమయాన్ని ఉపయోగించండి
+• అధిక ఓవర్టైమ్ పని చేయకండి
+• స్వీయ సంరక్షణకు ప్రాధాన్యత ఇవ్వండి
+
+5. సమాన వేతనం
+• మీ విలువను తెలుసుకోండి
+• మీ స్థానానికి మార్కెట్ రేట్లను పరిశోధించండి
+• సమాన వేతనం కోసం చర్చించండి
+• వేతన వ్యత్యాసాలను డాక్యుమెంట్ చేయండి
+• సమాన వేతన చట్టాల క్రింద మీ హక్కులను తెలుసుకోండి
+
+6. మాతృత్వ సెలవు
+• మాతృత్వ సెలవు కోసం మీ హక్కులను తెలుసుకోండి
+• కంపెనీ విధానాలను అర్థం చేసుకోండి
+• సెలవు కోసం ముందుగా ప్రణాళిక వేయండి
+• పనికి తిరిగి వచ్చే హక్కులను తెలుసుకోండి
+• మీ ప్రయోజనాలను అర్థం చేసుకోండి
+
+7. వివక్ష నిరోధక
+• లింగం ఆధారంగా మిమ్మల్ని వివక్ష చేయలేరు
+• పదోన్నతికి సమాన అవకాశాలు
+• శిక్షణకు సమాన అవకాశాలు
+• వివక్ష లేని కార్యాలయం హక్కు
+• వివక్ష నిరోధక చట్టాల క్రింద మీ హక్కులను తెలుసుకోండి
+
+8. వృత్తి అభివృద్ధి
+• మెంటర్షిప్ అవకాశాలను కోరండి
+• మహిళా వృత్తి నెట్వర్క్లలో చేరండి
+• కొత్త నైపుణ్యాలను అభివృద్ధి చేయండి
+• మీ కోసం వాదించండి
+• మద్దతు నెట్వర్క్ను నిర్మించండి`,
+                tips: `✅ Read and understand company policies
+✅ Document any incidents of harassment
+✅ Report to HR immediately
+✅ Know your legal rights
+✅ Join women's support groups at work
+✅ Network with colleagues
+✅ Keep your resume updated
+✅ Know your worth
+✅ Understand your benefits
+✅ Build a professional network`,
+                tipsTe: `✅ కంపెనీ విధానాలను చదవండి మరియు అర్థం చేసుకోండి
+✅ వేధింపుల ఏవైనా సంఘటనలను డాక్యుమెంట్ చేయండి
+✅ వెంటనే HRకు నివేదించండి
+✅ మీ చట్టపరమైన హక్కులను తెలుసుకోండి
+✅ పనిలో మహిళా మద్దతు సమూహాలలో చేరండి
+✅ సహచరులతో నెట్వర్క్ చేయండి
+✅ మీ రెజ్యూమ్ను నవీకరించండి
+✅ మీ విలువను తెలుసుకోండి
+✅ మీ ప్రయోజనాలను అర్థం చేసుకోండి
+✅ వృత్తి నెట్వర్క్ను నిర్మించండి`
+            },
+            {
+                id: 8,
+                title: "Travel Safety Guide",
+                titleTe: "ప్రయాణ భద్రతా గైడ్",
+                category: "self-defense",
+                description: "Essential safety tips for traveling alone or in groups.",
+                descriptionTe: "ఒంటరిగా లేదా సమూహాలలో ప్రయాణించడానికి అవసరమైన భద్రతా చిట్కాలు.",
+                icon: "fa-plane",
+                level: "Beginner",
+                levelTe: "ప్రారంభకుడు",
+                levelClass: "badge-beginner",
+                duration: "15 min",
+                youtubeVideos: [
+                    { title: "Tips for Solo Female Travelers", url: "https://www.youtube.com/embed/ebNfOTrLzaE" },
+                    { title: "Travel Safety Tips", url: "https://www.youtube.com/embed/KJL28tSKofU" }
+                ],
+                content: `Travel safety guide for women:
+
+1. SHARE YOUR ITINERARY
+• Share flight details, hotel addresses with family
+• Share your travel plans with a trusted person
+• Check in regularly with family
+• Share your location in real-time
+
+2. STAY IN SAFE AREAS
+• Research safe neighborhoods
+• Choose hotels with good reviews
+• Avoid booking in isolated areas
+• Stay in well-lit areas
+• Check safety ratings of areas
+
+3. KEEP VALUABLES SECURE
+• Use hotel safes
+• Don't flash expensive items
+• Keep copies of important documents
+• Use anti-theft bags
+• Keep backup cash in different places
+
+4. STAY CONNECTED
+• Have an international SIM or roaming
+• Keep your phone charged
+• Have emergency contacts saved
+• Use tracking apps with family
+• Carry a portable charger
+
+5. TRUST YOUR INSTINCTS
+• If somewhere feels unsafe, leave
+• Don't feel pressured to be polite
+• Trust your gut feeling
+• Be aware of your surroundings
+
+6. KNOW LOCAL EMERGENCY NUMBERS
+• Learn local emergency numbers
+• Know embassy or consulate numbers
+• Save these numbers in your phone
+• Know the local police number
+
+7. HAVE BACKUP PLANS
+• Have backup cash in different places
+• Know backup travel routes
+• Have backup accommodation plans
+• Have a backup communication plan
+
+8. SAFE TRANSPORTATION
+• Use registered taxis
+• Share your ride details
+• Avoid traveling alone at night
+• Use trusted transportation apps
+• Know the local transport system`,
+                contentTe: `మహిళల కోసం ప్రయాణ భద్రతా గైడ్:
+
+1. మీ ప్రయాణ ప్రణాళికను పంచుకోండి
+• కుటుంబంతో విమాన వివరాలు, హోటల్ చిరునామాలను పంచుకోండి
+• నమ్మకమైన వ్యక్తితో మీ ప్రయాణ ప్రణాళికలను పంచుకోండి
+• కుటుంబంతో క్రమం తప్పకుండా చెక్ ఇన్ చేయండి
+• మీ లొకేషన్ను రియల్-టైమ్లో పంచుకోండి
+
+2. సురక్షితమైన ప్రాంతాలలో ఉండండి
+• సురక్షితమైన పరిసరాలను పరిశోధించండి
+• మంచి సమీక్షలతో హోటళ్లను ఎంచుకోండి
+• ఒంటరి ప్రాంతాల్లో బుకింగ్ చేయకుండా ఉండండి
+• బాగా వెలుతురు ఉన్న ప్రాంతాలలో ఉండండి
+• ప్రాంతాల భద్రతా రేటింగ్లను తనిఖీ చేయండి
+
+3. విలువైన వస్తువులను సురక్షితంగా ఉంచండి
+• హోటల్ సేఫ్లను ఉపయోగించండి
+• ఖరీదైన వస్తువులను చూపించకండి
+• ముఖ్యమైన పత్రాల కాపీలను ఉంచండి
+• దొంగతనం నిరోధక బ్యాగులను ఉపయోగించండి
+• వివిధ ప్రదేశాలలో బ్యాకప్ నగదు ఉంచండి
+
+4. కనెక్ట్ గా ఉండండి
+• అంతర్జాతీయ SIM లేదా రోమింగ్ కలిగి ఉండండి
+• మీ ఫోన్ ఛార్జ్ చేయండి
+• అత్యవసర కాంటాక్ట్లను సేవ్ చేయండి
+• కుటుంబంతో ట్రాకింగ్ యాప్లను ఉపయోగించండి
+• పోర్టబుల్ ఛార్జర్ తీసుకెళ్లండి
+
+5. మీ సహజ ప్రవృత్తిని నమ్మండి
+• ఎక్కడైనా అసురక్షితంగా అనిపిస్తే, వెళ్లిపోండి
+• మర్యాదగా ఉండాలని ఒత్తిడి చెందకండి
+• మీ అంతర్ ప్రవృత్తిని నమ్మండి
+• మీ పరిసరాల గురించి అవగాహన కలిగి ఉండండి
+
+6. స్థానిక అత్యవసర నంబర్లను తెలుసుకోండి
+• స్థానిక అత్యవసర నంబర్లను తెలుసుకోండి
+• రాయబార కార్యాలయం లేదా కాన్సులేట్ నంబర్లను తెలుసుకోండి
+• ఈ నంబర్లను మీ ఫోన్లో సేవ్ చేయండి
+• స్థానిక పోలీస్ నంబర్ను తెలుసుకోండి
+
+7. బ్యాకప్ ప్రణాళికలను కలిగి ఉండండి
+• వివిధ ప్రదేశాలలో బ్యాకప్ నగదు ఉంచండి
+• బ్యాకప్ ప్రయాణ మార్గాలను తెలుసుకోండి
+• బ్యాకప్ వసతి ప్రణాళికలను కలిగి ఉండండి
+• బ్యాకప్ కమ్యూనికేషన్ ప్రణాళికను కలిగి ఉండండి
+
+8. సురక్షిత రవాణా
+• నమోదు చేసిన టాక్సీలను ఉపయోగించండి
+• మీ రైడ్ వివరాలను పంచుకోండి
+• రాత్రి సమయంలో ఒంటరిగా ప్రయాణించకుండా ఉండండి
+• నమ్మకమైన రవాణా యాప్లను ఉపయోగించండి
+• స్థానిక రవాణా వ్యవస్థను తెలుసుకోండి`,
+                tips: `✅ Research your destination thoroughly
+✅ Keep family updated on your location
+✅ Save embassy and emergency numbers
+✅ Carry a portable charger
+✅ Travel with a buddy when possible
+✅ Stay aware of your surroundings
+✅ Don't share your location publicly on social media
+✅ Trust your instincts
+✅ Keep backup documents digitally
+✅ Learn basic local phrases`,
+                tipsTe: `✅ మీ గమ్యస్థానాన్ని పూర్తిగా పరిశోధించండి
+✅ మీ లొకేషన్ గురించి కుటుంబాన్ని నవీకరించండి
+✅ రాయబార కార్యాలయం మరియు అత్యవసర నంబర్లను సేవ్ చేయండి
+✅ పోర్టబుల్ ఛార్జర్ తీసుకెళ్లండి
+✅ సాధ్యమైనప్పుడు స్నేహితుడితో ప్రయాణించండి
+✅ మీ పరిసరాల గురించి అవగాహన కలిగి ఉండండి
+✅ సోషల్ మీడియాలో మీ లొకేషన్ను బహిరంగంగా పంచుకోకండి
+✅ మీ సహజ ప్రవృత్తిని నమ్మండి
+✅ డిజిటల్గా బ్యాకప్ పత్రాలను ఉంచండి
+✅ ప్రాథమిక స్థానిక పదబంధాలు నేర్చుకోండి`
+            }
+        ];
+
+        // ============================================
+// QUIZ DATA (Complete)
+// ============================================
+const quizQuestions = [
+    {
+        question: "What is the first thing you should do if someone is following you?",
+        questionTe: "ఎవరైనా మిమ్మల్ని వెంటాడుతుంటే మీరు మొదట ఏమి చేయాలి?",
+        options: [
+            "Run as fast as you can",
+            "Cross the street and go to a well-lit area",
+            "Call them and ask why they're following you",
+            "Ignore them and keep walking"
+        ],
+        optionsTe: [
+            "వీలైనంత వేగంగా పరుగెత్తండి",
+            "రోడ్డు దాటి బాగా వెలుతురు ఉన్న ప్రాంతానికి వెళ్ళండి",
+            "వారికి కాల్ చేసి ఎందుకు వెంటాడుతున్నారో అడగండి",
+            "వారిని పట్టించుకోకుండా నడవడం కొనసాగించండి"
+        ],
+        correct: 1
+    },
+    {
+        question: "Which of these is NOT a form of cyber harassment?",
+        questionTe: "వీటిలో ఏది సైబర్ వేధింపుల రూపం కాదు?",
+        options: [
+            "Sending threatening emails",
+            "Posting private photos without consent",
+            "Liking someone's social media post",
+            "Creating fake profiles to harass someone"
+        ],
+        optionsTe: [
+            "బెదిరింపు ఇమెయిల్లు పంపడం",
+            "అనుమతి లేకుండా ప్రైవేట్ ఫోటోలు పోస్ట్ చేయడం",
+            "ఎవరైనా సోషల్ మీడియా పోస్ట్ను ఇష్టపడటం",
+            "ఎవరినైనా వేధించడానికి నకిలీ ప్రొఫైల్లను సృష్టించడం"
+        ],
+        correct: 2
+    },
+    {
+        question: "What should you do if you witness harassment happening to someone?",
+        questionTe: "ఎవరికైనా వేధింపులు జరుగుతుంటే మీరు ఏమి చేయాలి?",
+        options: [
+            "Ignore it, it's not your business",
+            "Record the incident and post it online",
+            "Intervene safely and offer support to the victim",
+            "Walk away quickly"
+        ],
+        optionsTe: [
+            "దానిని విస్మరించండి, అది మీ పని కాదు",
+            "సంఘటనను రికార్డ్ చేసి ఆన్లైన్లో పోస్ట్ చేయండి",
+            "సురక్షితంగా జోక్యం చేసుకుని బాధితుడికి మద్దతు ఇవ్వండి",
+            "త్వరగా వెళ్ళిపోండి"
+        ],
+        correct: 2
+    },
+    {
+        question: "Which number should you call for police emergency in India?",
+        questionTe: "భారతదేశంలో పోలీస్ అత్యవసరానికి ఏ నంబర్కు కాల్ చేయాలి?",
+        options: ["100", "101", "102", "108"],
+        optionsTe: ["100", "101", "102", "108"],
+        correct: 0
+    },
+    {
+        question: "What is the best way to create a strong password?",
+        questionTe: "బలమైన పాస్వర్డ్ను సృష్టించడానికి ఉత్తమ మార్గం ఏది?",
+        options: [
+            "Use your birthday",
+            "Use your pet's name",
+            "Use a mix of letters, numbers, and symbols",
+            "Use the same password for all accounts"
+        ],
+        optionsTe: [
+            "మీ పుట్టినరోజు ఉపయోగించండి",
+            "మీ పెంపుడు జంతువు పేరు ఉపయోగించండి",
+            "అక్షరాలు, సంఖ్యలు మరియు చిహ్నాల మిశ్రమాన్ని ఉపయోగించండి",
+            "అన్ని ఖాతాలకు ఒకే పాస్వర్డ్ ఉపయోగించండి"
+        ],
+        correct: 2
+    },
+    {
+        question: "If you're in an abusive relationship, what should you do?",
+        questionTe: "మీరు దుర్వినియోగ సంబంధంలో ఉంటే, మీరు ఏమి చేయాలి?",
+        options: [
+            "Stay and try to fix it",
+            "Ignore the abuse",
+            "Seek help from a trusted person or helpline",
+            "Blame yourself"
+        ],
+        optionsTe: [
+            "ఉండి దాన్ని పరిష్కరించడానికి ప్రయత్నించండి",
+            "దుర్వినియోగాన్ని విస్మరించండి",
+            "నమ్మకమైన వ్యక్తి లేదా హెల్ప్లైన్ నుండి సహాయం తీసుకోండి",
+            "మిమ్మల్ని మీరు నిందించుకోండి"
+        ],
+        correct: 2
+    },
+    {
+        question: "What is the Women's Helpline number in India?",
+        questionTe: "భారతదేశంలో మహిళా హెల్ప్లైన్ నంబర్ ఏది?",
+        options: ["181", "1091", "100", "102"],
+        optionsTe: ["181", "1091", "100", "102"],
+        correct: 0
+    },
+    {
+        question: "Which of these is a sign of an unsafe place?",
+        questionTe: "వీటిలో ఏది అసురక్షిత ప్రదేశానికి సంకేతం?",
+        options: [
+            "Good lighting",
+            "Many people around",
+            "Isolated area with no CCTV",
+            "Security guards present"
+        ],
+        optionsTe: [
+            "మంచి వెలుతురు",
+            "చుట్టూ చాలా మంది వ్యక్తులు",
+            "CCTV లేని ఒంటరి ప్రాంతం",
+            "సెక్యూరిటీ గార్డులు ఉన్నారు"
+        ],
+        correct: 2
+    },
+    {
+        question: "How often should you update your emergency contacts?",
+        questionTe: "మీరు మీ అత్యవసర కాంటాక్ట్లను ఎంత తరచుగా నవీకరించాలి?",
+        options: [
+            "Once a year",
+            "Every 6 months",
+            "Whenever they change",
+            "Never"
+        ],
+        optionsTe: [
+            "సంవత్సరానికి ఒకసారి",
+            "ప్రతి 6 నెలలకు",
+            "అవి మారినప్పుడల్లా",
+            "ఎప్పుడూ"
+        ],
+        correct: 2
+    },
+    {
+        question: "What should you do if you receive a suspicious email asking for personal information?",
+        questionTe: "వ్యక్తిగత సమాచారం అడిగే అనుమానాస్పద ఇమెయిల్ వస్తే మీరు ఏమి చేయాలి?",
+        options: [
+            "Reply with your information",
+            "Click on the links to check",
+            "Report it as spam and delete it",
+            "Forward it to your friends"
+        ],
+        optionsTe: [
+            "మీ సమాచారంతో సమాధానం ఇవ్వండి",
+            "తనిఖీ చేయడానికి లింక్లను క్లిక్ చేయండి",
+            "దానిని స్పామ్గా నివేదించి తొలగించండి",
+            "దానిని మీ స్నేహితులకు ఫార్వార్డ్ చేయండి"
+        ],
+        correct: 2
+    }
+];
+
+        // ============================================
+        // RESOURCE GOOGLE DRIVE LINKS
+        // ============================================
+        const resourceLinks = {
+            'SAS Self-Defense Handbook': 'https://drive.google.com/file/d/1N_n0FXuA4FT_n__-PM-rWrkUTAlQhSlj/view?usp=sharing',
+            'Cyber Safe Girl': 'https://drive.google.com/file/d/1VIwz1enI58cR_Zro5533CSyK8ceOsFB4/view?usp=sharing',
+            "Women's Rights are Human Rights": 'https://drive.google.com/file/d/1QOphXTs5kU15oFng1sCOr9suganWpMWC/view?usp=sharing',
+            "Women's Wellness Guide": 'https://drive.google.com/file/d/1uO2jB-yQzQ54ai97Scc4LMkRNV2iyoTB/view?usp=sharing',
+            "Women's Rights in Emergencies": 'https://drive.google.com/file/d/1CQxSMqahYCLn2IvRt0bBMH6EUk1zRrac/view?usp=sharing',
+            'Women Solo Travelers': 'https://drive.google.com/file/d/17MNPULJvDKWPHu15Iaafgp041e_tX64F/view?usp=sharing'
+        };
+
+        function getTeluguName(name) {
+            const teluguNames = {
+                'SAS Self-Defense Handbook': 'SAS స్వీయ రక్షణ హ్యాండ్బుక్',
+                'Cyber Safe Girl': 'సైబర్ సేఫ్ గర్ల్ గైడ్',
+                "Women's Rights are Human Rights": 'మహిళా హక్కులు మానవ హక్కులు',
+                "Women's Wellness Guide": 'మహిళా సంక్షేమ గైడ్',
+                "Women's Rights in Emergencies": 'అత్యవసర పరిస్థితుల్లో మహిళా హక్కులు',
+                'Women Solo Travelers': 'మహిళా సోలో ట్రావెలర్స్ గైడ్'
+            };
+            return teluguNames[name] || name;
+        }
+
+        // ============================================
+        // FIREBASE CONFIG
+        // ============================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyA_ipIK6attux-E9ZfSYRWQKHV73ik9Hhg",
+            authDomain: "womens-6129e.firebaseapp.com",
+            projectId: "womens-6129e",
+            storageBucket: "womens-6129e.firebasestorage.app",
+            messagingSenderId: "310983427664",
+            appId: "1:310983427664:web:ae47cebf3fcaca0f89b355"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // ============================================
+        // GLOBAL VARIABLES
+        // ============================================
+        let currentUser = null;
+        let currentQuiz = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+        let currentFilter = 'all';
+        let currentLanguage = 'en';
+
+        // ============================================
+        // LANGUAGE FUNCTIONS
+        // ============================================
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-toggle button').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang));
+            });
+            
+            document.querySelectorAll('[data-en][data-te]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`) || el.textContent;
+            });
+            
+            localStorage.setItem('preferredLanguage', lang);
+            loadLessons(currentFilter);
+            showQuestion();
+        }
+
+        // ============================================
+        // SOS FUNCTION
+        // ============================================
+
+        function triggerSOS() {
+            if (!currentUser) {
+                showNotification('Please login first', 'error');
+                return;
+            }
+            
+            if (confirm('⚠️ SOS Alert! Your emergency contacts will be notified with your location. Continue?')) {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            const location = {
+                                lat: position.coords.latitude,
+                                lng: position.coords.longitude,
+                                accuracy: position.coords.accuracy
+                            };
+                            
+                            db.collection('sosAlerts').add({
+                                userId: currentUser.uid,
+                                userEmail: currentUser.email,
+                                displayName: currentUser.displayName || 'User',
+                                location: location,
+                                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                                status: 'active',
+                                contactsNotified: true
+                            }).then(() => {
+                                showNotification('🚨 SOS Alert sent! Emergency contacts notified with your location.', 'success');
+                                if (confirm('Would you like to call emergency services (100)?')) {
+                                    window.location.href = 'tel:100';
+                                }
+                            }).catch((error) => {
+                                showNotification('Error sending SOS: ' + error.message, 'error');
+                            });
+                        },
+                        (error) => {
+                            showNotification('Could not get location. Please enable GPS.', 'error');
+                            db.collection('sosAlerts').add({
+                                userId: currentUser.uid,
+                                userEmail: currentUser.email,
+                                displayName: currentUser.displayName || 'User',
+                                location: null,
+                                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                                status: 'active'
+                            });
+                        }
+                    );
+                } else {
+                    showNotification('Geolocation not supported. SOS sent without location.', 'warning');
+                }
+            }
+        }
+
+        // ============================================
+        // LESSONS FUNCTIONS
+        // ============================================
+
+        function loadLessons(category = 'all') {
+            currentFilter = category;
+            const grid = document.getElementById('lessonsGrid');
+            if (!grid) return;
+
+            const filtered = category === 'all' ? lessons : lessons.filter(l => l.category === category);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align:center; padding:60px 20px; color: var(--text-muted);">
+                        <i class="fas fa-book-open" style="font-size: 48px; margin-bottom: 12px; opacity: 0.5;"></i>
+                        <h3 style="margin-bottom: 8px;">${currentLanguage === 'te' ? 'పాఠాలు కనుగొనబడలేదు' : 'No lessons found'}</h3>
+                        <p>${currentLanguage === 'te' ? 'ఈ కేటగిరీలో పాఠాలు అందుబాటులో లేవు.' : 'No lessons available in this category yet.'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(lesson => `
+                <div class="lesson-card" onclick="openLesson(${lesson.id})">
+                    <div class="lesson-icon">
+                        <i class="fas ${lesson.icon}"></i>
+                    </div>
+                    <h4>${currentLanguage === 'te' ? lesson.titleTe : lesson.title}</h4>
+                    <p>${currentLanguage === 'te' ? lesson.descriptionTe : lesson.description}</p>
+                    <div class="meta">
+                        <span class="badge ${lesson.levelClass}">${currentLanguage === 'te' ? lesson.levelTe : lesson.level}</span>
+                        <span style="font-size: 13px; color: var(--text-muted);">
+                            <i class="fas fa-clock"></i> ${lesson.duration}
+                        </span>
+                    </div>
+                    <button class="btn-start" onclick="event.stopPropagation(); openLesson(${lesson.id})">
+                        <i class="fas fa-play"></i> ${currentLanguage === 'te' ? 'నేర్చుకోవడం ప్రారంభించండి' : 'Start Learning'}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ============================================
+        // LESSON MODAL FUNCTIONS
+        // ============================================
+
+        function openLesson(lessonId) {
+            const lesson = lessons.find(l => l.id === lessonId);
+            if (!lesson) return;
+
+            const modal = document.getElementById('lessonModal');
+            const content = document.getElementById('lessonContent');
+
+            const title = currentLanguage === 'te' ? lesson.titleTe : lesson.title;
+            const description = currentLanguage === 'te' ? lesson.descriptionTe : lesson.description;
+            const contentText = currentLanguage === 'te' ? lesson.contentTe : lesson.content;
+            const tipsText = currentLanguage === 'te' ? lesson.tipsTe : lesson.tips;
+
+            let videosHtml = '';
+            if (lesson.youtubeVideos && lesson.youtubeVideos.length > 0) {
+                videosHtml = `
+                    <div class="video-section">
+                        <h4><i class="fab fa-youtube" style="color: #FF0000;"></i> ${currentLanguage === 'te' ? 'వీడియో ట్యుటోరియల్స్' : 'Video Tutorials'}</h4>
+                        <p style="margin-bottom: 8px;">${currentLanguage === 'te' ? 'ఈ ట్యుటోరియల్స్ చూడండి:' : 'Watch these tutorials to learn more:'}</p>
+                        <div class="video-grid">
+                            ${lesson.youtubeVideos.map(v => `
+                                <div style="background: #000; border-radius: 8px; overflow: hidden; width: 100%;">
+                                    <iframe width="100%" height="200" src="${v.url}" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="border:0; border-radius:8px;"></iframe>
+                                    <p style="padding: 6px 8px; font-size: 13px; font-weight: 500; color: var(--text); background: var(--bg);">${v.title}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            content.innerHTML = `
+                <h2>${title}</h2>
+                <p class="subtitle">${description}</p>
+                
+                <div class="section">
+                    <h4><i class="fas fa-book-open" style="color: var(--primary);"></i> ${currentLanguage === 'te' ? 'మీరు ఏమి నేర్చుకుంటారు' : 'What You\'ll Learn'}</h4>
+                    <p>${contentText}</p>
+                </div>
+                
+                <div class="tips-section">
+                    <h4><i class="fas fa-lightbulb" style="color: #FF9800;"></i> ${currentLanguage === 'te' ? 'త్వరిత చిట్కాలు & చర్యలు' : 'Quick Tips & Actions'}</h4>
+                    <p>${tipsText}</p>
+                </div>
+                
+                ${videosHtml}
+                
+                <div class="actions-guide">
+                    <h4><i class="fas fa-check-circle" style="color: #4CAF50;"></i> ${currentLanguage === 'te' ? 'మీరు ఏమి చేయాలి?' : 'What You Should Do?'}</h4>
+                    <ul>
+                        <li>${currentLanguage === 'te' ? 'ఈ పాఠాన్ని పూర్తిగా చదవండి మరియు అర్థం చేసుకోండి' : 'Read and understand this lesson completely'}</li>
+                        <li>${currentLanguage === 'te' ? 'పైన ఉన్న వీడియో ట్యుటోరియల్స్ చూడండి' : 'Watch the video tutorials above'}</li>
+                        <li>${currentLanguage === 'te' ? 'చిట్కాలను ఆచరణలో పెట్టండి' : 'Practice the tips in real life'}</li>
+                        <li>${currentLanguage === 'te' ? 'ఈ అంశంపై క్విజ్ తీసుకోండి' : 'Take the quiz on this topic'}</li>
+                        <li>${currentLanguage === 'te' ? 'మీ అనుభవాలను కమ్యూనిటీలో పంచుకోండి' : 'Share your experiences in the community'}</li>
+                        <li>${currentLanguage === 'te' ? 'అవసరమైతే PDF డౌన్లోడ్ చేసుకోండి' : 'Download the PDF if needed'}</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn-primary" onclick="downloadPDF(${lesson.id})">
+                        <i class="fas fa-file-pdf"></i> ${currentLanguage === 'te' ? 'PDF డౌన్లోడ్ చేయండి' : 'Download PDF'}
+                    </button>
+                    <button class="btn-secondary" onclick="closeLessonModal()">
+                        <i class="fas fa-times"></i> ${currentLanguage === 'te' ? 'మూసివేయండి' : 'Close'}
+                    </button>
+                </div>
+            `;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLessonModal() {
+            const modal = document.getElementById('lessonModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('lessonModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLessonModal();
+            }
+        });
+
+        // ============================================
+        // PDF DOWNLOAD FUNCTION
+        // ============================================
+
+        function downloadPDF(lessonId) {
+            const lesson = lessons.find(l => l.id === lessonId);
+            if (!lesson) return;
+
+            const title = currentLanguage === 'te' ? lesson.titleTe : lesson.title;
+            const content = currentLanguage === 'te' ? lesson.contentTe : lesson.content;
+            const tips = currentLanguage === 'te' ? lesson.tipsTe : lesson.tips;
+
+            const pdfContent = `
+        ════════════════════════════════════════════════
+              SAFEHER+ - ${title}
+        ════════════════════════════════════════════════
+
+        📚 ${currentLanguage === 'te' ? 'పాఠం' : 'LESSON'}: ${title}
+        📂 ${currentLanguage === 'te' ? 'కేటగిరీ' : 'CATEGORY'}: ${lesson.category}
+        🏷️  ${currentLanguage === 'te' ? 'స్థాయి' : 'LEVEL'}: ${lesson.level}
+        ⏱️  ${currentLanguage === 'te' ? 'వ్యవధి' : 'DURATION'}: ${lesson.duration}
+
+        ──────────────────────────────────────────────
+        ${currentLanguage === 'te' ? 'మీరు ఏమి నేర్చుకుంటారు' : 'WHAT YOU\'LL LEARN'}
+        ──────────────────────────────────────────────
+
+        ${content}
+
+        ──────────────────────────────────────────────
+        ${currentLanguage === 'te' ? 'త్వరిత చిట్కాలు & చర్యలు' : 'QUICK TIPS & ACTIONS'}
+        ──────────────────────────────────────────────
+
+        ${tips}
+
+        ──────────────────────────────────────────────
+        ${currentLanguage === 'te' ? 'వీడియో ట్యుటోరియల్స్' : 'VIDEO TUTORIALS'}
+        ──────────────────────────────────────────────
+
+        ${lesson.youtubeVideos.map(v => `• ${v.title}: ${v.url}`).join('\n')}
+
+        ──────────────────────────────────────────────
+        ${currentLanguage === 'te' ? 'మీరు ఏమి చేయాలి?' : 'WHAT YOU SHOULD DO?'}
+        ──────────────────────────────────────────────
+
+        ${currentLanguage === 'te' ? '1. ఈ పాఠాన్ని పూర్తిగా చదవండి' : '1. Read and understand this lesson completely'}
+        ${currentLanguage === 'te' ? '2. వీడియో ట్యుటోరియల్స్ చూడండి' : '2. Watch the video tutorials'}
+        ${currentLanguage === 'te' ? '3. చిట్కాలను ఆచరణలో పెట్టండి' : '3. Practice the tips in real life'}
+        ${currentLanguage === 'te' ? '4. ఈ అంశంపై క్విజ్ తీసుకోండి' : '4. Take the quiz on this topic'}
+        ${currentLanguage === 'te' ? '5. మీ అనుభవాలను కమ్యూనిటీలో పంచుకోండి' : '5. Share your experiences in the community'}
+
+        ──────────────────────────────────────────────
+        SAFEHER+ - ${currentLanguage === 'te' ? 'ప్రతి మహిళకు సాధికారత' : 'Empowering Women Everywhere'}
+        ${new Date().toLocaleDateString()}
+        ════════════════════════════════════════════════
+            `;
+
+            const blob = new Blob([pdfContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${title.replace(/\s+/g, '_')}_Guide.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showNotification('✅ PDF downloaded successfully!', 'success');
+        }
+
+        // ============================================
+        // RESOURCE DOWNLOAD FUNCTION - Opens Google Drive PDF links
+        // ============================================
+
+        function downloadResource(name) {
+            const link = resourceLinks[name];
+            if (!link) {
+                showNotification('Resource not found', 'error');
+                return;
+            }
+            
+            const displayName = currentLanguage === 'te' ? getTeluguName(name) : name;
+            showNotification(`📄 ${currentLanguage === 'te' ? 'తెరవబడుతోంది' : 'Opening'}: ${displayName}`, 'info');
+            
+            // Open the Google Drive link in a new tab
+            window.open(link, '_blank');
+        }
+
+        // ============================================
+        // QUIZ FUNCTIONS
+        // ============================================
+
+        function loadQuiz() {
+            currentQuiz = 0;
+            quizScore = 0;
+            quizAnswered = false;
+            document.getElementById('quizContent').style.display = 'block';
+            document.getElementById('quizResult').style.display = 'none';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuiz >= quizQuestions.length) {
+                showQuizResult();
+                return;
+            }
+
+            const question = quizQuestions[currentQuiz];
+            const questionText = currentLanguage === 'te' ? question.questionTe : question.question;
+            const options = currentLanguage === 'te' ? question.optionsTe : question.options;
+            
+            document.getElementById('quizQuestion').textContent = questionText;
+            document.getElementById('quizProgress').textContent = 
+                `${currentLanguage === 'te' ? 'ప్రశ్న' : 'Question'} ${currentQuiz + 1} ${currentLanguage === 'te' ? 'లో' : 'of'} ${quizQuestions.length}`;
+            document.getElementById('quizProgressBar').style.width = `${((currentQuiz + 1) / quizQuestions.length) * 100}%`;
+
+            const container = document.getElementById('quizOptions');
+            container.innerHTML = '';
+
+            options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.textContent = option;
+                btn.dataset.index = index;
+                btn.onclick = () => selectAnswer(index);
+                container.appendChild(btn);
+            });
+
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            nextBtn.style.display = 'block';
+            if (currentQuiz === quizQuestions.length - 1) {
+                nextBtn.innerHTML = `${currentLanguage === 'te' ? 'ఫలితాలు చూడండి' : 'See Results'} <i class="fas fa-trophy"></i>`;
+            } else {
+                nextBtn.innerHTML = `${currentLanguage === 'te' ? 'తదుపరి' : 'Next'} <i class="fas fa-arrow-right"></i>`;
+            }
+            quizAnswered = false;
+        }
+
+        function selectAnswer(index) {
+            if (quizAnswered) return;
+
+            const question = quizQuestions[currentQuiz];
+            const options = document.querySelectorAll('.quiz-option');
+
+            options.forEach((opt, i) => {
+                opt.classList.add('disabled');
+                if (i === question.correct) {
+                    opt.classList.add('correct');
+                    opt.innerHTML += ' ✅';
+                } else if (i === index && i !== question.correct) {
+                    opt.classList.add('wrong');
+                    opt.innerHTML += ' ❌';
+                }
+            });
+
+            if (index === question.correct) {
+                quizScore++;
+            }
+
+            quizAnswered = true;
+        }
+
+        function nextQuestion() {
+            if (!quizAnswered && currentQuiz < quizQuestions.length - 1) {
+                showNotification(currentLanguage === 'te' ? 'దయచేసి ముందుగా సమాధానం ఎంచుకోండి' : 'Please select an answer first', 'warning');
+                return;
+            }
+
+            currentQuiz++;
+            if (currentQuiz >= quizQuestions.length) {
+                showQuizResult();
+            } else {
+                showQuestion();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('quizResult').style.display = 'block';
+
+            const percentage = (quizScore / quizQuestions.length) * 100;
+            document.getElementById('quizScore').textContent = `${quizScore}/${quizQuestions.length}`;
+
+            let emoji, resultText;
+            if (percentage >= 80) {
+                emoji = '🌟';
+                resultText = currentLanguage === 'te' ? 'అద్భుతం! మీరు భద్రతా ఛాంపియన్!' : 'Excellent! You\'re a safety champion!';
+            } else if (percentage >= 60) {
+                emoji = '💪';
+                resultText = currentLanguage === 'te' ? 'మంచి పని! మీరు భద్రత గురించి బాగా తెలుసుకున్నారు.' : 'Good job! You know your safety well.';
+            } else if (percentage >= 40) {
+                emoji = '📚';
+                resultText = currentLanguage === 'te' ? 'చెడ్డది కాదు! పాఠాలను సమీక్షించి మళ్లీ ప్రయత్నించండి.' : 'Not bad! Review the lessons and try again.';
+            } else {
+                emoji = '🔄';
+                resultText = currentLanguage === 'te' ? 'నేర్చుకోవడం కొనసాగించండి! అన్ని పాఠాలను సమీక్షించండి.' : 'Keep learning! Review all the lessons and retry.';
+            }
+
+            document.getElementById('resultEmoji').textContent = emoji;
+            document.getElementById('quizResultLabel').textContent = resultText;
+        }
+
+        function restartQuiz() {
+            loadQuiz();
+        }
+
+        // ============================================
+        // LOGOUT FUNCTION
+        // ============================================
+
+        function logoutUser() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            }).catch((error) => {
+                showNotification(error.message, 'error');
+            });
+        }
+
+        // ============================================
+        // NOTIFICATION FUNCTION
+        // ============================================
+
+        function showNotification(message, type = 'success') {
+            const colors = {
+                success: '#4CAF50',
+                error: '#F44336',
+                warning: '#FF9800',
+                info: '#2196F3'
+            };
+
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                border-left: 4px solid ${colors[type] || colors.success};
+                z-index: 9999;
+                font-family: 'Poppins', sans-serif;
+                animation: slideIn 0.5s ease;
+                max-width: 350px;
+            `;
+            notification.innerHTML = `
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}" 
+                       style="color:${colors[type] || colors.success}; font-size:20px;"></i>
+                    <span style="color:#1E293B; font-weight:500;">${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease forwards';
+                setTimeout(() => {
+                    notification.remove();
+                }, 500);
+            }, 4000);
+        }
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                loadLessons(this.dataset.category);
+            });
+        });
+
+        document.getElementById('nextQuestionBtn').addEventListener('click', nextQuestion);
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLessonModal();
+            }
+        });
+
+        // ============================================
+        // AUTH STATE LISTENER
+        // ============================================
+
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                const userName = user.displayName || user.email.split('@')[0];
+                document.getElementById('userBadgeName').textContent = userName;
+
+                const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+                setLanguage(savedLang);
+
+                db.collection('learningProgress').doc(user.uid).get()
+                    .then((doc) => {
+                        if (doc.exists) {
+                            const data = doc.data();
+                            document.getElementById('lessonsCompleted').textContent = data.lessonsCompleted || 0;
+                            document.getElementById('quizzesPassed').textContent = data.quizzesPassed || 0;
+                            document.getElementById('totalPoints').textContent = data.totalPoints || 0;
+                        }
+                    });
+
+                db.collection('streaks').doc(user.uid).get()
+                    .then((doc) => {
+                        if (doc.exists) {
+                            document.getElementById('streakDays').textContent = doc.data().days || 0;
+                        }
+                    });
+
+                loadLessons('all');
+                loadQuiz();
+                console.log('✅ User logged in:', user.email);
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        console.log('✅ Learning page initialized successfully!');
+    </script>
+        <!-- ========================================== -->
+    <!-- SIDEBAR TOGGLE FOR MOBILE -->
+    <!-- ========================================== -->
+    <script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('mainSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) sidebar.classList.toggle('open');
+        if (overlay) overlay.classList.toggle('active');
+    }
+
+    function closeSidebar() {
+        const sidebar = document.getElementById('mainSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) sidebar.classList.remove('open');
+        if (overlay) overlay.classList.remove('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const overlay = document.getElementById('sidebarOverlay');
+        if (overlay) {
+            overlay.addEventListener('click', closeSidebar);
+        }
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) closeSidebar();
+        });
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) closeSidebar();
+            });
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeHer+ · రిజిస్టర్</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        /* Auth Page Specific Styles */
+        .auth-container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 50%, #E91E63 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: floatBg 20s infinite linear;
+        }
+
+        .auth-container::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            animation: floatBg 15s infinite linear reverse;
+        }
+
+        @keyframes floatBg {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -30px) rotate(180deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        .auth-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 40px 45px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 25px 80px rgba(233, 30, 99, 0.25);
+            position: relative;
+            z-index: 2;
+            animation: slideUp 0.6s ease;
+            max-height: 95vh;
+            overflow-y: auto;
+        }
+
+        .auth-card::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .auth-card::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 10px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand-icon {
+            display: inline-block;
+            background: linear-gradient(135deg, #E91E63, #AD1457);
+            padding: 16px;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .brand-icon i {
+            font-size: 32px;
+            color: white;
+        }
+
+        .brand h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.5px;
+        }
+
+        .brand h2 span {
+            color: var(--primary);
+        }
+
+        .brand-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 2px;
+            font-weight: 400;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .lang-toggle button {
+            padding: 5px 14px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .lang-toggle button.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .lang-toggle button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .lang-toggle button.active:hover {
+            color: white;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .form-group label i {
+            color: var(--primary);
+            margin-right: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--text-muted);
+            font-size: 15px;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            transition: var(--transition);
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.1);
+            background: white;
+        }
+
+        .input-wrapper input:focus ~ .input-icon {
+            color: var(--primary);
+        }
+
+        .password-wrapper .toggle-password {
+            position: absolute;
+            right: 14px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 17px;
+            transition: var(--transition);
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .password-wrapper .toggle-password:hover {
+            color: var(--primary);
+        }
+
+        /* Password Strength */
+        .password-strength {
+            margin-top: 6px;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.3s ease, background 0.3s ease;
+        }
+
+        .strength-text {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .strength-text span {
+            font-weight: 600;
+        }
+
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 4px 0 12px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            margin-top: 2px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .checkbox-group a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Auth Footer */
+        .auth-footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .auth-footer a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        /* Messages */
+        .error-message {
+            background: #FFEBEE;
+            color: #C62828;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            border-left: 4px solid #C62828;
+        }
+
+        .error-message.show {
+            display: flex;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .success-message {
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            border-left: 4px solid #2E7D32;
+        }
+
+        .success-message.show {
+            display: flex;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+        }
+
+        .loading-overlay .spinner {
+            width: 45px;
+            height: 45px;
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-overlay p {
+            font-weight: 500;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 24px 18px;
+            }
+            
+            .brand h2 {
+                font-size: 24px;
+            }
+
+            .brand-icon {
+                padding: 12px;
+            }
+
+            .brand-icon i {
+                font-size: 28px;
+            }
+
+            .auth-card {
+                max-height: 98vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Register Container -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <!-- Language Toggle -->
+            <div class="lang-toggle">
+                <button class="active" onclick="setLanguage('en')">English</button>
+                <button onclick="setLanguage('te')">తెలుగు</button>
+            </div>
+
+            <!-- Brand -->
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h2><span data-en="Create Account" data-te="ఖాతా సృష్టించండి">Create Account</span></h2>
+                <p class="brand-subtitle" data-en="Join the SafeHer+ community" data-te="SafeHer+ కమ్యూనిటీలో చేరండి">Join the SafeHer+ community</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message" style="display:none;">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorText" data-en="Registration failed" data-te="రిజిస్ట్రేషన్ విఫలమైంది">Registration failed</span>
+            </div>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message" style="display:none;">
+                <i class="fas fa-check-circle"></i>
+                <span id="successText" data-en="Account created successfully!" data-te="ఖాతా విజయవంతంగా సృష్టించబడింది!">Account created successfully!</span>
+            </div>
+
+            <!-- Registration Form -->
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="fullName">
+                        <i class="fas fa-user"></i>
+                        <span data-en="Full Name" data-te="పూర్తి పేరు">Full Name</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="fullName" placeholder="Ananya Sharma" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i>
+                        <span data-en="Email Address" data-te="ఇమెయిల్ చిరునామా">Email Address</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="email" placeholder="your@email.com" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i>
+                        <span data-en="Password" data-te="పాస్వర్డ్">Password</span>
+                    </label>
+                    <div class="input-wrapper password-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="password" placeholder="Min 6 characters" required />
+                        <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar" id="strengthBar"></div>
+                        <div class="strength-text">
+                            <span data-en="Password strength:" data-te="పాస్వర్డ్ బలం:">Password strength:</span>
+                            <span id="strengthLabel" data-en="Weak" data-te="బలహీనం">Weak</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        <i class="fas fa-check-circle"></i>
+                        <span data-en="Confirm Password" data-te="పాస్వర్డ్ నిర్ధారించండి">Confirm Password</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-check-circle input-icon"></i>
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">
+                        <i class="fas fa-phone"></i>
+                        <span data-en="Phone Number (Optional)" data-te="ఫోన్ నంబర్ (ఐచ్ఛికం)">Phone Number (Optional)</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone input-icon"></i>
+                        <input type="tel" id="phone" placeholder="+91 98765 43210" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergencyContact">
+                        <i class="fas fa-ambulance"></i>
+                        <span data-en="Emergency Contact (Optional)" data-te="అత్యవసర కాంటాక్ట్ (ఐచ్ఛికం)">Emergency Contact (Optional)</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-ambulance input-icon"></i>
+                        <input type="tel" id="emergencyContact" placeholder="+91 98765 43210" />
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="termsCheckbox" required />
+                    <label for="termsCheckbox">
+                        <span data-en="I agree to the" data-te="నేను అంగీకరిస్తున్నాను">I agree to the</span>
+                        <a href="#" onclick="showTerms()" data-en="Terms of Service" data-te="సేవా నిబంధనలు">Terms of Service</a>
+                        <span data-en="and" data-te="మరియు">and</span>
+                        <a href="#" onclick="showPrivacy()" data-en="Privacy Policy" data-te="గోప్యతా విధానం">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary" id="registerBtn">
+                    <i class="fas fa-user-plus"></i>
+                    <span data-en="Create Account" data-te="ఖాతా సృష్టించండి">Create Account</span>
+                </button>
+            </form>
+
+            <!-- Login Link -->
+            <div class="auth-footer" style="margin-top: 20px;">
+                <p>
+                    <span data-en="Already have an account?" data-te="ఇప్పటికే ఖాతా ఉందా?">Already have an account?</span>
+                    <a href="index.html">
+                        <span data-en="Login here" data-te="ఇక్కడ లాగిన్ చేయండి">Login here</span>
+                    </a>
+                </p>
+            </div>
+
+            <!-- Loading Overlay -->
+            <div id="loadingOverlay" class="loading-overlay" style="display:none;">
+                <div class="spinner"></div>
+                <p data-en="Creating your account..." data-te="మీ ఖాతా సృష్టించబడుతోంది...">Creating your account...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script>
+        // ============================================
+        // FIREBASE CONFIG
+        // ============================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyA_ipIK6attux-E9ZfSYRWQKHV73ik9Hhg",
+            authDomain: "womens-6129e.firebaseapp.com",
+            projectId: "womens-6129e",
+            storageBucket: "womens-6129e.firebasestorage.app",
+            messagingSenderId: "310983427664",
+            appId: "1:310983427664:web:ae47cebf3fcaca0f89b355"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // ============================================
+        // GLOBAL VARIABLES
+        // ============================================
+        let currentLanguage = 'en';
+
+        // ============================================
+        // LANGUAGE FUNCTIONS
+        // ============================================
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-toggle button').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang));
+            });
+            
+            document.querySelectorAll('[data-en][data-te]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`) || el.textContent;
+            });
+            
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // ============================================
+        // REGISTRATION FUNCTIONS
+        // ============================================
+
+        function registerUser(name, email, password, confirmPassword, phone, emergencyContact) {
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                showError(currentLanguage === 'te' ? 'పాస్వర్డ్లు సరిపోలడం లేదు!' : 'Passwords do not match!');
+                return;
+            }
+
+            // Validate password strength
+            if (password.length < 6) {
+                showError(currentLanguage === 'te' ? 'పాస్వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి.' : 'Password must be at least 6 characters long.');
+                return;
+            }
+
+            // Validate name
+            if (name.length < 2) {
+                showError(currentLanguage === 'te' ? 'దయచేసి మీ పూర్తి పేరు నమోదు చేయండి.' : 'Please enter your full name.');
+                return;
+            }
+
+            showLoading(true);
+            
+            // Create user with email and password
+            auth.createUserWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    const user = userCredential.user;
+                    
+                    // Update user profile with display name
+                    return user.updateProfile({
+                        displayName: name
+                    }).then(() => {
+                        // Send email verification
+                        return user.sendEmailVerification();
+                    }).then(() => {
+                        // Save user data to Firestore
+                        return db.collection('users').doc(user.uid).set({
+                            displayName: name,
+                            email: email,
+                            phone: phone || '',
+                            emergencyContact: emergencyContact || '',
+                            role: 'user',
+                            isVerified: false,
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                            lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
+                            safetyScore: 0,
+                            achievements: [],
+                            learningProgress: {
+                                lessonsCompleted: 0,
+                                quizzesPassed: 0,
+                                totalPoints: 0
+                            }
+                        });
+                    }).then(() => {
+                        // Create user profile document
+                        return db.collection('userProfiles').doc(user.uid).set({
+                            name: name,
+                            email: email,
+                            phone: phone || '',
+                            emergencyContact: emergencyContact || '',
+                            bio: '',
+                            location: '',
+                            profileImage: '',
+                            preferences: {
+                                notifications: true,
+                                darkMode: false,
+                                language: 'en'
+                            },
+                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                    });
+                })
+                .then(() => {
+                    showLoading(false);
+                    showSuccess(currentLanguage === 'te' ? 'ఖాతా విజయవంతంగా సృష్టించబడింది! దయచేసి మీ ఇమెయిల్ ధృవీకరించండి.' : 'Account created successfully! Please verify your email.');
+                    
+                    // Redirect to login after 3 seconds
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 3000);
+                })
+                .catch((error) => {
+                    showLoading(false);
+                    let errorMessage = error.message;
+                    if (error.code === 'auth/email-already-in-use') {
+                        errorMessage = currentLanguage === 'te' ? 'ఈ ఇమెయిల్ ఇప్పటికే నమోదు చేయబడింది. దయచేసి లాగిన్ చేయండి.' : 'This email is already registered. Please login.';
+                    } else if (error.code === 'auth/invalid-email') {
+                        errorMessage = currentLanguage === 'te' ? 'చెల్లని ఇమెయిల్ చిరునామా.' : 'Invalid email address.';
+                    } else if (error.code === 'auth/weak-password') {
+                        errorMessage = currentLanguage === 'te' ? 'పాస్వర్డ్ చాలా బలహీనంగా ఉంది. కనీసం 6 అక్షరాలు ఉపయోగించండి.' : 'Password is too weak. Use at least 6 characters.';
+                    } else if (error.code === 'auth/too-many-requests') {
+                        errorMessage = currentLanguage === 'te' ? 'చాలా ఎక్కువ అభ్యర్థనలు. దయచేసి తరువాత మళ్లీ ప్రయత్నించండి.' : 'Too many requests. Please try again later.';
+                    }
+                    showError(errorMessage);
+                });
+        }
+
+        // ============================================
+        // PASSWORD STRENGTH CHECKER
+        // ============================================
+
+        function checkPasswordStrength(password) {
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthLabel = document.getElementById('strengthLabel');
+            
+            let strength = 0;
+            
+            // Check length
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+            
+            // Check for numbers
+            if (/\d/.test(password)) strength++;
+            
+            // Check for uppercase and lowercase
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            
+            // Check for special characters
+            if (/[^a-zA-Z0-9]/.test(password)) strength++;
+            
+            // Update visual
+            const percentage = (strength / 5) * 100;
+            strengthBar.style.width = percentage + '%';
+            
+            // Update color and label
+            if (percentage <= 20) {
+                strengthBar.style.background = '#EF4444';
+                strengthLabel.textContent = currentLanguage === 'te' ? 'బలహీనం' : 'Weak';
+                strengthLabel.style.color = '#EF4444';
+            } else if (percentage <= 40) {
+                strengthBar.style.background = '#FF9800';
+                strengthLabel.textContent = currentLanguage === 'te' ? 'మధ్యస్థం' : 'Fair';
+                strengthLabel.style.color = '#FF9800';
+            } else if (percentage <= 60) {
+                strengthBar.style.background = '#FF9800';
+                strengthLabel.textContent = currentLanguage === 'te' ? 'మంచిది' : 'Good';
+                strengthLabel.style.color = '#FF9800';
+            } else if (percentage <= 80) {
+                strengthBar.style.background = '#4CAF50';
+                strengthLabel.textContent = currentLanguage === 'te' ? 'బలమైన' : 'Strong';
+                strengthLabel.style.color = '#4CAF50';
+            } else {
+                strengthBar.style.background = '#4CAF50';
+                strengthLabel.textContent = currentLanguage === 'te' ? 'చాలా బలమైన' : 'Very Strong';
+                strengthLabel.style.color = '#4CAF50';
+            }
+        }
+
+        // ============================================
+        // UI HELPER FUNCTIONS
+        // ============================================
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            const successDiv = document.getElementById('successMessage');
+            
+            successDiv.style.display = 'none';
+            errorText.textContent = message;
+            errorDiv.style.display = 'flex';
+            errorDiv.classList.add('show');
+            
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+                errorDiv.classList.remove('show');
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            const successText = document.getElementById('successText');
+            const errorDiv = document.getElementById('errorMessage');
+            
+            errorDiv.style.display = 'none';
+            successText.textContent = message;
+            successDiv.style.display = 'flex';
+            successDiv.classList.add('show');
+            
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+                successDiv.classList.remove('show');
+            }, 5000);
+        }
+
+        function showLoading(show) {
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.style.display = show ? 'flex' : 'none';
+            document.getElementById('registerBtn').disabled = show;
+        }
+
+        function showNotification(message, type = 'success') {
+            const colors = {
+                success: '#4CAF50',
+                error: '#F44336',
+                warning: '#FF9800',
+                info: '#2196F3'
+            };
+
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                border-left: 4px solid ${colors[type] || colors.success};
+                z-index: 9999;
+                font-family: 'Poppins', sans-serif;
+                animation: slideIn 0.5s ease;
+                max-width: 350px;
+            `;
+            notification.innerHTML = `
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}" 
+                       style="color:${colors[type] || colors.success}; font-size:20px;"></i>
+                    <span style="color:#1E293B; font-weight:500;">${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease forwards';
+                setTimeout(() => {
+                    notification.remove();
+                }, 500);
+            }, 4000);
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.querySelector('.toggle-password');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        function showTerms() {
+            const lang = currentLanguage;
+            alert(lang === 'te' ? 
+                'సేవా నిబంధనలు:\n\n1. మీరు ఈ వేదికను బాధ్యతాయుతంగా ఉపయోగించడానికి అంగీకరిస్తున్నారు.\n2. అందించిన మొత్తం సమాచారం ఖచ్చితమైనది.\n3. మీరు ఇతర వినియోగదారులను గౌరవిస్తారు.\n4. అత్యవసర ఫీచర్లు నిజమైన అత్యవసర పరిస్థితులకు మాత్రమే.\n5. మీ డేటా మా గోప్యతా విధానం ప్రకారం రక్షించబడుతుంది.' :
+                'Terms of Service:\n\n1. You agree to use this platform responsibly.\n2. All information provided is accurate.\n3. You will respect other users.\n4. Emergency features are for genuine emergencies only.\n5. Your data is protected according to our privacy policy.'
+            );
+            return false;
+        }
+
+        function showPrivacy() {
+            const lang = currentLanguage;
+            alert(lang === 'te' ?
+                'గోప్యతా విధానం:\n\n1. మీ డేటా ఎన్క్రిప్ట్ చేయబడింది మరియు సురక్షితంగా ఉంటుంది.\n2. మేము మీ సమాచారాన్ని మూడవ పక్షాలతో పంచుకోము.\n3. మీరు మీ వ్యక్తిగత సమాచారాన్ని నియంత్రిస్తారు.\n4. లొకేషన్ డేటా భద్రతా ఫీచర్ల కోసం మాత్రమే ఉపయోగించబడుతుంది.\n5. మీరు ఎప్పుడైనా మీ ఖాతా మరియు డేటాను తొలగించవచ్చు.' :
+                'Privacy Policy:\n\n1. Your data is encrypted and secure.\n2. We do not share your information with third parties.\n3. You control your personal information.\n4. Location data is only used for safety features.\n5. You can delete your account and data at any time.'
+            );
+            return false;
+        }
+
+        // ============================================
+        // ANIMATION STYLES
+        // ============================================
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+
+        // Register form submit
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const phone = document.getElementById('phone').value;
+            const emergencyContact = document.getElementById('emergencyContact').value;
+            const termsAccepted = document.getElementById('termsCheckbox').checked;
+            
+            if (!termsAccepted) {
+                showError(currentLanguage === 'te' ? 'దయచేసి సేవా నిబంధనలు మరియు గోప్యతా విధానాన్ని అంగీకరించండి.' : 'Please accept the Terms of Service and Privacy Policy.');
+                return;
+            }
+            
+            registerUser(name, email, password, confirmPassword, phone, emergencyContact);
+        });
+
+        // Password strength checker
+        document.getElementById('password').addEventListener('input', function(e) {
+            checkPasswordStrength(e.target.value);
+        });
+
+        // ============================================
+        // AUTH STATE LISTENER
+        // ============================================
+
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                // User is logged in, redirect to dashboard
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        // Load saved language
+        const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+        setLanguage(savedLang);
+
+        console.log('✅ Register page initialized successfully!');
+    </script>
+</body>
+</html>
